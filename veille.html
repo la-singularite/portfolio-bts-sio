@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille technologique · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Portfolio BTS SIO SLAM de Zeïlani Halilou">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<script src="assets/swarm.js?v=2" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete"><div class="dedans">
+<a class="marque" href="index.html">zeilani@sio<b>:~$</b> portfolio</a>
+<nav class="nav" aria-label="Navigation principale"><ul><li><a href="realisations.html">réalisations</a></li><li><a href="competences.html">compétences</a></li><li><a href="veille.html" aria-current="page">veille</a></li></ul></nav>
+<a class="bouton petit" href="competences.html">tableau de synthèse</a>
+</div></header>
+<main id="contenu">
+<p class="fil">accueil / veille</p>
+<h1>Veille technologique</h1>
+<section class="bloc" data-build data-agents="3" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>01</span><h2>Sujet</h2></div><p><strong>Sécuriser des applications d'IA en production.</strong> Mes projets (Weecloz, les deux AP) utilisent des modèles d'IA et tournent sur des serveurs exposés à Internet. Je suis ce qui change leur sécurité : modèles juges contre l'injection de prompt, cryptographie post-quantique, chiffrement des données des utilisateurs.</p></section>
+<section class="bloc" data-build data-agents="3" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>02</span><h2>Sources et outils</h2></div><ul><li><strong>X</strong> : source principale, les annonces techniques y sortent en premier.</li><li><strong>Reddit</strong> et <strong>LinkedIn</strong> : retours d'expérience et tendances.</li><li><strong>Agent de veille autonome</strong> : explore ces réseaux tous les 2 ou 3 jours et prépare un récapitulatif (premiers récapitulatifs en cours).</li><li><span class="a-completer">à compléter : 1 ou 2 sources officielles : CERT-FR / ANSSI, OWASP</span></li></ul>
+<p>Méthode : collecter, vérifier dans une seconde source, résumer avec mes mots, puis décider ce que ça change pour mes projets.</p></section>
+<section class="bloc" data-build data-agents="4" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>03</span><h2>Notes datées (la plus récente en haut)</h2></div><article class="note"><span class="date">09/12/26</span><dl>
+<dt>source</dt><dd>TypeSafe AI, présentation de JEV</dd>
+<dt>sujet</dt><dd>Un modèle de décision comme juge anti-injection</dd>
+<dt>résumé</dt><dd>JEV est un modèle de <em>décision</em>, pas un LLM génératif : il répond à une question fermée avec un score que l'on peut seuiller.</dd>
+<dt>pour moi</dt><dd class="pourmoi">Je l'ai testé comme juge dans l'AP 2 : 15 attaques bloquées sur 32 avec mes règles seules, 32 sur 32 avec JEV, sans faux positif.</dd>
+<dt>trace</dt><dd><a href="preuves/ap2-rapport-attaques.txt">rapport d'attaques du 09/12/26</a> · commit AP 2 du 09/12/26</dd></dl></article>
+<article class="note"><span class="date"><span class="a-completer">à compléter : date</span></span><dl>
+<dt>source</dt><dd>X, fil sur le « quantum break » <span class="a-completer">à compléter : lien du post + 2e source</span></dd>
+<dt>sujet</dt><dd>Cryptographie post-quantique pour mes serveurs</dd>
+<dt>résumé</dt><dd>Un ordinateur quantique suffisant casserait RSA et les courbes elliptiques (échanges de clés, signatures). SHA-256 et AES-256 restent solides. Risque actuel : du trafic enregistré aujourd'hui et déchiffré plus tard.</dd>
+<dt>pour moi</dt><dd class="pourmoi">Vérifier que mes deux VPS proposent l'échange de clés SSH hybride <code>mlkem768x25519-sha256</code> (<code>ssh -Q kex</code>) et l'imposer ; à terme, chiffrer les données des utilisateurs de Weecloz pour que même moi je ne puisse pas les lire.</dd>
+<dt>trace</dt><dd><span class="a-completer">à compléter : capture de la commande sur le VPS</span></dd></dl></article></section>
+<section class="bloc" data-build data-agents="3" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>04</span><h2>Synthèse</h2></div><p class="meta">Synthèse au 09/12/26</p><p>La sécurité des applis d'IA se joue à deux niveaux. Côté modèle, filtrer ce qui entre (garde, juge) est indispensable, et un juge spécialisé fait mieux que des règles écrites à la main. Côté serveur, la menace post-quantique concerne l'échange de clés : c'est une configuration à changer dès maintenant, pas un problème lointain.</p>
+<p>Réalisations modifiées par cette veille : <a href="realisations/ap2-assistant-garde-anti-injection.html">AP 2</a> (juge JEV) et <a href="realisations/weecloz-mise-en-production.html">mise en production de Weecloz</a> (SSH du VPS).</p></section>
+</main>
+<footer class="pied"><div class="dedans">
+<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
+<span><a href="mentions-legales.html">Mentions légales</a> · <a href="competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
+</div></footer>
+</body>
+</html>

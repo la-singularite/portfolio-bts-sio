@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille technologique — Sécuriser des applications d&#x27;IA en production · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Suivre la sécurité des applis d&#x27;IA et la transformer en actions sur mes projets.">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<script src="../assets/swarm.js?v=2" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete"><div class="dedans">
+<a class="marque" href="../index.html">zeilani@sio<b>:~$</b> portfolio</a>
+<nav class="nav" aria-label="Navigation principale"><ul><li><a href="../realisations.html" aria-current="page">réalisations</a></li><li><a href="../competences.html">compétences</a></li><li><a href="../veille.html">veille</a></li></ul></nav>
+<a class="bouton petit" href="../competences.html">tableau de synthèse</a>
+</div></header>
+<main id="contenu">
+<p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
+<h1>Veille technologique — Sécuriser des applications d&#x27;IA en production</h1>
+<p class="meta"><b>du 01/09/26 au 09/12/26</b> · Formation · développement professionnel</p>
+<div class="realisation">
+<div><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>01</span><h2>Contexte</h2></div><p>Je construis des produits qui utilisent l'IA (Weecloz, les deux AP) et qui tournent sur des VPS exposés à Internet. Dans ce domaine, tout change chaque semaine.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>02</span><h2>Besoin et objectifs</h2></div><p>Repérer à temps ce qui change la sécurité de mes projets, le vérifier, et le transformer en décisions concrètes.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>03</span><h2>Mon rôle</h2></div><p>Seul : je choisis les sources, je trie, je teste et j'écris les notes.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>04</span><h2>Démarche et choix</h2></div><p>Ma source principale est <strong>X</strong>, complétée par Reddit et LinkedIn. J'ai mis en place un <strong>agent de veille autonome</strong> qui explore ces réseaux tous les 2 ou 3 jours pour repérer les tendances ; ses premiers récapitulatifs arrivent.</p>
+<p><strong>Choix argumenté :</strong> X plutôt que la presse spécialisée comme source principale, parce que les annonces techniques (nouveaux modèles, failles) y sortent en premier. En contrepartie, je vérifie chaque information dans une seconde source avant de l'utiliser. <span class="a-completer">à compléter : ajouter 1 ou 2 sources officielles : CERT-FR / ANSSI, OWASP</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>05</span><h2>Difficultés et erreurs</h2></div><p>Une erreur que j'ai corrigée en vérifiant : je croyais que la menace quantique visait SHA-256. En réalité, ce sont surtout les échanges de clés et signatures (RSA, courbes elliptiques) qui sont menacés ; SHA-256 et AES-256 restent solides. Cela a changé l'action à mener : migrer l'échange de clés SSH, pas les empreintes.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>06</span><h2>Résultat</h2></div><p>Des notes datées avec, pour chacune, ce que ça change pour moi. Exemple : JEV de TypeSafe AI testé comme juge dans l'AP 2, ce qui a fait passer le taux de blocage des attaques de 47 % à 100 %. Le détail est sur la page <a href="../veille.html">Veille</a>.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>07</span><h2>Compétences mobilisées</h2></div><div class="comp"><b>Organiser son développement professionnel</b>Mettre en œuvre des outils et stratégies de veille informationnelle ; Mettre en place son environnement d&#x27;apprentissage personnel ; Gérer son identité professionnelle (LinkedIn actif).</div></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>08</span><h2>Productions et preuves</h2></div><ul class="preuves"><li><a class="nom" href="../veille.html">Notes de veille datées</a><span class="niveau">niveau 3</span><p>Date, source, résumé, « pour moi » et trace pour chaque note.</p></li><li><a class="nom" href="../preuves/ap2-rapport-attaques.txt">Rapport d'attaques de l'AP 2 (09/12/26)</a><span class="niveau">niveau 4</span><p>La veille sur JEV appliquée et mesurée : 15/32 bloquées avec les règles seules, 32/32 avec JEV.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>09</span><h2>Bilan</h2></div><p>Une veille ne vaut que si elle change quelque chose : JEV est entré dans l'AP 2 et le post-quantique est devenu une tâche sur mes VPS. À améliorer : la régularité (une note par semaine) et des sources officielles en plus des réseaux sociaux.</p></section><nav class="suite" aria-label="Autres réalisations"><a href="enquete-wireshark.html">&lt;- Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a><a href="ap1-agent-product-manager.html">AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS -&gt;</a></nav></div>
+<aside class="enbref" aria-label="En bref"><dl>
+<dt>période</dt><dd>du 01/09/26 au 09/12/26</dd>
+<dt>cadre</dt><dd>Formation · développement professionnel</dd>
+<dt>compétences</dt><dd>Organiser son développement professionnel</dd>
+<dt>preuves</dt><dd>2 documents, rubrique 08</dd>
+</dl><a class="bouton" href="../competences.html">tableau de synthèse</a></aside>
+</div>
+</main>
+<footer class="pied"><div class="dedans">
+<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
+<span><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
+</div></footer>
+</body>
+</html>

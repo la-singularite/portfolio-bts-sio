@@ -1,0 +1,35 @@
+1 - Reconnaissance
+Preuve : Beaucoup de SYN en rafale avec 192.168.10.66 comme source et sans paquets échangés après. Il a scanné 19 ports
+
+Ce que ça révèle : L’adresse IP de l’attaquant est 192.168.10.66. 
+
+
+2 - Intrusion / Accès
+Preuve : L’attaquant a essayé de se connecter 6 fois sur le port 50140. Puis il a réussi au 7e essai avec le nom d’utilisateur « j.petit » et le mot de passe « sunshine »
+
+Ce que ça révèle : Il a trouvé le mot de passe de l’utilisateur facilement
+
+
+3 - Élévation / zone admin
+Preuve : L’attaquant a tenté 2 fois d’accéder à la zone admin. La première fois il a reçu une réponse 401 UNAUTHORIZED mais la 2e fois il a réussi à rentrer avec l’identifiant « admin » et le mdp «  SuperAdmin2021 »
+
+Ce que ça révèle : Il a réussi à accéder très facilement à une zone protégée
+
+
+4 - Vol de données
+Preuve :
+USER gsbadmin
+PASS Gsb#Ftp2021
+RETR sauvegarde_comptes.csv
+
+Dans le fichier il y a 6 comptes avec les identifiants et les leurs mots de passe hashés en md5
+
+Ce que ça révèle : L’attaquant peut maintenant se connecter à tous les comptes en cassant les mdp
+
+
+5 - Fuite / exfiltration
+Preuve : L’attaquant envoie le fichier vers backup-sync.ddns-share.net
+
+La combinaison de « backup » avec un sous-domaine à rallonge et un .net aurait du alerter un admin
+
+Ce que ça révèle : Le fichier complet avec les 6 identifiants et comptes a été récupéré par l’attaquant et envoyé sur l’un de ses serveurs

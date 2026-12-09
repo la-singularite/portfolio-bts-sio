@@ -1,0 +1,41 @@
+# Weecloz — incidents de production : commits de correction
+# Export : git log --grep='^Réparer' (messages complets, aucun code)
+
+--- 07/11/26 15:40
+Réparer l'analyse refusée par Anthropic et laisser passer les envois longs
+
+- Worker : depuis le 2026-11-07, Anthropic refuse le format combiné des quatre étapes Sonnet (« The compiled grammar is too large »). Trois étapes au plus partagent un préfixe (le coaching passe seul), et une étape refusée pour cette raison est relancée seule au lieu de faire échouer l'analyse.
+- Web : Node coupe un envoi dont le corps met plus de 5 minutes à arriver (requestTimeout, que Next laisse par défaut). server-timeouts.cjs, chargé avant le serveur, le porte à 45 minutes (UPLOAD_REQUEST_TIMEOUT_MS).
+- Extension 0.4.1 : débit Opus fixé à 64 kbit/s pour les deux canaux, pour des fichiers plus petits et un envoi plus rapide.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 26/10/26 18:50
+Réparer l'enregistrement de « Votre espace » en production : l'image du web recopie les paquets complets de sharp (le traçage de Next n'emportait pas libvips, et sharp ne se chargeait pas), sharp n'est chargé qu'au premier logo, et sans lui « C'est bien ça » enregistre l'espace quand même avec le logo lu sur le site et signale l'erreur à Sentry.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 12/10/26 06:21
+Réparer un champ encodé en texte qui déborde sur ses voisins.
+
+Observé avec Claude Sonnet 5 : resume_detaille contient son objet JSON,
+refermé, suivi de « ,"chapitres":[…] », et chapitres manque à la réponse.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 12/10/26 06:19
+Réparer un objet renvoyé en syntaxe <parameter> et ses champs remontés d’un niveau.
+
+Deux formes observées avec Claude Sonnet 5 sur le résumé : un champ objet
+réduit à une chaîne « <parameter name="k">… » dont les autres sous-champs
+se retrouvent au niveau parent, et un champ qui avale la charge utile de son
+voisin. Chaque réparation est revalidée par le schéma ; un contenu réellement
+perdu reste un échec.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+--- 02/10/26 10:34
+Réparer un tableau renvoyé par le modèle sous forme de texte entouré de balises.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+

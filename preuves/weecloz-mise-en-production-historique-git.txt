@@ -1,0 +1,74 @@
+# Weecloz — mise en production : déploiement, tests et publication de l'extension
+# Export : git log (messages seulement, aucun code)
+
+08/12/26 11:30  Onboarding personnalisé : guide de déploiement
+07/12/26 10:34  Direct lot 6 : inscription et connexion refaites — un appel Meet avec la barre du direct à droite, papier uni, titres alignés, page sans défilement ; guide de déploiement
+07/12/26 09:15  Direct lot 6 : plan — Store hors du lot, refonte de l'inscription et de la connexion ajoutée
+07/12/26 09:04  Direct lot 6 : plan des textes (landing, llms.txt, inscription, Store, e-mails)
+07/12/26 08:56  Direct lot 4 : guide de déploiement — extension laissée en 0.7.0, pas encore soumise au Store
+06/12/26 13:32  Direct lot 4 : guide Stripe pas à pas et guide de déploiement
+06/12/26 12:31  Direct lot 3 : extension 0.7.0 empaquetée pour le Store, guide de déploiement
+06/12/26 12:19  Direct lot 3 : compteur du service (pause, silence, coupure, minutes offertes, 2 h 30, arrêt d'urgence)
+06/12/26 11:55  Direct lot 3 : plan détaillé en TDD (heures, garde-fous, appels en attente d'heures, panneau, Store)
+05/12/26 12:08  Direct lot 2 : script de mesure (non lancé) et guide de déploiement
+03/12/26 11:30  Direct : extension 0.6.0 et guide de déploiement du lot 1
+25/11/26 13:16  Appel : guide de déploiement pas à pas (barres par interlocuteur, verdict entier, rattrapage de l'appel Inducerve)
+25/11/26 11:56  Plan du lot 2 des intégrations : Odoo (vérifications du §12, socle partagé, déploiement, 12 tâches)
+25/11/26 11:52  Plan du lot 4 des intégrations : Pipedrive (douze tâches, vérifications du §12, écarts, socle commun, déploiement)
+25/11/26 11:39  Plan du lot 6 des intégrations : politique de confidentialité pour les six outils (texte exact, tests, points de l'avocat), guide de déploiement unique de tous les lots, relecture des textes et de la politique contre le code des lots 2 à 5
+24/11/26 22:22  Intégrations, lot 1 : CRM_NEW_DEALS transmis au site et au worker, guide de déploiement (migration et redémarrage d'affilée, création d'affaire allumée), notes de la spec
+24/11/26 21:52  Intégrations, lot 1 : plan de la partie écrans (textes par outil, Intégrations à six lignes, /brancher/[outil], Réglages de l'outil, carte « Nouvelle affaire », restes de la revue, guide de déploiement)
+20/11/26 13:29  MCP : guide de déploiement pas à pas pour le serveur
+20/11/26 13:19  MCP : guide de déploiement, essai dans Claude Code OK
+20/11/26 13:15  MCP : guide de déploiement, essais d'inscription et de déconnexion OK
+20/11/26 13:12  MCP : guide de déploiement, essai de la connexion Google depuis Claude à faire en prod
+20/11/26 12:32  MCP : guide de déploiement, essais claude.ai faits par tunnel ngrok et conseil de préchauffage en next dev
+19/11/26 12:28  MCP : guide de déploiement, documentation publique, paragraphe de confidentialité et fiche du répertoire à relire
+12/11/26 09:37  Store : maquette des nouvelles captures (style papier, Bricolage, vraies cartes de l'app), mise de côté pour plus tard
+11/11/26 22:16  Store : la capture 1 montre le bouton « Lancer l'enregistrement » en entier, les descriptions reprennent ce nom
+11/11/26 21:58  Guide de déploiement HubSpot : la clé de chiffrement s'ajoute sur sa propre ligne même si .env ne finit pas par un retour à la ligne
+11/11/26 21:51  Guide de déploiement HubSpot : la modification locale de docker-compose.prod.yml (port 3010) est attendue
+11/11/26 17:40  Guide de déploiement du branchement HubSpot : clés HubSpot, clé de chiffrement créée sur le serveur, migration 0027, contrôles (branchement allumé, variables du worker), essai avec le HubSpot de test, retour arrière sans remettre la base
+11/11/26 17:15  Fusion de dev (extension fiable 0.5.0) dans le branchement HubSpot
+09/11/26 19:51  Guide de l'essai : l'appel de 30 minutes peut se faire avec un enregistrement existant
+09/11/26 17:36  Extension 0.5.0 : guide de l'essai réécrit pas à pas, et un script pour passer la version d'essai de la 0.4 à la 0.5
+09/11/26 17:15  Extension 0.5.0 : le guide de l'essai de Zeilani avant publication
+09/11/26 16:50  Extension 0.5.0 : version, fiche du Store, pratiques de confidentialité et politique à jour (noms Meet, envoi par tranches, rapports d'erreur)
+09/11/26 16:33  Extension fiable : plan 3 (écrans de la maquette v5, noms Meet, version 0.5.0, Store, essais et guide de l'essai)
+09/11/26 16:07  Spec du branchement HubSpot, validée par Zeilani : connexion par bouton, carte du CRM et réglages de départ préparés par l'IA, rattachement avec mémoire (rendez-vous HubSpot, lien de l'appel, noms affichés dans Meet), une seule question dans l'onglet Suivi, écritures (note, tâches, champs vides, nouvelle personne, étape proposée), journal et Annuler. L'extension (noms Meet, refonte, 0.5.0) revient au chantier « extension fiable », dont ce chantier part ; tables CRM en 0027. Page de schémas jointe.
+09/11/26 09:37  Conception de l'extension fiable (0.5.0) : capture séparée des appels, envoi par tranches pendant l'appel, garde-fous, remontée des erreurs, noms Meet et nouvelle apparence
+26/10/26 09:02  Guide de déploiement : autoriser aussi l'IPv6 du VPS ([IPv6 du VPS masquée]) dans le filtre d'IP du jeton Cloudflare, et reconnaître l'erreur d'authentification qu'elle provoque.
+26/10/26 08:42  Écrire le guide de déploiement complet, commandes et tests compris : préparation et sauvegarde vérifiée, variables et essai de Telegram et de Cloudflare depuis le VPS, construction puis relance, contrôles (migrations, sharp, variables du worker, santé), appels d'exemple et rattrapages dans un conteneur, tests dans le navigateur, surveillance et retour arrière. L'ancienne liste renvoie au guide.
+26/10/26 08:39  Fusionner dans dev l'alerte Telegram au fondateur à chaque inscription (tâche notify-new-user du worker, variables TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID et NOTIFY_SKIP_EMAIL_DOMAINS), essayée en local de bout en bout, et sa place dans la liste de déploiement.
+26/10/26 08:29  Ajouter l'alerte Telegram à la liste de déploiement : la phrase de la politique de confidentialité, les deux variables du VPS et la vérification après coup.
+26/10/26 07:27  Écrire la liste de déploiement de la refonte v2, des 10 appels offerts et de l'onboarding par le site : avant le jour J (textes, jeton Cloudflare de prod, pousser main), sur le VPS (sauvegarde, variables, construction puis relance, sharp, appels d'exemple, rattrapages dont la nuance payante), les vérifications et le retour arrière.
+26/10/26 07:07  Remplacer l'Accueil des comptes sans vrai appel par celui de la maquette : la date et « Bienvenue », la grande carte (extension connectée, ou dernière étape avec le bouton du Store, et l'essai gratuit à droite avec ses dix cases tirées des vrais appels offerts), « Vos appels » vide, et les trois appels d'exemple sans avatar avec leur pastille « Exemple ».
+26/10/26 05:49  Mettre à jour les décisions et le rapport avec les correctifs : pas de site, nom jamais vide, secteur court, sites en JavaScript lus dans un navigateur, et ce que cela change au déploiement.
+25/10/26 10:39  Remplir le résumé pour le réveil de Zeilani en tête du fichier de décisions : ce qui est fait, les tests et le parcours joué en local, les questions qui l'attendent, l'ordre de déploiement ; mettre à jour les décisions changées par la revue finale et ajouter les nouvelles (limite d'appels en attente, inscription sans fuite, anciennes tâches d'essai, retour de Checkout).
+25/10/26 10:33  Garder les contacts mais les masquer (décision de Zeilani : « pour la page des contacts, on la supprime pas totalement, on enlève juste sa visibilité ») : la page /contacts et son squelette, ses routes /api/contacts, son panneau, contact-drafts, contact-form et drawer-width avec leurs tests, et les textes contacts.* reviennent ; /contacts n'est plus redirigée vers /meetings et retrouve le middleware, mais n'a d'entrée ni dans la barre ni dans la palette. PATCH /api/meetings/:id accepte de nouveau contactId (un contact de l'espace, ou null pour délier). LinkContactDialog est gardé, avec ses règles dans link-contact-dialog.css, sans être affiché : plus de « Lier un contact » sur un appel, et chaque appel garde son prospect. La table contact et les colonnes contactId restent pour de bon : deferred/drop-contact est retiré. L'avatar vide du panneau prend av-lg (.lg est la jauge), deux textes ne promettent plus de lier un contact à un appel, et la spec (§3.3, périmètre, déploiement) et les décisions (3 remplacée, 13 validée par Zeilani, nouvelle 29) suivent.
+25/10/26 10:17  Compléter les vérifications de déploiement des 10 appels offerts dans le README : compter les abonnements encore en essai du lot 2 (ils continuent dans Stripe, leur rappel ne vient plus de Weecloz, les anciennes tâches trial-reminder sont terminées par le worker), ne jamais changer BETTER_AUTH_SECRET après les premières empreintes (clé dérivée offer-claim-v1), et la limite de 20 appels en attente (3 sans email confirmé).
+25/10/26 01:37  Documenter le déploiement des 10 appels offerts : migration 0024, aucune variable nouvelle, webhook Stripe inchangé, web et worker ensemble, textes à relire.
+25/10/26 01:13  Ajouter les deux scripts de rattrapage du déploiement : backfill-call-metrics remplit, sans modèle et de façon rejouable, les questions posées, le plus long monologue et la fin des extraits de chaque appel qui a un transcript ; backfill-nuance relance la seule étape issue (issue connue, schéma tolérant) sur les appels gagnés ou perdus sans nuance et n'écrit que la nuance, la raison de perte et leur pourquoi, avec --dry-run (compte et coût estimé), --limit et --only.
+21/10/26 23:12  Noter les décisions prises pendant l'exécution du guide de bienvenue, ce qui reste en l'état et l'ordre de déploiement, pour que le fondateur puisse revenir sur chacune.
+21/10/26 08:06  Afficher la durée moyenne par appel dans le résumé des mesures, et préciser la section de déploiement du worker (appel, lignes attendues dans meeting_usage).
+21/10/26 07:53  Documenter le déploiement du worker : Sonnet 5.5, variables, migration 0018 et ffmpeg.
+19/10/26 06:00  Fusionner le lot 4 (vouvoiement, CGU, consentement) dans l'intégration du libre-service.
+19/10/26 00:09  Nommer « Éditeur » le responsable du traitement dans la politique de confidentialité, puisque les CGU réservent « Propriétaire » au propriétaire d'un espace, ajouter le nom du contact aux transferts vers Anthropic et NeuralWatt, réserver en 7.4 les sauvegardes de 30 jours, élargir la liste de la lecture seule en 8.10, et décrire activeTab et scripting comme le panneau de l'onglet actif ouvert d'un clic sur l'icône.
+18/10/26 23:52  Aligner la politique de confidentialité sur les CGU et le code après relecture : sauvegardes de la base de données, nom du cookie de session, contact transmis à NeuralWatt, stockage de l'extension, liste ouverte des emails de service, replays de session de Sentry, et noter le lien avec le lot 3.
+18/10/26 23:43  Réécrire la politique de confidentialité avec tous les sous-traitants réels, la section Cookies du bandeau, les vraies durées de conservation et le micro de l'extension, et décrire le déploiement du lot 4.
+18/10/26 23:30  Mesurer le parcours d'arrivée dans PostHog (inscription, Checkout, essai, onboarding et source, extension connectée) par les deux points d'entrée existants, identifier l'utilisateur sur la page de tarif et l'onboarding, et documenter le déploiement du lot 3.
+18/10/26 22:34  Sortir la remise de la session à l'extension dans un module commun, qui ne demande aucun jeton quand aucune extension ne peut répondre et prévient l'app après une liaison réussie, et ajouter l'adresse du Chrome Web Store et la détection des navigateurs compatibles.
+18/10/26 19:53  Signaler dans les logs et dans Sentry une facturation désactivée par erreur (variables Stripe partielles, ou absentes en production), et compléter les étapes de déploiement de l'abonnement.
+18/10/26 19:28  Vérifier la limite d'appels avant chaque enregistrement et afficher les refus de facturation dans l'extension, puis décrire le déploiement de l'abonnement (extension 0.4.0).
+18/10/26 17:11  Refaire la fiche Chrome Web Store de l'extension dans la direction artistique « Papier et encre » : nouveau nom, nouvelle description, nouvelles captures et visuels promotionnels.
+18/10/26 15:51  Corriger l'hébergeur DNS (OVH et non Cloudflare) et décrire dans le README le déploiement des comptes et des emails.
+12/10/26 06:41  Ne plus laisser un envoi d’audio bloqué quand le service worker s’endort (extension 0.3.3).
+11/10/26 16:58  Ajouter le kit de la fiche Chrome Web Store : descriptions, captures et images promo.
+12/10/26 06:41  Ne plus laisser un envoi d’audio bloqué quand le service worker s’endort (extension 0.3.3).
+11/10/26 16:58  Ajouter le kit de la fiche Chrome Web Store : descriptions, captures et images promo.
+01/10/26 18:52  Reconnaître l’extension publiée sur le Chrome Web Store, dont l’ID diffère de la version non empaquetée.
+22/09/26 18:09  Documenter le rattrapage des durées WebM au déploiement.
+22/09/26 17:42  Passer l’extension en 0.3.1 et ajouter le script d’empaquetage pour le Chrome Web Store.
+08/09/26 06:02  Merge pull request #2 from la-singularite/feat/deploy-vps
+08/09/26 05:50  Merge pull request #1 from la-singularite/dev
+08/09/26 05:41  Préparer le déploiement VPS derrière Caddy existant.

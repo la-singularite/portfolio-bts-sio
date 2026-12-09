@@ -1,0 +1,67 @@
+# Weecloz — historique Git du hackathon startup (du 30/11/26 au 04/12/26)
+# Export : git log --all --since=2026-11-30 --until=2026-12-05 (messages seulement, aucun code)
+
+05/12/26 12:09  Direct lot 2 : les coûts du direct ne sont copiés qu'une fois, même si la transcription est relancée
+05/12/26 12:08  Direct lot 2 : script de mesure (non lancé) et guide de déploiement
+05/12/26 12:08  Direct lot 2 : effacer le direct non relié après 7 jours, et avec l'appel
+05/12/26 12:07  Direct lot 2 : lecteur sans indication ni « Moments », légende sous les barres
+05/12/26 12:07  Direct lot 2 : la carte « Rejouer mon appel » dans l'onglet Coaching, bande fine cachée sous sa barre
+05/12/26 12:03  Direct lot 2 : les moments du rejeu côté web
+05/12/26 12:02  Direct lot 2 : le passage unique n'est sauté que si l'espace de l'appel a son étape CRM
+05/12/26 12:01  Direct lot 2 : appel couvert, transcription du direct et passage unique, secours vers l'analyse d'aujourd'hui
+05/12/26 12:00  Direct lot 2 : le passage unique de Sonnet (live-after)
+05/12/26 11:58  Direct lot 2 : sections du résumé tirées de la fiche, sans IA
+05/12/26 11:58  Direct lot 2 : lien de la session à l'appel, coûts du direct dans meeting_usage
+05/12/26 11:58  Direct lot 2 : règle de couverture du direct et décalage d'horloge
+05/12/26 11:57  Direct lot 2 : la transcription du direct au format de l'appel
+05/12/26 11:57  Direct lot 2 : transcription et moments du direct horodatés
+05/12/26 11:54  Direct lot 2 : plan détaillé (TDD) de l'après-appel rebranché, spec à jour de la maquette validée
+05/12/26 11:44  Direct lot 2 : défilement automatique du rejeu, bilan simplifié
+05/12/26 11:39  Direct lot 2 : bouton « Rejouer mon appel » et bilan de fin refait
+05/12/26 11:29  Direct lot 2 : la zone du rejeu suit la hauteur de chaque moment
+05/12/26 11:03  Direct lot 2 : rejeu, retouches de Zeilani
+05/12/26 10:53  Direct lot 2 : rejeu avec une seule barre, moments cliquables, scène fixe
+05/12/26 10:47  Barre du direct : une seule marge de 9 px et des arrondis concentriques ; pause recentrée ; panneau fermé sans animation au retour sur Meet
+05/12/26 10:43  Direct lot 2 : « Rejouer mon appel » dans la page, au CSS réel de l'app
+05/12/26 10:40  Extension : première ouverture du panneau sans saccade, fenêtre du direct ouverte en grand d'emblée
+05/12/26 10:35  Direct : plus d'erreur ni de barre décalée après un rechargement, plus de « déjà en direct », panneau qui s'ouvre sans saccade
+05/12/26 10:31  Direct lot 2 : maquette « Rejouer mon appel » au style réel de l'app
+05/12/26 10:24  Barre du direct : une seule fenêtre qui se transforme, sans saut
+05/12/26 10:13  Direct lot 2 : maquette du rejeu des moments (tâche 2.1, à valider)
+05/12/26 10:10  Extension : le rechargement injecte aussi live-state.js et live-view.js dans les onglets d'appel (la barre plantait avec « WeeclozLiveState is not defined »)
+05/12/26 10:04  Direct : en pause la carte « J'écoute » se ferme, et le panneau cède la place à la fenêtre du direct
+05/12/26 09:41  Fusion : le direct, lot 1 (service live, routes /api/live, extension 0.6.0, fiche finale)
+04/12/26 15:22  Direct : la fiche finale garde la dernière réplique (fiche refaite à la fin, 20 s au plus)
+03/12/26 11:54  Direct : « indisponible » dit à l'utilisateur, jeton AssemblyAI journalisé, essais manuels au guide
+03/12/26 11:53  Direct : l'extension ne peut plus se figer (fiche inattendue, tampon plein, échec audio, reprise des jetons)
+03/12/26 11:42  Direct : corrections de la relecture (numéros de tour après reprise, service qui ne plante plus sur une trame, sessions jamais connectées qui ne bloquent plus)
+03/12/26 11:37  Document pour l'avocat : le direct et la nouvelle offre (CGU et politique 0.5), seize points à valider, passages nouveaux ou modifiés surlignés
+03/12/26 11:30  Direct : extension 0.6.0 et guide de déploiement du lot 1
+03/12/26 11:25  Direct : l'interrupteur du direct dans le panneau, « Lancer le direct », sans la carte de conseil avant l'appel
+03/12/26 11:23  Direct : la fenêtre du direct dans l'onglet d'appel (barre, moment, J'écoute avec Mirage, fiche réduite, avertissements, clair et sombre)
+03/12/26 11:21  Direct : la page d'enregistrement ouvre le direct à côté du MediaRecorder, le fond relaie l'état à la barre
+03/12/26 11:20  Direct : l'état de la fenêtre du direct
+03/12/26 11:20  Direct : le client du direct (deux voix, relais des tours, reprise 60 s, jamais d'erreur vers l'enregistrement)
+03/12/26 11:20  Direct : l'extension sait ouvrir le direct, redemander des jetons, et relie l'envoi à la session
+03/12/26 11:20  Direct : le son des deux voix en PCM 16 kHz par paquets de 50 ms (rééchantillonneur sans dérive, processeur audio)
+03/12/26 11:19  Direct : le service apps/live (WebSocket, LiveCoach, 60 s de grâce, sessions perdues au redémarrage) et sa place dans la pile
+03/12/26 11:18  Direct : POST /api/live/start et /api/live/:id/tokens, droits, jetons AssemblyAI européens et jeton du service
+03/12/26 11:14  Direct : le jeton signé du service direct
+03/12/26 11:13  Direct : migration 0031, la table live_session et l'identifiant d'enregistrement de l'extension
+03/12/26 11:12  Direct : LiveCoach, le coach du laboratoire au fil des phrases (indication, fiche réduite, rappel, coûts)
+03/12/26 11:11  Direct : le test de longueur du prompt tient compte de la règle du sujet retirée
+03/12/26 11:11  Direct : le coach du laboratoire devient le paquet @weecloz/coach, sans la règle du sujet recopié
+03/12/26 11:00  Direct : plans détaillés du lot 1 (1a le serveur, 1b l'extension), reliés au plan en lots
+03/12/26 10:25  Direct : « J'écoute » avec l'animation Mirage de ldrs (MIT), choisie par Zeilani ; la spec le dit
+03/12/26 10:17  Direct : page de comparaison des animations de « J'écoute » (thinking-orbs, ldrs, SiriWave, lucide-animated ; MIT)
+03/12/26 10:13  Direct : panneau sans recharge tant qu'il reste des heures, « Heures de direct épuisées » avec la date de retour ; la spec le dit
+03/12/26 10:09  Direct : « En direct » en mot simple dans la barre, onde d'écoute de thinking-orbs (MIT), interrupteur pour enregistrer sans le direct ; la spec le dit
+03/12/26 09:11  Direct : maquette en clair et en sombre (thème du navigateur), qualification en segments, moments sans fond, plus de « Direct » animé, panneau sans conseil avec « Lancer le direct » ; la spec le dit
+02/12/26 15:32  Direct : la fenêtre en cartes séparées (moment, fiche), « J'écoute » quand rien n'est à signaler ; la spec le dit
+02/12/26 15:14  Direct : une seule fenêtre en haut à droite (barre, moment, fiche), faux Meet fidèle ; la spec le dit
+02/12/26 14:29  Direct : maquette de l'extension (barre, indication, fiche réduite, neuf états, panneau)
+02/12/26 14:08  Plan du direct dans le produit : six lots, tâches, estimations, chemin le plus court et maquette de l'extension détaillée
+02/12/26 14:02  Spec du direct : le panneau de l'extension et ses états rejoignent la maquette du lot 1
+02/12/26 12:40  Direct dans le produit : la spec (architecture A, coach Haiku seul et fiche allégée, après-appel rebranché, heures, garde-fous, nouvelle offre)
+02/12/26 11:39  Banc d'essai : l'étude de l'assistance en direct (sections 1 à 17) et ses rapports de recherche
+02/12/26 11:39  Banc d'essai : le coach en direct (guetteur Haiku, relais, fiche Sonnet), Haiku seul et la fiche allégée

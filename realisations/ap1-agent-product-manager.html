@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Mon agent IA sur le VPS suit l&#x27;activité Git de mon Mac et propose des recommandations.">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<script src="../assets/swarm.js?v=2" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete"><div class="dedans">
+<a class="marque" href="../index.html">zeilani@sio<b>:~$</b> portfolio</a>
+<nav class="nav" aria-label="Navigation principale"><ul><li><a href="../realisations.html" aria-current="page">réalisations</a></li><li><a href="../competences.html">compétences</a></li><li><a href="../veille.html">veille</a></li></ul></nav>
+<a class="bouton petit" href="../competences.html">tableau de synthèse</a>
+</div></header>
+<main id="contenu">
+<p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
+<h1>AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</h1>
+<p class="meta"><b>du 30/11/26 au 09/12/26</b> · Formation · atelier de professionnalisation 1</p>
+<div class="realisation">
+<div><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>01</span><h2>Contexte</h2></div><p>Je développe mon SaaS sur mon Mac ; mon agent IA (<strong>Hermes</strong>) tourne sur mon VPS. L'agent ne voyait pas où en était le développement.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>02</span><h2>Besoin et objectifs</h2></div><ul><li>Transmettre l'activité Git (branches, commits, noms de fichiers) au VPS, <strong>jamais le code</strong>.</li>
+<li>Laisser l'agent jouer le rôle de product manager : lire l'activité et proposer des recommandations, que j'accepte, refuse ou marque comme faites.</li>
+<li>Contrôler qui peut faire quoi (admin, développeur, agent).</li></ul></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>03</span><h2>Mon rôle</h2></div><p>Seul : conception, base de données, API, collecteur et tests.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>04</span><h2>Démarche et choix</h2></div><p>À chaque commit, un hook lance un <strong>collecteur Python</strong> qui envoie l'activité à une <strong>API Express</strong> ; celle-ci l'enregistre dans <strong>MySQL</strong> (contraintes, triggers d'historique). Les rôles passent par des jetons.</p>
+<p><strong>Choix argumenté :</strong> n'envoyer que les métadonnées Git plutôt que le code, parce que le VPS est exposé à Internet : en cas de fuite, le code reste sur mon Mac.</p>
+<p><strong>Choix argumenté :</strong> stocker l'empreinte SHA-256 des jetons plutôt que les jetons, parce qu'une copie de la base ne donne alors aucun accès.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>05</span><h2>Difficultés et erreurs</h2></div><p><span class="a-completer">à compléter : une difficulté rencontrée pendant l'AP et comment tu l'as résolue</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>06</span><h2>Résultat</h2></div><p>API fonctionnelle avec filtres (activité, branches, recommandations), transitions de statut contrôlées (409 si interdite), historique écrit par trigger. Un compte désactivé est refusé (401). 16 tests Jest + supertest et 3 tests pytest.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>07</span><h2>Compétences mobilisées</h2></div><div class="comp"><b>Gérer le patrimoine informatique</b>Mettre en place et vérifier les niveaux d&#x27;habilitation associés à un service : rôles admin, développeur et agent, vérifiés par les tests.</div><div class="comp"><b>Travailler en mode projet</b>Évaluer les indicateurs de suivi d&#x27;un projet et analyser les écarts : l&#x27;API donne l&#x27;activité par branche et l&#x27;agent compare l&#x27;avancement aux priorités.</div></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>08</span><h2>Productions et preuves</h2></div><ul class="preuves"><li><a class="nom" href="../preuves/ap1-historique-git.txt">Historique Git de l'AP 1</a><span class="niveau">niveau 4</span><p>Commits datés, une étape par commit.</p></li><li><a class="nom" href="../preuves/ap1-rapport-tests.txt">Rapport de tests</a><span class="niveau">niveau 2</span><p>16 tests de l'API et 3 tests du collecteur, avec leurs résultats.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>09</span><h2>Bilan</h2></div><p><span class="a-completer">à compléter : ce que tu retiens de l'AP 1, une fois terminée</span></p></section><nav class="suite" aria-label="Autres réalisations"><a href="veille-securite-ia.html">&lt;- Veille technologique — Sécuriser des applications d&#x27;IA en production</a><a href="ap2-assistant-garde-anti-injection.html">AP 2 — Assistant du site Weecloz avec garde anti-injection -&gt;</a></nav></div>
+<aside class="enbref" aria-label="En bref"><dl>
+<dt>période</dt><dd>du 30/11/26 au 09/12/26</dd>
+<dt>cadre</dt><dd>Formation · atelier de professionnalisation 1</dd>
+<dt>compétences</dt><dd>Gérer le patrimoine informatique<br>Travailler en mode projet</dd>
+<dt>preuves</dt><dd>2 documents, rubrique 08</dd>
+</dl><a class="bouton" href="../competences.html">tableau de synthèse</a></aside>
+</div>
+</main>
+<footer class="pied"><div class="dedans">
+<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
+<span><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
+</div></footer>
+</body>
+</html>

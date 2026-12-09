@@ -1,0 +1,13 @@
+# AP 2 — historique Git
+
+09/12/26 14:29  Fiche descriptive E6 de la réalisation 2 remplie
+09/12/26 14:24  README : retire la mesure en double
+09/12/26 14:24  Mesure du jeu d'attaques avec JEV : 32/32 bloquées, 0 faux positif
+09/12/26 14:17  Juge : remplacement du LLM par JEV (TypeSafe AI), question Choice + probabilités
+09/12/26 14:03  Documentation : README, architecture, MLD, évolutions probables
+09/12/26 14:03  Sauvegarde/restauration de la base avec sha256 et rotation
+09/12/26 14:03  Tests pytest + jeu d'attaques rejouable (taux de blocage, faux positifs)
+09/12/26 14:03  Appli Flask : chat, back-office par rôles, vérification des documents
+09/12/26 14:03  Garde anti-injection : règles, juge LLM (JSON), filtre de sortie
+09/12/26 14:03  RAG : fiches du site + recherche plein texte FTS5
+09/12/26 14:03  BDD : schéma SQLite (contraintes, triggers, vue) + jeu d'essai

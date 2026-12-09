@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Reconstituer une attaque complète à partir d&#x27;une capture réseau : de la reconnaissance à l&#x27;exfiltration.">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<script src="../assets/swarm.js?v=2" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete"><div class="dedans">
+<a class="marque" href="../index.html">zeilani@sio<b>:~$</b> portfolio</a>
+<nav class="nav" aria-label="Navigation principale"><ul><li><a href="../realisations.html" aria-current="page">réalisations</a></li><li><a href="../competences.html">compétences</a></li><li><a href="../veille.html">veille</a></li></ul></nav>
+<a class="bouton petit" href="../competences.html">tableau de synthèse</a>
+</div></header>
+<main id="contenu">
+<p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
+<h1>Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</h1>
+<p class="meta"><b>du 10/11/26 au 10/11/26</b> · Formation · TP « Le poste qui parlait trop »</p>
+<div class="realisation">
+<div><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>01</span><h2>Contexte</h2></div><p>TP de cybersécurité de Nexa Digital School. Organisation fictive : le laboratoire <strong>GSB</strong>. Un poste a subi une intrusion ; on dispose d'une seule capture réseau, <code>gsb-incident.pcap</code>.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>02</span><h2>Besoin et objectifs</h2></div><p>Répondre à l'incident : identifier l'attaquant, comprendre comment il est entré, ce qu'il a volé et où il l'a envoyé, pour savoir quoi corriger.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>03</span><h2>Mon rôle</h2></div><p>Seul, dans le rôle de l'enquêteur : analyse de la capture avec Wireshark, rédaction du carnet d'enquête. <span class="a-completer">à compléter : le script casseur.py : écrit par toi ou fourni ?</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>04</span><h2>Démarche et choix</h2></div><p>Cinq étapes, chacune avec sa preuve dans la capture : reconnaissance, intrusion, élévation, vol de données, exfiltration.</p>
+<p><strong>Choix argumenté :</strong> commencer par les paquets SYN plutôt que lire la capture dans l'ordre, parce qu'un scan de ports laisse une signature nette (une rafale de SYN sans échange derrière) qui donne tout de suite l'adresse de l'attaquant.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>05</span><h2>Difficultés et erreurs</h2></div><p><span class="a-completer">à compléter : ce qui t'a bloqué (un filtre Wireshark, une étape) et comment tu t'en es sorti</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>06</span><h2>Résultat</h2></div><ul><li><strong>Reconnaissance :</strong> scan de 19 ports depuis 192.168.10.66.</li>
+<li><strong>Intrusion :</strong> connexion réussie au 7e essai avec un mot de passe faible.</li>
+<li><strong>Élévation :</strong> accès à la zone admin après un premier refus 401.</li>
+<li><strong>Vol :</strong> identifiants FTP lisibles en clair, récupération d'un fichier de 6 comptes aux mots de passe hachés en MD5.</li>
+<li><strong>Exfiltration :</strong> envoi vers un domaine trompeur (« backup-sync… »).</li></ul>
+<p>Ce qu'il faudrait corriger : des protocoles chiffrés au lieu de FTP et HTTP en clair, des mots de passe robustes, un hachage adapté (bcrypt ou Argon2, pas MD5) et la surveillance des flux sortants.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>07</span><h2>Compétences mobilisées</h2></div><div class="comp"><b>Répondre aux incidents et aux demandes d'assistance et d'évolution</b>Traiter des demandes concernant les services réseau et système, applicatifs. Incident analysé avec un outil adapté, diagnostic étape par étape, compte rendu écrit.</div></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>08</span><h2>Productions et preuves</h2></div><ul class="preuves"><li><a class="nom" href="../preuves/carnet-enquete-wireshark.txt">Carnet d'enquête</a><span class="niveau">niveau 3</span><p>Les 5 étapes de l'attaque avec la preuve trouvée dans la capture et ce qu'elle révèle (fichier du 10/11/26).</p></li><li><a class="nom" href="../preuves/casseur.py">Script casseur.py</a><span class="niveau">niveau 2</span><p>Teste un dictionnaire contre les empreintes MD5 volées, pour montrer pourquoi MD5 ne protège pas des mots de passe.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>09</span><h2>Bilan</h2></div><p>J'ai compris concrètement ce que « en clair » veut dire : tout ce qui passe en FTP ou en HTTP se lit dans Wireshark. Ça a changé ma façon de voir mes propres serveurs : dans mes projets, les mots de passe et jetons ne sont jamais stockés en clair (empreintes SHA-256 des jetons dans l'AP 1).</p></section><nav class="suite" aria-label="Autres réalisations"><a href="weecloz-presence-en-ligne.html">&lt;- Weecloz — Faire évoluer le site et la présence en ligne de la startup</a><a href="veille-securite-ia.html">Veille technologique — Sécuriser des applications d&#x27;IA en production -&gt;</a></nav></div>
+<aside class="enbref" aria-label="En bref"><dl>
+<dt>période</dt><dd>du 10/11/26 au 10/11/26</dd>
+<dt>cadre</dt><dd>Formation · TP « Le poste qui parlait trop »</dd>
+<dt>compétences</dt><dd>Répondre aux incidents et aux demandes d'assistance et d'évolution</dd>
+<dt>preuves</dt><dd>2 documents, rubrique 08</dd>
+</dl><a class="bouton" href="../competences.html">tableau de synthèse</a></aside>
+</div>
+</main>
+<footer class="pied"><div class="dedans">
+<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
+<span><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
+</div></footer>
+</body>
+</html>

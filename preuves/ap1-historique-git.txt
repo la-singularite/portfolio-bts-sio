@@ -1,0 +1,9 @@
+# AP 1 — historique Git
+
+09/12/26 14:26  Documentation : README, architecture, MLD, déploiement VPS, tests, évolutions
+09/12/26 14:26  Skill Hermes pm-saas : routine du product manager
+09/12/26 14:22  Docker compose (MySQL 8.4 + API), .env.example, .gitignore
+09/12/26 14:22  Collecteur Python (Mac) + tests pytest + hook post-commit
+09/12/26 14:22  Tests Jest/supertest de l'API (16 tests)
+09/12/26 14:22  API Express : synchro, activité, branches, recommandations, rôles
+09/12/26 14:22  Base de données : schéma, triggers et jeu d'essai
