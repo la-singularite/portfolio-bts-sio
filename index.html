@@ -3,87 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
 <title>Accueil · Zeïlani Halilou · BTS SIO SLAM</title>
-<meta name="description" content="Portfolio BTS SIO SLAM de Zeïlani Halilou">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<meta name="description" content="Portfolio BTS SIO SLAM de Zeïlani Halilou : tableau de synthèse E5, sept réalisations avec leurs preuves, veille technologique.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
-<script src="assets/swarm.js?v=2" defer></script>
+<!-- Ce petit script s'exécute AVANT le premier affichage.
+     Si les animations sont permises, il pose la classe « essaim » sur <html> :
+     le CSS cache alors les pièces que les agents vont construire (aucun flash).
+     Sans JavaScript, ou avec « réduire les animations », la classe n'est jamais
+     posée : tout le contenu s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/ascii.js" defer></script>
+<script src="assets/figures.js" defer></script>
+<script src="assets/page.js" defer></script>
+<script src="assets/essaim.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="entete"><div class="dedans">
-<a class="marque" href="index.html">zeilani@sio<b>:~$</b> portfolio</a>
-<nav class="nav" aria-label="Navigation principale"><ul><li><a href="realisations.html">réalisations</a></li><li><a href="competences.html">compétences</a></li><li><a href="veille.html">veille</a></li></ul></nav>
-<a class="bouton petit" href="competences.html">tableau de synthèse</a>
-</div></header>
+
+<!-- ============ Barre de navigation : marque · section courante · statut · 3 liens ============
+     Elle n'est JAMAIS construite par l'essaim : visible et cliquable dès la première image. -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>accueil</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="realisations.html">réalisations</a></li>
+        <li><a href="competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <main id="contenu">
-<section class="heros" data-build data-agents="5" aria-labelledby="titre-accueil">
-<pre class="champ" aria-hidden="true"></pre>
-<p class="invite"><b>$</b> cat objectif.txt</p>
-<h1 id="titre-accueil">Entreprendre dans l'IA, <br><span class="doux">sur des bases solides.</span></h1>
-<p class="chapeau">Portfolio de <strong>Zeïlani Halilou</strong>, étudiant en BTS SIO option SLAM à Nexa Digital School, Lyon.</p>
-<div class="boutons"><a class="bouton principal" href="#competences">découvrir mes compétences</a><a class="bouton" href="competences.html">tableau de synthèse</a></div>
+
+<!-- ============ Hero : un titre énorme, un seul appel à l'action ============ -->
+<section class="hero" id="accueil" data-section="00 accueil" aria-labelledby="titre-accueil">
+  <canvas class="hero-champ" data-champ aria-hidden="true"></canvas>
+  <!-- data-priorite = rang dans la file (1 d'abord) : titre, chapeau, puis ces lignes, puis le cadre du CTA -->
+  <div class="conteneur hero-haut" data-piece="liste" data-priorite="3">
+    <p class="meta">portfolio · épreuve E5</p>
+    <p class="meta">bts sio · option slam</p>
+    <p class="meta" aria-hidden="true">lyon · 45°45′N 4°50′E</p>
+  </div>
+  <div class="conteneur hero-bas">
+    <!-- Deux lignes, deux pièces : deux agents les tapent en parallèle -->
+    <h1 id="titre-accueil"><span class="h1-l1" data-piece="titre">Entreprendre dans&nbsp;l'IA,</span> <span class="h1-l2" data-piece="titre">sur des bases&nbsp;solides.</span></h1>
+    <p class="chapeau" data-piece="texte">Portfolio de <strong>Zeïlani Halilou</strong>, étudiant en BTS SIO option SLAM à Nexa Digital School, Lyon.</p>
+    <!-- data-piece="cadre" : le CTA n'est JAMAIS caché (visible et cliquable dès la 1re image) ;
+         un agent vient seulement l'encadrer, une fois le titre lancé -->
+    <div class="hero-action" data-piece="cadre" data-priorite="4">
+      <a class="cta" href="competences.html">ouvrir le tableau de synthèse<span class="cta-fleche" aria-hidden="true">→</span></a>
+      <p class="cta-note">6 compétences × 7 réalisations<span class="cta-sep"> · </span><span class="cta-fin">.xlsx officiel</span></p>
+    </div>
+  </div>
 </section>
 
-<section id="parcours" class="bloc lp" data-build data-agents="3"><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span>
-<p class="etiquette">01 · parcours</p>
-<h2>Fondateur d'une startup IA,<br>étudiant pour en maîtriser les bases.</h2>
-<ol class="frise">
-<li><b>2022</b><span>Je découvre ChatGPT et j'utilise l'IA chaque jour depuis.</span></li>
-<li><b>08/2026</b><span>Je lance <strong>Weecloz</strong>, un assistant IA qui coache les commerciaux pendant leurs appels.</span></li>
-<li><b>09/2026</b><span>J'entre en <strong>BTS SIO option SLAM</strong> à Nexa Digital School, Lyon.</span></li>
-<li><b>à venir</b><span>Stage de 1re année.</span></li>
-</ol>
-<p><span class="a-completer">à compléter : ce que tu veux ajouter sur ton parcours</span></p>
-<details><summary>TP réalisés en formation (17)</summary><ul class="liste-mono"><li>Installer Linux sur une VM</li><li>Docker : conteneurs et déploiement</li><li>Le ver en Rust : comprendre pour défendre</li><li>Découvrir le réseau : IP, ping et exploration</li><li>L'adressage IP</li><li>NetMapper : ton réseau prend forme</li><li>HTML : ta première page web</li><li>CSS : mettre en forme</li><li>Le prompt n'est pas un mur (injection de prompt)</li><li>SQL et bases de données</li><li>Sauvegarde et restauration</li><li>Enquête Wireshark : le poste qui parlait trop</li><li>Enquête OSINT</li><li>Atelier terminal</li><li>Automatiser de petites tâches (scripts)</li><li>Gérer un parc avec GLPI</li><li>Hackathon startup : ta startup en une semaine</li></ul></details>
-<details><summary>Mon environnement d'apprentissage</summary><ul>
-<li><strong>Agents de code</strong> (Claude Code) : je leur confie l'écriture du code, je relis, je teste, je décide.</li>
-<li><strong>Mon Mac</strong> pour développer, <strong>deux VPS</strong> : la production de Weecloz et mes agents.</li>
-<li><strong>X, Reddit, LinkedIn</strong> et un agent de veille autonome.</li>
-<li><strong>Les cours et TP</strong> de Nexa Digital School pour les bases : réseau, systèmes, BDD, sécurité.</li></ul></details>
+<!-- ============ 01 · Parcours : texte court + frise ASCII ============ -->
+<section class="section" id="parcours" data-section="01 parcours" aria-labelledby="t-parcours">
+  <div class="conteneur">
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>01</b>/05 · parcours</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <h2 id="t-parcours" data-piece="titre">Fondateur d'une startup&nbsp;IA, <br>étudiant pour en maîtriser les&nbsp;bases.</h2>
+
+    <div class="duo">
+      <div class="duo-texte">
+        <ol class="jalons">
+          <li data-piece="rang"><b class="jalon-date">2022</b><span>Je découvre ChatGPT et j'utilise l'IA chaque jour depuis.</span></li>
+          <li data-piece="rang"><b class="jalon-date">08/2026</b><span>Je lance <strong>Weecloz</strong>, un assistant IA qui coache les commerciaux pendant leurs appels.</span></li>
+          <li data-piece="rang"><b class="jalon-date">09/2026</b><span>J'entre en <strong>BTS SIO option SLAM</strong> à Nexa Digital School, Lyon.</span></li>
+          <li class="jalon-avenir" data-piece="rang"><b class="jalon-date">à venir</b><span>Stage de 1re année.</span></li>
+        </ol>
+        <p class="a-completer" data-piece="texte">à compléter : ce que tu veux ajouter sur ton parcours</p>
+      </div>
+
+      <figure class="figure duo-figure" data-figure data-piece="figure" data-flux="0,3 59,3" data-pouls="42,3">
+<pre role="img" aria-label="Frise de 2022 à 2027 : ChatGPT en 2022 et l'IA chaque jour depuis, Weecloz en août 2026, BTS SIO SLAM en septembre 2026, stage de première année à venir.">        l'ia, chaque jour
+        ░░░░░░░▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓█████████
+2022     2023     2024     2025     2026     2027
+├───────●┼────────┼────────┼────────┼────●<b>●</b>─-┼- ○ - - - - -
+        │                                ││     │
+        └─ chatgpt                       ││     └─ stage
+                        <i>weecloz</i> · 08/26 ─┘│        1re année
+                   <b>bts sio slam</b> · 09/26 ──┘</pre>
+        <figcaption><span>fig. 01</span> frise · 2022 → 2027</figcaption>
+      </figure>
+    </div>
+
+    <div class="tiroirs">
+      <details class="tiroir" data-piece="bloc">
+        <summary>TP réalisés en formation <span class="tiroir-n">(17)</span></summary>
+        <ol class="tp">
+          <li>Installer Linux sur une VM</li><li>Docker : conteneurs et déploiement</li><li>Le ver en Rust : comprendre pour défendre</li><li>Découvrir le réseau : IP, ping et exploration</li><li>L'adressage IP</li><li>NetMapper : ton réseau prend forme</li><li>HTML : ta première page web</li><li>CSS : mettre en forme</li><li>Le prompt n'est pas un mur (injection de prompt)</li><li>SQL et bases de données</li><li>Sauvegarde et restauration</li><li>Enquête Wireshark : le poste qui parlait trop</li><li>Enquête OSINT</li><li>Atelier terminal</li><li>Automatiser de petites tâches (scripts)</li><li>Gérer un parc avec GLPI</li><li>Hackathon startup : ta startup en une semaine</li>
+        </ol>
+      </details>
+      <details class="tiroir" data-piece="bloc">
+        <summary>Mon environnement d'apprentissage</summary>
+        <ul class="env">
+          <li><strong>Agents de code</strong> (Claude Code) : je leur confie l'écriture du code, je relis, je teste, je décide.</li>
+          <li><strong>Mon Mac</strong> pour développer, <strong>deux VPS</strong> : la production de Weecloz et mes agents.</li>
+          <li><strong>X, Reddit, LinkedIn</strong> et un agent de veille autonome.</li>
+          <li><strong>Les cours et TP</strong> de Nexa Digital School pour les bases : réseau, systèmes, BDD, sécurité.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
 </section>
 
-<section id="realisations" class="bloc lp" data-build data-agents="4"><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span>
-<p class="etiquette">02 · réalisations</p>
-<h2>Sept réalisations,<br>chacune avec ses preuves datées.</h2>
-<div class="chiffres">
-<div><b>637</b><span>commits sur Weecloz en production</span></div>
-<div><b>2</b><span>incidents de production résolus</span></div>
-<div><b>32/32</b><span>attaques bloquées par la garde de l'AP 2</span></div>
-</div>
-<ul class="liste-real"><li><a href="realisations/weecloz-hackathon-coaching-direct.html">Weecloz — Développer le coaching en direct pendant le hackathon</a><span class="pastilles"><span class="pastille oui">mode projet</span></span></li><li><a href="realisations/weecloz-mise-en-production.html">Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</a><span class="pastilles"><span class="pastille oui">patrimoine</span><span class="pastille oui">incidents</span><span class="pastille oui">mise à disposition</span></span></li><li><a href="realisations/weecloz-presence-en-ligne.html">Weecloz — Faire évoluer le site et la présence en ligne de la startup</a><span class="pastilles"><span class="pastille oui">présence en ligne</span></span></li><li><a href="realisations/enquete-wireshark.html">Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a><span class="pastilles"><span class="pastille oui">incidents</span></span></li><li><a href="realisations/veille-securite-ia.html">Veille technologique — Sécuriser des applications d&#x27;IA en production</a><span class="pastilles"><span class="pastille oui">dév. professionnel</span></span></li><li><a href="realisations/ap1-agent-product-manager.html">AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a><span class="pastilles"><span class="pastille oui">patrimoine</span><span class="pastille oui">mode projet</span></span></li><li><a href="realisations/ap2-assistant-garde-anti-injection.html">AP 2 — Assistant du site Weecloz avec garde anti-injection</a><span class="pastilles"><span class="pastille oui">patrimoine</span><span class="pastille oui">présence en ligne</span><span class="pastille oui">mise à disposition</span></span></li></ul>
-<div class="boutons"><a class="bouton principal" href="realisations.html">voir toutes les réalisations</a></div>
+<!-- ============ 02 · Réalisations : chiffres + matrice réalisations × compétences ============ -->
+<section class="section" id="realisations" data-section="02 réalisations" aria-labelledby="t-realisations">
+  <div class="conteneur">
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>02</b>/05 · réalisations</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <h2 id="t-realisations" data-piece="titre">Sept réalisations, <br>chacune avec ses preuves&nbsp;datées.</h2>
+
+    <div class="chiffres">
+      <p class="chiffre" data-piece="bloc"><b><span class="compte" style="--n:3" data-compte="637">637</span></b><span class="chiffre-txt">commits sur Weecloz en production</span></p>
+      <p class="chiffre" data-piece="bloc"><b><span class="compte" style="--n:1" data-compte="2">2</span></b><span class="chiffre-txt">incidents de production résolus</span></p>
+      <p class="chiffre" data-piece="bloc"><b><span class="compte" style="--n:2" data-compte="32">32</span><span class="chiffre-sur">/32</span></b><span class="chiffre-txt">attaques bloquées par la garde de l'AP&nbsp;2</span></p>
+    </div>
+
+    <!-- La matrice : une réalisation par ligne, une colonne par compétence du bloc 1 -->
+    <div class="matrice">
+      <div class="m-entete" data-piece="balayage" aria-hidden="true">
+        <span class="m-num">n°</span>
+        <span class="m-titre">réalisation · <span class="menthe">X</span> = preuve</span>
+        <span class="m-c" title="Gérer le patrimoine informatique">patrimoine</span>
+        <span class="m-c" title="Répondre aux incidents et aux demandes d'assistance et d'évolution">incidents</span>
+        <span class="m-c" title="Développer la présence en ligne de l'organisation">présence en&nbsp;ligne</span>
+        <span class="m-c" title="Travailler en mode projet">mode projet</span>
+        <span class="m-c" title="Mettre à disposition des utilisateurs un service informatique">mise à disposition</span>
+        <span class="m-c" title="Organiser son développement professionnel">dév. professionnel</span>
+        <span class="m-go"></span>
+      </div>
+      <ol class="m-liste">
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">01</span>
+          <a class="m-titre" href="realisations/weecloz-hackathon-coaching-direct.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Développer le coaching en direct pendant le hackathon</span></a>
+          <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>mode projet</span>
+        </li>
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">02</span>
+          <a class="m-titre" href="realisations/weecloz-mise-en-production.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Mettre l'application en production sur un VPS et traiter ses incidents</span></a>
+          <span class="m-c oui" aria-hidden="true">X</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · incidents · mise à disposition</span>
+        </li>
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">03</span>
+          <a class="m-titre" href="realisations/weecloz-presence-en-ligne.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Faire évoluer le site et la présence en ligne de la startup</span></a>
+          <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>présence en ligne</span>
+        </li>
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">04</span>
+          <a class="m-titre" href="realisations/enquete-wireshark.html"><span class="m-projet">Enquête Wireshark<span class="sr"> — </span></span><span class="m-intitule">Analyser l'intrusion sur le poste qui parlait trop</span></a>
+          <span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>incidents</span>
+        </li>
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">05</span>
+          <a class="m-titre" href="realisations/veille-securite-ia.html"><span class="m-projet">Veille technologique<span class="sr"> — </span></span><span class="m-intitule">Sécuriser des applications d'IA en production</span></a>
+          <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>dév. professionnel</span>
+        </li>
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">06</span>
+          <a class="m-titre" href="realisations/ap1-agent-product-manager.html"><span class="m-projet">AP 1<span class="sr"> — </span></span><span class="m-intitule">Agent product manager : suivre le développement du Mac depuis le VPS</span></a>
+          <span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · mode projet</span>
+        </li>
+        <li class="m-ligne" data-piece="rang">
+          <span class="m-num" aria-hidden="true">07</span>
+          <a class="m-titre" href="realisations/ap2-assistant-garde-anti-injection.html"><span class="m-projet">AP 2<span class="sr"> — </span></span><span class="m-intitule">Assistant du site Weecloz avec garde anti-injection</span></a>
+          <span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span>
+          <span class="m-go" aria-hidden="true">→</span>
+          <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · présence en ligne · mise à disposition</span>
+        </li>
+      </ol>
+      <div class="m-total" data-piece="balayage" aria-hidden="true">
+        <span class="m-num">Σ</span>
+        <span class="m-titre">réalisations par compétence</span>
+        <span class="m-c">3</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">1</span>
+        <span class="m-go"></span>
+      </div>
+    </div>
+
+    <p class="liens" data-piece="texte"><a class="lien" href="realisations.html"><span class="lien-signe" aria-hidden="true">→</span>voir toutes les réalisations</a></p>
+  </div>
 </section>
 
-<section id="competences" class="bloc lp" data-build data-agents="4"><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span>
-<p class="etiquette">03 · compétences</p>
-<h2>Les six compétences du bloc 1,<br>une croix seulement avec une preuve.</h2>
-<ul class="liste-comp"><li><span class="nb">3</span><span>Gérer le patrimoine informatique</span></li><li><span class="nb">2</span><span>Répondre aux incidents et aux demandes d'assistance et d'évolution</span></li><li><span class="nb">2</span><span>Développer la présence en ligne de l'organisation</span></li><li><span class="nb">2</span><span>Travailler en mode projet</span></li><li><span class="nb">2</span><span>Mettre à disposition des utilisateurs un service informatique</span></li><li><span class="nb">1</span><span>Organiser son développement professionnel</span></li></ul>
-<p class="meta">nombre de réalisations qui mobilisent chaque compétence</p>
-<div class="boutons"><a class="bouton principal" href="competences.html">ouvrir le tableau de synthèse</a><a class="bouton" href="E5_tableau_synthese.xlsx" download>télécharger le .xlsx</a></div>
+<!-- ============ 03 · Compétences : barres ASCII sur 7 réalisations ============ -->
+<section class="section" id="competences" data-section="03 compétences" aria-labelledby="t-competences">
+  <div class="conteneur">
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>03</b>/05 · compétences</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <h2 id="t-competences" data-piece="titre">Les six compétences du bloc&nbsp;1, <br>une croix seulement avec une&nbsp;preuve.</h2>
+
+    <!-- Chaque ligne est une petite figure (une pièce) : un agent écrit sa barre case par case
+         sur un canvas quand CETTE ligne arrive à l'écran (pas toute la liste d'un coup) -->
+    <ol class="comp">
+      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">01</span><span class="comp-nom">Gérer le patrimoine informatique</span><span class="barre" data-figure-src aria-hidden="true"><i>███</i>░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>3<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
+      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">02</span><span class="comp-nom">Répondre aux incidents et aux demandes d'assistance et d'évolution</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
+      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">03</span><span class="comp-nom">Développer la présence en ligne de l'organisation</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
+      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">04</span><span class="comp-nom">Travailler en mode projet</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
+      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">05</span><span class="comp-nom">Mettre à disposition des utilisateurs un service informatique</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
+      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">06</span><span class="comp-nom">Organiser son développement professionnel</span><span class="barre" data-figure-src aria-hidden="true"><i>█</i>░░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>1<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisation sur 7</span></span></li>
+    </ol>
+    <p class="meta comp-meta" data-piece="texte">nombre de réalisations qui mobilisent chaque compétence · 1 case = 1 réalisation</p>
+
+    <p class="liens" data-piece="texte">
+      <a class="lien" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>ouvrir le tableau de synthèse</a>
+      <a class="lien" href="E5_tableau_synthese.xlsx" download><span class="lien-signe" aria-hidden="true">↓</span>télécharger le .xlsx</a>
+    </p>
+  </div>
 </section>
 
-<section id="veille" class="bloc lp" data-build data-agents="3"><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span>
-<p class="etiquette">04 · veille</p>
-<h2>Sécuriser des applications d'IA<br>en production.</h2>
-<p>Modèles juges contre l'injection de prompt, cryptographie post-quantique, chiffrement des données des utilisateurs. Une veille qui se transforme en actions : le juge JEV, découvert en veille, bloque aujourd'hui 100 % des attaques de mon AP 2.</p>
-<div class="boutons"><a class="bouton principal" href="veille.html">lire mes notes de veille</a></div>
+<!-- ============ 04 · Veille : texte + radar ASCII ============ -->
+<section class="section" id="veille" data-section="04 veille" aria-labelledby="t-veille">
+  <div class="conteneur">
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>04</b>/05 · veille</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <h2 id="t-veille" data-piece="titre">Sécuriser des applications d'IA <br>en&nbsp;production.</h2>
+
+    <div class="duo">
+      <div class="duo-texte">
+        <p class="paragraphe" data-piece="texte">Modèles juges contre l'injection de prompt, cryptographie post-quantique, chiffrement des données des utilisateurs. Une veille qui se transforme en actions : le juge JEV, découvert en veille, bloque aujourd'hui 100&nbsp;% des attaques de mon AP&nbsp;2.</p>
+        <p class="liens" data-piece="texte"><a class="lien" href="veille.html"><span class="lien-signe" aria-hidden="true">→</span>lire mes notes de veille</a></p>
+      </div>
+
+      <figure class="figure duo-figure" data-figure data-piece="figure" data-grille="non" data-radar="26,12,2.15" data-pouls="29,10 17,7 42,6">
+<pre role="img" aria-label="Radar de veille : le juge JEV est adopté, l'échange de clés SSH ML-KEM est à tester, le chiffrement des données est à suivre.">                   ···············
+              ······      │      ······
+          ····                         ····
+        ···               │               ···
+      ···           ·············           ···
+    ···         ·····     │     ·····         ···
+   ··         ···                   ···   ○ chiffrement
+  ··  ssh ml-kem ●        │           ···        ··
+ ··        ··         ·········         ··        ··
+ ·        ··       ····   │   ····       ··        ·
+··       ··       ··         <b>● juge jev</b>   ··       ··
+·        ·       ··       │       ··       ·        ·
+┴────────┴───────┴────────┴────────┴───────┴────────┴
+                           adopté  à tester à suivre</pre>
+        <figcaption><span>fig. 02</span> radar de veille · 09/12/26</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
-<section id="projet" class="bloc lp" data-build data-agents="3"><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span>
-<p class="etiquette">05 · projet professionnel</p>
-<h2>Développer Weecloz,<br>puis entreprendre avec l'IA.</h2>
-<div class="colonnes">
-<div><h3>Après le BTS</h3><p>Faire de Weecloz une entreprise solide, puis reprendre des entreprises et les transformer grâce à l'IA.</p></div>
-<div><h3>Pourquoi le BTS SIO</h3><p>Sans bases solides, on n'obtient pas de bons résultats de l'IA. Pour diriger des agents de code, il faut savoir développer.</p></div>
-<div><h3>Ce qu'il me manque</h3><ul><li>Lire et comprendre le code ligne à ligne</li><li>Bases de données relationnelles</li><li>Sécurité et cryptographie</li></ul><p>Certifications envisagées : SecNumacadémie (ANSSI), atelier RGPD (CNIL). <span class="a-completer">à compléter : confirmer</span></p></div>
-</div>
-<div class="boutons"><a class="bouton" href="https://www.linkedin.com/in/zeilani/">mon profil linkedin</a></div>
+<!-- ============ 05 · Projet professionnel ============ -->
+<section class="section" id="projet" data-section="05 projet pro" aria-labelledby="t-projet">
+  <div class="conteneur">
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>05</b>/05 · projet professionnel</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <h2 id="t-projet" data-piece="titre">Développer Weecloz, <br>puis entreprendre avec&nbsp;l'IA.</h2>
+    <div class="trois">
+      <div class="col">
+        <h3 data-piece="titre">Après le BTS</h3>
+        <p data-piece="texte">Faire de Weecloz une entreprise solide, puis reprendre des entreprises et les transformer grâce à l'IA.</p>
+      </div>
+      <div class="col">
+        <h3 data-piece="titre">Pourquoi le BTS SIO</h3>
+        <p data-piece="texte">Sans bases solides, on n'obtient pas de bons résultats de l'IA. Pour diriger des agents de code, il faut savoir développer.</p>
+      </div>
+      <div class="col">
+        <h3 data-piece="titre">Ce qu'il me manque</h3>
+        <ul class="manque" data-piece="liste">
+          <li>Lire et comprendre le code ligne à ligne</li>
+          <li>Bases de données relationnelles</li>
+          <li>Sécurité et cryptographie</li>
+        </ul>
+        <p data-piece="texte">Certifications envisagées : SecNumacadémie (ANSSI), atelier RGPD (CNIL). <span class="a-completer">à compléter : confirmer</span></p>
+      </div>
+    </div>
+    <p class="liens" data-piece="texte"><a class="lien" href="https://www.linkedin.com/in/zeilani/"><span class="lien-signe" aria-hidden="true">→</span>mon profil linkedin</a></p>
+  </div>
 </section>
 </main>
-<footer class="pied"><div class="dedans">
-<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
-<span><a href="mentions-legales.html">Mentions légales</a> · <a href="competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
-</div></footer>
+
+<!-- ============ Pied de page : le nom en ASCII (généré depuis la vraie police) ============ -->
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <figure class="figure pied-nom" data-figure data-piece="figure" data-ecriture="vague" data-ecrivains="1" data-reflet data-grille="non" data-ton="nom" aria-hidden="true">
+      <pre data-enseigne="Zeïlani Halilou"></pre>
+    </figure>
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

@@ -3,39 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
 <title>AP 2 — Assistant du site Weecloz avec garde anti-injection · Zeïlani Halilou · BTS SIO SLAM</title>
 <meta name="description" content="Un chatbot qui répond avec les contenus du site (RAG), protégé par une garde qui bloque les injections de prompt.">
-<link rel="stylesheet" href="../assets/style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
-<script src="../assets/swarm.js?v=2" defer></script>
+<!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
+     cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
+     avec « réduire les animations », tout s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/ascii.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/page.js" defer></script>
+<script src="../assets/essaim.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="entete"><div class="dedans">
-<a class="marque" href="../index.html">zeilani@sio<b>:~$</b> portfolio</a>
-<nav class="nav" aria-label="Navigation principale"><ul><li><a href="../realisations.html" aria-current="page">réalisations</a></li><li><a href="../competences.html">compétences</a></li><li><a href="../veille.html">veille</a></li></ul></nav>
-<a class="bouton petit" href="../competences.html">tableau de synthèse</a>
-</div></header>
+
+<!-- Barre de navigation : jamais construite par l'essaim, visible dès la première image -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="../index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>réalisation</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../realisations.html" aria-current="true">réalisations</a></li>
+        <li><a href="../competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="../veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <main id="contenu">
-<p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
-<h1>AP 2 — Assistant du site Weecloz avec garde anti-injection</h1>
-<p class="meta"><b>du 30/11/26 au 08/12/26</b> · Formation · atelier de professionnalisation 2</p>
-<div class="realisation">
-<div><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>01</span><h2>Contexte</h2></div><p>Les visiteurs du site Weecloz posent des questions sur l'offre. Le TP « Le prompt n'est pas un mur » m'a montré qu'un chatbot se détourne facilement : jeu de rôle, fausse autorité, injection cachée dans un document.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>02</span><h2>Besoin et objectifs</h2></div><ul><li>Un assistant qui répond <strong>uniquement</strong> à partir des contenus du site (RAG sur 8 fiches).</li>
-<li>Une <strong>garde</strong> qui analyse chaque message avant le modèle principal et bloque les attaques et le hors-sujet.</li>
-<li>Un back-office pour consulter les tentatives bloquées et valider les documents du RAG avant publication.</li></ul></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>03</span><h2>Mon rôle</h2></div><p>Seul : base de données, application Flask, garde, jeu d'attaques et mesures.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>04</span><h2>Démarche et choix</h2></div><p>Python + Flask + SQLite (contraintes, triggers, recherche plein texte FTS5) ; l'assistant utilise Claude Sonnet. La garde enchaîne un filtre de règles, puis un <strong>modèle juge</strong>, puis une réponse prédéfinie si le message est refusé.</p>
-<p><strong>Choix argumenté :</strong> JEV (TypeSafe AI), un modèle de <em>décision</em>, comme juge plutôt qu'un second LLM génératif, parce qu'il répond à une question fermée avec un score que l'on peut seuiller. Le choix est mesuré : règles seules, 15 attaques bloquées sur 32 ; règles + JEV, 32 sur 32, avec 0 faux positif sur 19 messages légitimes.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>05</span><h2>Difficultés et erreurs</h2></div><p>Les règles seules laissaient passer le détournement de tâche (0 attaque bloquée sur 6) et l'injection indirecte. <span class="a-completer">à compléter : comment tu l'as découvert et ce que tu as essayé avant JEV</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>06</span><h2>Résultat</h2></div><p>Chat et back-office fonctionnels avec deux rôles (admin, modérateur), états des conversations et des documents, sauvegarde et restauration de la base avec contrôle sha256 et rotation, jeu d'attaques rejouable.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>07</span><h2>Compétences mobilisées</h2></div><div class="comp"><b>Gérer le patrimoine informatique</b>Mettre en place et vérifier les niveaux d&#x27;habilitation ; Gérer des sauvegardes (script avec contrôle sha256 et rotation).</div><div class="comp"><b>Développer la présence en ligne de l'organisation</b>Participer à l&#x27;évolution d&#x27;un site Web exploitant les données de l&#x27;organisation : l&#x27;assistant répond à partir des contenus du site Weecloz.</div><div class="comp"><b>Mettre à disposition des utilisateurs un service informatique</b>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service : jeu d&#x27;attaques rejouable et tests pytest.</div></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>08</span><h2>Productions et preuves</h2></div><ul class="preuves"><li><a class="nom" href="../preuves/ap2-historique-git.txt">Historique Git de l'AP 2</a><span class="niveau">niveau 4</span><p>Commits datés, de la base de données à la mesure finale.</p></li><li><a class="nom" href="../preuves/ap2-rapport-attaques.txt">Rapport du jeu d'attaques (09/12/26)</a><span class="niveau">niveau 4</span><p>Taux de blocage par famille d'attaque, avant et après le juge JEV, faux positifs.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>09</span><h2>Bilan</h2></div><p><span class="a-completer">à compléter : ce que tu retiens de l'AP 2, une fois terminée</span></p></section><nav class="suite" aria-label="Autres réalisations"><a href="ap1-agent-product-manager.html">&lt;- AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a><span></span></nav></div>
-<aside class="enbref" aria-label="En bref"><dl>
-<dt>période</dt><dd>du 30/11/26 au 08/12/26</dd>
-<dt>cadre</dt><dd>Formation · atelier de professionnalisation 2</dd>
-<dt>compétences</dt><dd>Gérer le patrimoine informatique<br>Développer la présence en ligne de l'organisation<br>Mettre à disposition des utilisateurs un service informatique</dd>
-<dt>preuves</dt><dd>2 documents, rubrique 08</dd>
-</dl><a class="bouton" href="../competences.html">tableau de synthèse</a></aside>
+<div class="page-tete" data-section="00 réalisation">
+  <div class="conteneur">
+    <p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
+    <h1 class="titre-page titre-long" data-piece="titre">AP 2 — Assistant du site Weecloz avec garde anti-injection</h1>
+    <p class="meta-ligne" data-piece="texte"><b>du 30/11/26 au 08/12/26</b> · Formation · atelier de professionnalisation 2</p>
+  </div>
+</div>
+<div class="conteneur page-corps">
+  <aside class="encart" aria-labelledby="t-enbref" data-piece="cadre" data-priorite="3">
+    <h2 id="t-enbref">En bref</h2>
+    <dl>
+      <dt>période</dt><dd>du 30/11/26 au 08/12/26</dd>
+      <dt>cadre</dt><dd>Formation · atelier de professionnalisation 2</dd>
+      <dt>compétences</dt><dd><ul class="encart-liste"><li>Gérer le patrimoine informatique</li><li>Développer la présence en ligne de l'organisation</li><li>Mettre à disposition des utilisateurs un service informatique</li></ul></dd>
+      <dt>preuves</dt><dd><a href="#preuves">2 documents, rubrique 08</a></dd>
+    </dl>
+    <a class="lien" href="../competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </aside>
+  <article class="page-article">
+<section class="rubrique" id="contexte" data-section="01 contexte" aria-labelledby="t-contexte">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-contexte" data-piece="titre">Contexte</h2>
+    <p data-piece="texte">Les visiteurs du site Weecloz posent des questions sur l'offre. Le TP « Le prompt n'est pas un mur » m'a montré qu'un chatbot se détourne facilement : jeu de rôle, fausse autorité, injection cachée dans un document.</p>
+  </div>
+</section>
+<section class="rubrique" id="besoin" data-section="02 besoin et objectifs" aria-labelledby="t-besoin">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-besoin" data-piece="titre">Besoin et objectifs</h2>
+    <ul><li data-piece="texte">Un assistant qui répond <strong>uniquement</strong> à partir des contenus du site (RAG sur 8 fiches).</li>
+<li data-piece="texte">Une <strong>garde</strong> qui analyse chaque message avant le modèle principal et bloque les attaques et le hors-sujet.</li>
+<li data-piece="texte">Un back-office pour consulter les tentatives bloquées et valider les documents du RAG avant publication.</li></ul>
+  </div>
+</section>
+<section class="rubrique" id="role" data-section="03 mon rôle" aria-labelledby="t-role">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-role" data-piece="titre">Mon rôle</h2>
+    <p data-piece="texte">Seul : base de données, application Flask, garde, jeu d'attaques et mesures.</p>
+  </div>
+</section>
+<section class="rubrique" id="demarche" data-section="04 démarche et choix" aria-labelledby="t-demarche">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-demarche" data-piece="titre">Démarche et choix</h2>
+    <p data-piece="texte">Python + Flask + SQLite (contraintes, triggers, recherche plein texte FTS5) ; l'assistant utilise Claude Sonnet. La garde enchaîne un filtre de règles, puis un <strong>modèle juge</strong>, puis une réponse prédéfinie si le message est refusé.</p>
+<p data-piece="texte"><strong>Choix argumenté :</strong> JEV (TypeSafe AI), un modèle de <em>décision</em>, comme juge plutôt qu'un second LLM génératif, parce qu'il répond à une question fermée avec un score que l'on peut seuiller. Le choix est mesuré : règles seules, 15 attaques bloquées sur 32 ; règles + JEV, 32 sur 32, avec 0 faux positif sur 19 messages légitimes.</p>
+  </div>
+</section>
+<section class="rubrique" id="difficultes" data-section="05 difficultés et erreurs" aria-labelledby="t-difficultes">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-difficultes" data-piece="titre">Difficultés et erreurs</h2>
+    <p data-piece="texte">Les règles seules laissaient passer le détournement de tâche (0 attaque bloquée sur 6) et l'injection indirecte. <span class="a-completer">à compléter : comment tu l'as découvert et ce que tu as essayé avant JEV</span></p>
+  </div>
+</section>
+<section class="rubrique" id="resultat" data-section="06 résultat" aria-labelledby="t-resultat">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-resultat" data-piece="titre">Résultat</h2>
+    <p data-piece="texte">Chat et back-office fonctionnels avec deux rôles (admin, modérateur), états des conversations et des documents, sauvegarde et restauration de la base avec contrôle sha256 et rotation, jeu d'attaques rejouable.</p>
+  </div>
+</section>
+<section class="rubrique" id="competences" data-section="07 compétences mobilisées" aria-labelledby="t-competences">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-competences" data-piece="titre">Compétences mobilisées</h2>
+    <dl class="mobilisees"><div data-piece="rang"><dt>Gérer le patrimoine informatique</dt><dd>Mettre en place et vérifier les niveaux d&#x27;habilitation ; Gérer des sauvegardes (script avec contrôle sha256 et rotation).</dd></div><div data-piece="rang"><dt>Développer la présence en ligne de l'organisation</dt><dd>Participer à l&#x27;évolution d&#x27;un site Web exploitant les données de l&#x27;organisation : l&#x27;assistant répond à partir des contenus du site Weecloz.</dd></div><div data-piece="rang"><dt>Mettre à disposition des utilisateurs un service informatique</dt><dd>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service : jeu d&#x27;attaques rejouable et tests pytest.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="preuves" data-section="08 productions et preuves" aria-labelledby="t-preuves">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-preuves" data-piece="titre">Productions et preuves</h2>
+    <ul class="preuves"><li data-piece="rang"><a class="preuve-nom" href="../preuves/ap2-historique-git.txt">Historique Git de l'AP 2</a><span class="preuve-niveau">niveau 4</span><p>Commits datés, de la base de données à la mesure finale.</p></li><li data-piece="rang"><a class="preuve-nom" href="../preuves/ap2-rapport-attaques.txt">Rapport du jeu d'attaques (09/12/26)</a><span class="preuve-niveau">niveau 4</span><p>Taux de blocage par famille d'attaque, avant et après le juge JEV, faux positifs.</p></li></ul><p class="meta" data-piece="texte">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="bilan" data-section="09 bilan" aria-labelledby="t-bilan">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-bilan" data-piece="titre">Bilan</h2>
+    <p data-piece="texte"><span class="a-completer">à compléter : ce que tu retiens de l'AP 2, une fois terminée</span></p>
+  </div>
+</section>
+<nav class="pager" aria-label="Autres réalisations" data-piece="liste"><a href="ap1-agent-product-manager.html"><span>← réalisation précédente</span>AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a><span></span></nav>
+  </article>
 </div>
 </main>
-<footer class="pied"><div class="dedans">
-<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
-<span><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
-</div></footer>
+
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

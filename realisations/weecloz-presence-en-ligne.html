@@ -3,39 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
 <title>Weecloz — Faire évoluer le site et la présence en ligne de la startup · Zeïlani Halilou · BTS SIO SLAM</title>
 <meta name="description" content="Site conforme (CGU, consentement, mesure d&#x27;audience) et communication sur LinkedIn et X.">
-<link rel="stylesheet" href="../assets/style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
-<script src="../assets/swarm.js?v=2" defer></script>
+<!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
+     cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
+     avec « réduire les animations », tout s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/ascii.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/page.js" defer></script>
+<script src="../assets/essaim.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="entete"><div class="dedans">
-<a class="marque" href="../index.html">zeilani@sio<b>:~$</b> portfolio</a>
-<nav class="nav" aria-label="Navigation principale"><ul><li><a href="../realisations.html" aria-current="page">réalisations</a></li><li><a href="../competences.html">compétences</a></li><li><a href="../veille.html">veille</a></li></ul></nav>
-<a class="bouton petit" href="../competences.html">tableau de synthèse</a>
-</div></header>
+
+<!-- Barre de navigation : jamais construite par l'essaim, visible dès la première image -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="../index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>réalisation</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../realisations.html" aria-current="true">réalisations</a></li>
+        <li><a href="../competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="../veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <main id="contenu">
-<p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
-<h1>Weecloz — Faire évoluer le site et la présence en ligne de la startup</h1>
-<p class="meta"><b>du 18/10/26 au 09/12/26</b> · Formation · projet personnel (startup)</p>
-<div class="realisation">
-<div><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>01</span><h2>Contexte</h2></div><p>Weecloz a un site public (page d'accueil et application) et une présence sur <strong>LinkedIn</strong> et <strong>X</strong>. Je m'occupe seul de la communication, du marketing et de la prospection.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>02</span><h2>Besoin et objectifs</h2></div><ul><li>Présenter l'offre clairement à des commerciaux et des dirigeants.</li>
-<li>Respecter le cadre juridique : CGU qui décrivent l'offre réelle, politique de confidentialité, consentement avant toute mesure d'audience (RGPD, règles de la CNIL).</li>
-<li>Mesurer la visibilité : d'où viennent les visiteurs, combien s'inscrivent.</li></ul></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>03</span><h2>Mon rôle</h2></div><p>Seul. J'écris les publications LinkedIn et X, je prospecte, je relis et je valide les CGU et la politique de confidentialité ; les modifications du site sont codées avec des agents IA sous ma direction.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>04</span><h2>Démarche et choix</h2></div><p>Le 18/10/26 : CGU réécrites sur l'offre réelle (prix, essai, résiliation, remboursement), bandeau de consentement sur toutes les pages, mesure d'audience PostHog sur le parcours d'inscription.</p>
-<p><strong>Choix argumenté :</strong> PostHog n'est chargé <em>qu'après</em> l'accord du visiteur, plutôt que chargé puis désactivé, parce que même désactivé il télécharge son script et contacte son serveur. Sans accord, aucune donnée ne doit partir.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>05</span><h2>Difficultés et erreurs</h2></div><p>Le produit a beaucoup évolué (coaching en direct) et la page d'accueil en ligne ne le reflète plus. Une nouvelle page est prête en local et sera mise en ligne avant l'épreuve. Autre constat : des inscrits n'utilisent pas le produit, ce qui m'oblige à revoir le message et l'accueil. <span class="a-completer">à compléter : ce que tu as changé dans ton message suite à ce constat</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>06</span><h2>Résultat</h2></div><p>Un site conforme, avec consentement et mesure d'audience, et une présence suivie sur LinkedIn et X. <span class="a-completer">à compléter : chiffres : visiteurs/inscriptions PostHog, abonnés ou vues LinkedIn/X, avec la date</span></p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>07</span><h2>Compétences mobilisées</h2></div><div class="comp"><b>Développer la présence en ligne de l'organisation</b>Participer à la valorisation de l&#x27;image de l&#x27;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques ; Référencer les services en ligne de l&#x27;organisation et mesurer leur visibilité.</div></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>08</span><h2>Productions et preuves</h2></div><ul class="preuves"><li><a class="nom" href="../preuves/weecloz-site-public-historique-git.txt">Historique du site public</a><span class="niveau">niveau 4</span><p>CGU, confidentialité, bandeau de consentement, PostHog après accord (commits datés).</p></li><li><span class="nom">Captures de publications LinkedIn et X de Weecloz</span><span class="niveau">niveau 1</span><p><span class="a-completer">à compléter : 2 ou 3 captures datées, annotées</span></p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p></section><section class="bloc" data-build data-agents="2" ><span class="coin hg" aria-hidden="true">+</span><span class="coin hd" aria-hidden="true">+</span><div class="bloc-titre"><span class=num>09</span><h2>Bilan</h2></div><p>Un site d'entreprise, ce n'est pas seulement une page jolie : il engage juridiquement (CGU, données personnelles) et il doit être mesuré pour savoir s'il sert. Prochaine étape : aligner la page d'accueil sur le produit actuel et suivre chaque semaine le taux d'inscription.</p></section><nav class="suite" aria-label="Autres réalisations"><a href="weecloz-mise-en-production.html">&lt;- Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</a><a href="enquete-wireshark.html">Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop -&gt;</a></nav></div>
-<aside class="enbref" aria-label="En bref"><dl>
-<dt>période</dt><dd>du 18/10/26 au 09/12/26</dd>
-<dt>cadre</dt><dd>Formation · projet personnel (startup)</dd>
-<dt>compétences</dt><dd>Développer la présence en ligne de l'organisation</dd>
-<dt>preuves</dt><dd>2 documents, rubrique 08</dd>
-</dl><a class="bouton" href="../competences.html">tableau de synthèse</a></aside>
+<div class="page-tete" data-section="00 réalisation">
+  <div class="conteneur">
+    <p class="fil"><a href="../realisations.html">réalisations</a> / formation</p>
+    <h1 class="titre-page titre-long" data-piece="titre">Weecloz — Faire évoluer le site et la présence en ligne de la startup</h1>
+    <p class="meta-ligne" data-piece="texte"><b>du 18/10/26 au 09/12/26</b> · Formation · projet personnel (startup)</p>
+  </div>
+</div>
+<div class="conteneur page-corps">
+  <aside class="encart" aria-labelledby="t-enbref" data-piece="cadre" data-priorite="3">
+    <h2 id="t-enbref">En bref</h2>
+    <dl>
+      <dt>période</dt><dd>du 18/10/26 au 09/12/26</dd>
+      <dt>cadre</dt><dd>Formation · projet personnel (startup)</dd>
+      <dt>compétences</dt><dd><ul class="encart-liste"><li>Développer la présence en ligne de l'organisation</li></ul></dd>
+      <dt>preuves</dt><dd><a href="#preuves">2 documents, rubrique 08</a></dd>
+    </dl>
+    <a class="lien" href="../competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </aside>
+  <article class="page-article">
+<section class="rubrique" id="contexte" data-section="01 contexte" aria-labelledby="t-contexte">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-contexte" data-piece="titre">Contexte</h2>
+    <p data-piece="texte">Weecloz a un site public (page d'accueil et application) et une présence sur <strong>LinkedIn</strong> et <strong>X</strong>. Je m'occupe seul de la communication, du marketing et de la prospection.</p>
+  </div>
+</section>
+<section class="rubrique" id="besoin" data-section="02 besoin et objectifs" aria-labelledby="t-besoin">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-besoin" data-piece="titre">Besoin et objectifs</h2>
+    <ul><li data-piece="texte">Présenter l'offre clairement à des commerciaux et des dirigeants.</li>
+<li data-piece="texte">Respecter le cadre juridique : CGU qui décrivent l'offre réelle, politique de confidentialité, consentement avant toute mesure d'audience (RGPD, règles de la CNIL).</li>
+<li data-piece="texte">Mesurer la visibilité : d'où viennent les visiteurs, combien s'inscrivent.</li></ul>
+  </div>
+</section>
+<section class="rubrique" id="role" data-section="03 mon rôle" aria-labelledby="t-role">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-role" data-piece="titre">Mon rôle</h2>
+    <p data-piece="texte">Seul. J'écris les publications LinkedIn et X, je prospecte, je relis et je valide les CGU et la politique de confidentialité ; les modifications du site sont codées avec des agents IA sous ma direction.</p>
+  </div>
+</section>
+<section class="rubrique" id="demarche" data-section="04 démarche et choix" aria-labelledby="t-demarche">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-demarche" data-piece="titre">Démarche et choix</h2>
+    <p data-piece="texte">Le 18/10/26 : CGU réécrites sur l'offre réelle (prix, essai, résiliation, remboursement), bandeau de consentement sur toutes les pages, mesure d'audience PostHog sur le parcours d'inscription.</p>
+<p data-piece="texte"><strong>Choix argumenté :</strong> PostHog n'est chargé <em>qu'après</em> l'accord du visiteur, plutôt que chargé puis désactivé, parce que même désactivé il télécharge son script et contacte son serveur. Sans accord, aucune donnée ne doit partir.</p>
+  </div>
+</section>
+<section class="rubrique" id="difficultes" data-section="05 difficultés et erreurs" aria-labelledby="t-difficultes">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-difficultes" data-piece="titre">Difficultés et erreurs</h2>
+    <p data-piece="texte">Le produit a beaucoup évolué (coaching en direct) et la page d'accueil en ligne ne le reflète plus. Une nouvelle page est prête en local et sera mise en ligne avant l'épreuve. Autre constat : des inscrits n'utilisent pas le produit, ce qui m'oblige à revoir le message et l'accueil. <span class="a-completer">à compléter : ce que tu as changé dans ton message suite à ce constat</span></p>
+  </div>
+</section>
+<section class="rubrique" id="resultat" data-section="06 résultat" aria-labelledby="t-resultat">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-resultat" data-piece="titre">Résultat</h2>
+    <p data-piece="texte">Un site conforme, avec consentement et mesure d'audience, et une présence suivie sur LinkedIn et X. <span class="a-completer">à compléter : chiffres : visiteurs/inscriptions PostHog, abonnés ou vues LinkedIn/X, avec la date</span></p>
+  </div>
+</section>
+<section class="rubrique" id="competences" data-section="07 compétences mobilisées" aria-labelledby="t-competences">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-competences" data-piece="titre">Compétences mobilisées</h2>
+    <dl class="mobilisees"><div data-piece="rang"><dt>Développer la présence en ligne de l'organisation</dt><dd>Participer à la valorisation de l&#x27;image de l&#x27;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques ; Référencer les services en ligne de l&#x27;organisation et mesurer leur visibilité.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="preuves" data-section="08 productions et preuves" aria-labelledby="t-preuves">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-preuves" data-piece="titre">Productions et preuves</h2>
+    <ul class="preuves"><li data-piece="rang"><a class="preuve-nom" href="../preuves/weecloz-site-public-historique-git.txt">Historique du site public</a><span class="preuve-niveau">niveau 4</span><p>CGU, confidentialité, bandeau de consentement, PostHog après accord (commits datés).</p></li><li data-piece="rang"><span class="preuve-nom">Captures de publications LinkedIn et X de Weecloz</span><span class="preuve-niveau">niveau 1</span><p><span class="a-completer">à compléter : 2 ou 3 captures datées, annotées</span></p></li></ul><p class="meta" data-piece="texte">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="bilan" data-section="09 bilan" aria-labelledby="t-bilan">
+  <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h2 id="t-bilan" data-piece="titre">Bilan</h2>
+    <p data-piece="texte">Un site d'entreprise, ce n'est pas seulement une page jolie : il engage juridiquement (CGU, données personnelles) et il doit être mesuré pour savoir s'il sert. Prochaine étape : aligner la page d'accueil sur le produit actuel et suivre chaque semaine le taux d'inscription.</p>
+  </div>
+</section>
+<nav class="pager" aria-label="Autres réalisations" data-piece="liste"><a href="weecloz-mise-en-production.html"><span>← réalisation précédente</span>Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</a><a href="enquete-wireshark.html"><span>réalisation suivante →</span>Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a></nav>
+  </article>
 </div>
 </main>
-<footer class="pied"><div class="dedans">
-<span>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</span>
-<span><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</span>
-</div></footer>
+
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
