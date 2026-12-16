@@ -1,0 +1,299 @@
+/* ==========================================================================
+   graphe.css — la page Réalisations (chargé seulement par realisations.html)
+   --------------------------------------------------------------------------
+   Un graphe de notes à explorer, comme celui d'Obsidian mais en ASCII
+   (dessiné par assets/graphe.js sur un canvas), l'index des notes à gauche
+   (l'explorateur de fichiers) et, à droite, la lecture d'une réalisation
+   dans un panneau façon page Notion.
+   Couleurs, polices et courbes : les variables de style.css.
+
+   Trois états :
+     - sans JavaScript (pas de classe .graphe-js) : seul l'index s'affiche,
+       en liste, et chaque lien ouvre la page de la réalisation ;
+     - grand écran (≥ 820 px) : le graphe remplit l'écran sous le titre,
+       l'index est posé à gauche ; .est-ouvert : l'index s'efface, le graphe
+       se resserre sur les 40 % de gauche, le panneau occupe les 60 % de droite ;
+     - téléphone (< 820 px) : graphe pleine largeur (70 % de l'écran), index
+       dessous, le panneau s'ouvre en plein écran avec « ← graphe ».
+
+   Classes
+     .graphe-ecran   l'en-tête + le graphe : au moins un écran de haut
+     .graphe-scene   [data-graphe] le repère du graphe, de l'index et du panneau
+     .graphe-cadre   le cadre du graphe (pièce « bloc » de l'essaim) ; graphe.js
+                     y pose le canvas .graphe-toile
+     .graphe-barre   commandes (.g-bouton, .g-bascule[aria-pressed]) + légende
+     .graphe-aide    aide en bas à droite ; .graphe-bulle : info-bulle d'une note
+     .graphe-index   l'index : .ix > .ix-groupe (un hub) > .ix-hub (h3) +
+                     .ix-notes > a.ix-note (.ix-court, .ix-intitule) ;
+                     .ix-tiroir : les TP ; [data-note] = la note du graphe
+     .panneau        le panneau de lecture : .panneau-barre (fermer, page seule)
+                     + .panneau-note, où graphe.js pose une .note clonée de son
+                     <template> (.note-titre, .note-props, .pastilles, rubriques)
+   ========================================================================== */
+
+/* ---------- En-tête resserré : le graphe commence dans le premier écran ---------- */
+.graphe-ecran .page-tete.serree { padding-bottom: clamp(20px, 2.4vw, 32px); }
+.graphe-ecran .fil { margin-bottom: 12px; }
+.graphe-intro { max-width: none; }
+.page-tete .graphe-intro { margin-top: clamp(14px, 1.6vw, 20px); }
+
+/* ---------- Sans JavaScript : l'index en liste, rien d'autre ---------- */
+.graphe-cadre, .panneau { display: none; }
+.graphe-index { margin-top: 8px; }
+.ix-titre { margin: 0 0 16px; font: 400 12.5px/1.5 var(--f-mono); color: var(--doux); }
+.ix, .ix-notes { list-style: none; margin: 0; padding: 0; }
+.ix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: var(--gout); }
+.ix-groupe { padding: 16px 0 20px; border-top: 1px solid var(--filet-fort); }
+.ix-hub { display: flex; gap: 10px; align-items: baseline; margin: 0 0 8px; font: 400 13px/1.5 var(--f-mono); color: var(--titre); }
+.ix-g { flex: none; width: 1.2ch; font: 400 12.5px/1 var(--f-mono); color: var(--structure); text-align: center; }
+.ix-hub .ix-g { color: var(--titre); }
+.ix-note {
+  display: flex; gap: 10px; align-items: baseline; min-height: 44px; padding: 10px 0;
+  color: var(--texte); text-decoration: none;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.ix-nom { min-width: 0; }
+.ix-court { display: block; font: 400 12.5px/1.5 var(--f-mono); color: var(--doux); }
+.ix-sep { display: none; }
+.ix-intitule { display: block; font-size: 1rem; line-height: 1.45; color: var(--titre); }
+.ix-note[aria-current] .ix-g, .ix-note[aria-current] .ix-court { color: var(--menthe); }
+.ix-vide { margin: 0; max-width: 34ch; font-size: .9375rem; line-height: 1.55; color: var(--doux); }
+.ix-tiroir { margin-top: 6px; }
+.ix-tiroir summary {
+  display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 12px 0;
+  cursor: pointer; list-style: none; font: 400 12.5px/1.5 var(--f-mono); color: var(--texte); white-space: nowrap;
+}
+.ix-tiroir summary::-webkit-details-marker { display: none; }
+.ix-tiroir summary::before { content: "[+]"; content: "[+]" / ""; color: var(--menthe); }
+.ix-tiroir[open] summary::before { content: "[−]"; content: "[−]" / ""; }
+.ix-n { color: var(--doux); }
+.ix-tp { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; font-size: .9375rem; line-height: 1.45; color: var(--doux); }
+.ix-tiroir .ix-note { min-height: 0; padding: 6px 0; }
+.ix-tiroir .ix-court { font: inherit; font-size: .9375rem; color: var(--texte); }
+.ix-tiroir .ix-intitule { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ix-note:hover .ix-intitule, .ix-note:hover .ix-court { color: var(--menthe); }
+}
+
+/* ==========================================================================
+   Avec JavaScript : le graphe
+   ========================================================================== */
+.graphe-js .graphe-cadre { display: block; }
+.graphe-scene { position: relative; }
+.graphe-cadre {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--filet-fort); border-radius: 2px;
+}
+/* Le canvas : déplacer le fond, glisser une note, zoomer. Sur écran tactile, un glissement
+   vertical sur le fond fait défiler la page (pan-y) ; toucher une note la saisit (graphe.js). */
+.graphe-toile { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.graphe-toile.saisie { cursor: grabbing; }
+.graphe-toile.sur-note { cursor: grab; }
+.graphe-toile.sur-lien { cursor: pointer; }
+
+/* Barre du haut : commandes à gauche (toujours visibles, même panneau ouvert), légende à droite */
+.graphe-barre {
+  position: absolute; z-index: 2; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 6px 0 4px; pointer-events: none;
+  font: 400 12px/1 var(--f-mono); color: var(--doux);
+}
+.graphe-outils { display: flex; align-items: center; gap: 2px; pointer-events: auto; }
+.g-bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; min-height: 44px; padding: 0 12px; margin: 0;
+  background: none; border: 0; border-radius: 2px;
+  font: 400 13px/1 var(--f-mono); color: var(--texte); cursor: pointer;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.g-bouton[data-zoom] { font-size: 17px; padding: 0; }
+.g-bouton:active { transform: scale(.96); }
+.g-case::before { content: "[ ]"; content: "[ ]" / ""; color: var(--doux); }
+.g-bascule[aria-pressed="true"] .g-case::before { content: "[x]"; content: "[x]" / ""; color: var(--menthe); }
+.g-bascule[aria-pressed="true"] { color: var(--titre); }
+@media (hover: hover) and (pointer: fine) {
+  .g-bouton:hover { color: var(--menthe); background: rgba(180, 188, 242, .05); }
+}
+.graphe-legende { display: flex; gap: 16px; margin: 0 10px 0 0; white-space: nowrap; }
+.graphe-legende .lg-comp { display: none; }
+.graphe-scene.avec-competences .lg-comp { display: inline; }
+.graphe-aide {
+  position: absolute; z-index: 2; right: 12px; bottom: 10px; margin: 0;
+  font: 400 12px/1.4 var(--f-mono); color: var(--doux); pointer-events: none;
+}
+.aide-doigt { display: none; }
+@media (hover: none), (pointer: coarse) { .aide-souris { display: none; } .aide-doigt { display: inline; } }
+
+/* Info-bulle d'une note survolée (texte de la note, jamais d'information nouvelle) */
+.graphe-bulle {
+  position: absolute; z-index: 3; left: 0; top: 0; max-width: 34ch;
+  padding: 8px 10px; border: 1px solid var(--filet-fort); border-radius: 2px;
+  background: rgba(7, 10, 20, .96);
+  font: 400 12.5px/1.45 var(--f-mono); color: var(--texte);
+  pointer-events: none; will-change: transform;
+}
+.graphe-bulle b { display: block; font-weight: 400; color: var(--titre); }
+.graphe-bulle span { display: block; color: var(--doux); }
+.graphe-bulle[hidden] { display: none; }
+
+/* ---------- Grand écran : le graphe remplit l'écran sous l'en-tête ---------- */
+@media (min-width: 820px) {
+  .graphe-js .graphe-ecran { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  .graphe-js .graphe-ecran > .graphe { flex: 1 0 auto; display: flex; flex-direction: column; padding-bottom: 20px; }
+  .graphe-js .graphe > .conteneur { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .graphe-js .graphe-scene { flex: 1 0 auto; min-height: 460px; }
+  .graphe-js .graphe-cadre { position: absolute; inset: 0; }
+
+  /* L'index : l'explorateur de fichiers, posé à gauche du graphe */
+  .graphe-js .graphe-index {
+    position: absolute; z-index: 2; top: 45px; left: 1px; bottom: 1px; width: 272px; margin: 0;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--pale) transparent;
+    padding: 4px 16px 16px 14px;
+    background: rgba(4, 6, 12, .86); border-right: 1px solid var(--filet);
+    transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s linear 0s;
+  }
+  .graphe-js .graphe-scene.est-ouvert .g-bouton { padding: 0 8px; }   /* les commandes tiennent dans les 40 % */
+  .graphe-js .graphe-scene.est-ouvert .graphe-index {
+    opacity: 0; transform: translateX(-14px); visibility: hidden; pointer-events: none;
+    transition: opacity 160ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
+  }
+  .graphe-js .ix-titre { margin: 4px 0 2px; font-size: 12px; }
+  .graphe-js .ix { display: block; }
+  .graphe-js .ix-groupe { padding: 6px 0 6px; border-top: 1px solid var(--filet); }
+  .graphe-js .ix-hub { margin: 4px 0 0; font-size: 12.5px; }
+  /* à la souris, des rangées de 34 px (comme les liens du site en grand écran) ; au doigt, 44 px */
+  .graphe-js .ix-note { gap: 10px; align-items: center; min-height: 34px; margin: 0 -8px; padding: 0 8px; border-radius: 2px; font: 400 12.5px/1.35 var(--f-mono); }
+  .graphe-js .ix-court { font: inherit; color: var(--texte); }
+  .graphe-js .ix-intitule, .graphe-js .ix-sep {     /* l'intitulé complet : lu, mais pas affiché (l'explorateur montre les noms) */
+    display: inline; position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .graphe-js .ix-note.est-survol, .graphe-js .ix-note:focus-visible { background: rgba(180, 188, 242, .06); }
+  .graphe-js .ix-note.est-survol .ix-court, .graphe-js .ix-note.est-survol .ix-g { color: var(--menthe); }
+  .graphe-js .ix-note:focus-visible { outline-offset: 0; }
+  .graphe-js .ix-vide { font-size: 13px; padding: 2px 0 4px 2ch; }
+  .graphe-js .ix-tiroir summary { min-height: 34px; padding: 8px 0; font-size: 12px; }
+  .graphe-js .ix-tp { padding: 3px 0; font: 400 12px/1.45 var(--f-mono); }
+  .graphe-js .ix-tiroir .ix-note { min-height: 0; padding: 3px 8px; }
+  .graphe-js .ix-tiroir .ix-court { font: 400 12px/1.45 var(--f-mono); }
+  .graphe-js .ix-tp.est-survol { color: var(--titre); }
+  @media (pointer: coarse) { .graphe-js .ix-note, .graphe-js .ix-tiroir summary { min-height: 44px; } }
+
+  /* Le panneau : 60 % de droite, il défile seul */
+  .graphe-js .panneau {
+    display: block; position: absolute; z-index: 4; top: 0; right: 0; bottom: 0; width: 60%;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--pale) transparent;
+    background: var(--nuit); border: 1px solid var(--filet-fort); border-radius: 0 2px 2px 0;
+    box-shadow: -24px 0 48px -24px rgba(0, 0, 0, .7);
+  }
+}
+@media (min-width: 820px) and (max-width: 1099.98px) {
+  .graphe-js .panneau { width: 57%; }      /* tablette : les commandes du graphe tiennent dans ce qui reste */
+}
+.graphe-js .panneau[hidden] { display: none; }
+
+/* ---------- Téléphone : graphe pleine largeur, index dessous, panneau plein écran ---------- */
+@media (max-width: 819.98px) {
+  .graphe-js .graphe-cadre {
+    height: 70vh; height: 70svh; min-height: 360px;
+    margin-inline: calc(-1 * var(--marge)); border-left: 0; border-right: 0; border-radius: 0;
+  }
+  .graphe-legende { display: none; }
+  .graphe-js .graphe-index { margin-top: 40px; }
+  .graphe-js .panneau {
+    display: block; position: fixed; z-index: 90; inset: 0;
+    overflow-y: auto; overscroll-behavior: contain; background: var(--nuit);
+  }
+  html.panneau-plein, html.panneau-plein body { overflow: hidden; }
+}
+
+/* ==========================================================================
+   Le panneau : une page Notion (barre, grand titre, propriétés, rubriques)
+   ========================================================================== */
+.panneau-barre {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 48px; padding: 2px 12px 2px 4px;
+  background: rgba(4, 6, 12, .94); border-bottom: 1px solid var(--filet);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.panneau-fermer {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 12px; margin: 0;
+  background: none; border: 0; border-radius: 2px; cursor: pointer;
+  font: 400 13px/1 var(--f-mono); color: var(--texte);
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.pf-x { font-size: 20px; line-height: 1; }
+.pf-graphe { display: none; }
+.panneau-seule {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px;
+  font: 400 12.5px/1 var(--f-mono); color: var(--doux); text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .panneau-fermer:hover { color: var(--menthe); background: rgba(180, 188, 242, .05); }
+  .panneau-seule:hover { color: var(--menthe); }
+}
+@media (max-width: 819.98px) {
+  .pf-x { display: none; }
+  .pf-graphe { display: inline; }
+  .panneau-barre { padding-left: calc(var(--marge) - 12px); padding-right: calc(var(--marge) - 8px); }
+}
+
+.panneau-note { padding: clamp(28px, 3vw, 40px) clamp(20px, 3.2vw, 48px) 64px; }
+.note-titre {
+  margin: 0 0 24px; max-width: 26ch;
+  font: 500 clamp(1.75rem, 2.4vw, 2.375rem)/1.08 var(--f-titre);
+  letter-spacing: -.032em; color: var(--titre); text-wrap: balance;
+}
+.note-titre:focus { outline: none; }
+/* le titre reçoit le focus à l'ouverture : un repère discret (ce n'est pas une commande) */
+.note-titre:focus-visible { outline: 1px dashed rgba(143, 217, 195, .5); outline-offset: 8px; }
+.note-titre.sans-repere:focus-visible { outline: none; }   /* ouverte à la souris ou au doigt */
+/* Propriétés : une ligne par propriété, le nom en mono à gauche (comme Notion) */
+.note-props { margin: 0; border-top: 1px solid var(--filet); }
+.note-props > div {
+  display: grid; grid-template-columns: 13ch minmax(0, 1fr); column-gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid var(--filet);
+}
+.note-props dt { font: 400 12px/1.9 var(--f-mono); color: var(--doux); }
+.note-props dt::before { content: "· "; content: "· " / ""; color: var(--structure); }
+.note-props dd { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--texte); }
+.note-props dd a { color: var(--titre); text-decoration-color: var(--filet-fort); text-underline-offset: .2em; }
+.pastilles { display: flex; flex-wrap: wrap; gap: 6px; margin: 1px 0 0; padding: 0; list-style: none; }
+.pastilles li {
+  padding: 3px 9px; border: 1px solid var(--filet-fort); border-radius: 2px;
+  background: rgba(180, 188, 242, .05);
+  font: 400 12px/1.5 var(--f-mono); color: var(--titre);
+}
+.note-tableau { margin-top: 8px; }
+/* Les rubriques : la mise en page de la page seule, un peu resserrée */
+.note-corps { margin-top: 16px; }
+.note .rubrique { padding-bottom: 20px; }
+.note .rubrique-num, .note .rubrique-corps { padding-top: 24px; }
+.note .rubrique:first-child .rubrique-num { border-top-color: var(--filet); }
+.note .rubrique h3 { margin: 0 0 14px; font: 500 1.375rem/1.2 var(--f-titre); letter-spacing: -.02em; color: var(--titre); }
+.note .pager { margin-top: 32px; }
+@media (hover: hover) and (pointer: fine) {
+  .note-props dd a:hover { color: var(--menthe); }
+}
+@media (max-width: 760px) {
+  .panneau-note { padding: 28px var(--marge) 56px; }
+  .note-titre { font-size: clamp(1.625rem, 7.2vw, 2.125rem); }
+  .note-props > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .note .rubrique { grid-template-columns: minmax(0, 1fr); }
+  .note .rubrique-num { padding-top: 22px; line-height: 1.5; }
+  .note .rubrique-corps { grid-column: 1; grid-row: 2; padding-top: 6px; }
+  .note .rubrique h3 { font-size: 1.3125rem; }
+  .note-props dd a { display: inline-block; padding: 11px 0; }
+}
+
+/* Réduire les animations : l'index et le panneau changent d'état d'un coup */
+@media (prefers-reduced-motion: reduce) {
+  .graphe-js .graphe-index, .graphe-js .graphe-scene.est-ouvert .graphe-index { transition: none; }
+}
+@media print {
+  .graphe-cadre, .panneau-barre { display: none !important; }
+  .graphe-js .graphe-index { position: static; width: auto; background: none; }
+}

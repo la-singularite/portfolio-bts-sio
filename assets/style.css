@@ -34,16 +34,29 @@
      .a-completer      mention « à compléter : … » (contour pointillé indigo)
      .lien / .liens    liens de section en mono (.lien-signe = la flèche)
      .bouton           action secondaire (téléchargement du .xlsx…)
+     .cta-sec          « vrai bouton » secondaire d'une section (contour, mono,
+                       48 px de haut) ; .cta-sec-fleche = la flèche ; à poser
+                       dans .actions (sous une figure) ou .actions-haut (sous un titre)
+     .sous-titre       phrase courte juste sous le titre d'une section
+     .actions-serre    le bouton collé sous une figure (le panneau des résultats)
      .cta / .cta-note  L'UNIQUE appel à l'action du hero (mat, sans halo)
    Composants
      .figure           illustration ASCII (<pre> + figcaption), voir figures.js
      .jalons           frise en texte (date mono + phrase)
+     .tp-avenir        TP pas encore fait (dans .tp), avec .tp-etat « à venir »
+     .figure.frise     frise horizontale (textes révélés au survol : .figure-cibles >
+                       button.figure-cible.cible-point | .cible-periode) ; .figure.frise-v :
+                       la même, verticale (tablette, téléphone, sans JavaScript)
+     .figure.route     feuille de route du projet pro ; .figure.route-v : verticale
      .tiroir           <details> avec [+] / [−]
      .chiffres/.chiffre grands chiffres (.compte data-compte = compteur)
      .matrice …        réalisations × compétences (.m-entete, .m-liste >
                        .m-ligne, .m-total) ; devient une liste en mobile
      .comp             compétences avec barres ASCII (.barre data-figure-src) ;
                        .comp-reals : liens vers les réalisations (couverture)
+     .figure.circuit   (accueil) le circuit des compétences ; .figure.circuit-v : en arbre
+     .figure-cibles    cibles transparentes posées sur une figure (a / button.figure-cible
+                       data-zone, placées par figures.js) : frise, circuit
      .fiches / .fiche  liste des réalisations (num, .fiche-meta, .fiche-titre,
                        .fiche-resume, .fiche-tags) : toute la rangée est cliquable
      .rubrique         rubrique numérotée 01–09 : .rubrique-num (le numéro ET
@@ -334,6 +347,30 @@ html:not(.essaim) .nav-statut { display: none; }       /* pas d'essaim : pas de 
 .bouton:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .bouton:hover { border-color: var(--menthe); color: var(--menthe); } }
 
+/* « Vrai bouton » secondaire d'une section : contour indigo (3,4:1), mono, 48 px de haut.
+   Le seul bouton menthe plein reste le CTA du hero. */
+.cta-sec {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 18px 0 20px;
+  border: 1px solid var(--structure); border-radius: 2px;
+  font: 400 13.5px/1.2 var(--f-mono); letter-spacing: .01em; color: var(--titre); text-decoration: none;
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.cta-sec-fleche { display: inline-block; color: var(--menthe); transition: transform 220ms var(--ease-out); }
+.cta-sec:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .cta-sec:hover { border-color: var(--menthe); color: var(--menthe); background: rgba(143, 217, 195, .05); }
+  .cta-sec:hover .cta-sec-fleche { transform: translateX(4px); }
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin: 40px 0 0; }
+/* juste sous un titre de section : on reprend une partie de la marge du titre */
+.actions-haut { margin: calc(-1 * clamp(12px, 1.8vw, 28px)) 0 clamp(36px, 4vw, 56px); }
+.actions .lien { padding-top: 10px; }
+.actions-serre { margin-top: 20px; }         /* le bouton, juste sous le panneau des résultats */
+.sous-titre {
+  margin: calc(-1 * clamp(12px, 1.8vw, 28px)) 0 clamp(36px, 4.4vw, 64px); max-width: 40em;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.55; color: var(--texte);
+}
+
 /* « à compléter » : visible, mais dans la palette (contour pointillé indigo, libellé mono) */
 .a-completer {
   display: inline-block; padding: 3px 9px;
@@ -366,6 +403,9 @@ p.a-completer { margin: 24px 0 0; }
 .tp { counter-reset: tp; columns: 2; column-gap: var(--gout); }
 .tp li { counter-increment: tp; break-inside: avoid; display: grid; grid-template-columns: 3ch 1fr; gap: 12px; padding: 6px 0; font-size: .9375rem; border-bottom: 1px solid var(--filet); }
 .tp li::before { content: counter(tp, decimal-leading-zero); font: 400 12px/1.9 var(--f-mono); color: var(--doux); }
+.tp li.tp-avenir { counter-increment: none; color: var(--doux); }
+.tp li.tp-avenir::before { content: "··"; content: "··" / ""; }
+.tp-etat { margin-left: 10px; padding: 1px 7px; border: 1px dashed rgba(180, 188, 242, .4); border-radius: 2px; font: 400 12px/1.5 var(--f-mono); color: var(--doux); white-space: nowrap; }
 .env li { max-width: var(--lecture); padding: 8px 0; font-size: .9375rem; line-height: 1.55; border-bottom: 1px solid var(--filet); }   /* 29em à 15 px : ~62 caractères */
 
 /* ==========================================================================
@@ -389,6 +429,43 @@ p.a-completer { margin: 24px 0 0; }
   border-top: 1px solid var(--filet); font: 400 12px/1.5 var(--f-mono); color: var(--doux);
 }
 .figure figcaption span { color: var(--titre); }
+
+/* ---------- 01 · Parcours : la frise ----------
+   Grand écran (avec JavaScript) : la frise horizontale, textes révélés au survol / focus / toucher
+   (figures.js : data-survol ; les boutons .figure-cible sont posés sur les points et les périodes).
+   Tablette, téléphone, ou sans JavaScript : la frise verticale, tous ses textes visibles.
+   La classe « js » est posée sur <html> par le petit script du <head> (aucun saut à l'affichage). */
+.figure.frise { display: none; }
+@media (min-width: 1000.02px) {
+  html.js .figure.frise { display: block; }
+  html.js .figure.frise-v { display: none; }
+}
+/* Cibles posées sur une figure (figures.js les place : data-zone) : points et périodes de la frise,
+   puces et compétences du circuit. Transparentes : c'est le dessin qui réagit. */
+.figure-cibles { position: absolute; inset: 0; pointer-events: none; }
+.figure-cible {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; z-index: 1;
+  margin: 0; padding: 0; border: 0; border-radius: 2px; background: transparent;
+  cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent;
+}
+.figure-cible.cible-point { z-index: 2; }  /* un point posé au bout d'une période passe devant elle */
+.figure-cible:focus-visible { outline-offset: 2px; }
+html:not(.js) .figure-cibles { display: none; }
+
+/* ---------- 03 · Compétences : le circuit (en arbre sur tablette et téléphone) ---------- */
+.figure.circuit-v { display: none; }
+@media (max-width: 1100px) {
+  .figure.circuit { display: none; }
+  .figure.circuit-v { display: block; }
+}
+
+/* ---------- 05 · Projet professionnel : la feuille de route (verticale sur tablette et téléphone) ---------- */
+.figure.route { margin: 0 0 clamp(48px, 5vw, 72px); }
+.figure.route-v { display: none; margin: 0 0 48px; }
+@media (max-width: 1100px) {
+  .figure.route { display: none; }
+  .figure.route-v { display: block; }
+}
 
 /* ---------- 02 · Réalisations : chiffres ---------- */
 .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gout); margin: 0 0 clamp(56px, 7vw, 104px); }
@@ -459,6 +536,7 @@ a.m-titre:focus-visible { outline: none; }
 .comp-n { grid-column: 3; grid-row: 1; font: 400 15px/1 var(--f-mono); color: var(--titre); font-variant-numeric: tabular-nums; }
 .comp-sur { color: var(--doux); }
 .comp-meta { margin-top: 16px; }
+
 
 /* ---------- 05 · Projet professionnel ---------- */
 .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gout); }

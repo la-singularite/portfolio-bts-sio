@@ -22,6 +22,9 @@
 <script src="assets/figures.js" defer></script>
 <script src="assets/page.js" defer></script>
 <script src="assets/essaim.js" defer></script>
+<script>document.documentElement.classList.add("graphe-js");</script>
+<link rel="stylesheet" href="assets/graphe.css">
+<script src="assets/graphe.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -46,168 +49,663 @@
 </header>
 
 <main id="contenu">
-<div class="page-tete" data-section="00 réalisations">
+<div class="graphe-ecran">
+<div class="page-tete serree" data-section="00 réalisations">
   <div class="conteneur">
     <p class="fil"><a href="index.html">accueil</a> / réalisations</p>
     <h1 class="titre-page" data-piece="titre">Réalisations</h1>
-    <p class="paragraphe" data-piece="texte">Sept réalisations, toutes menées en cours de formation (pas encore de stage). Chacune a sa page avec les neuf rubriques et ses preuves. Les intitulés sont identiques à ceux du <a href="competences.html">tableau de synthèse</a>.</p>
-    <div class="matrice">
-  <div class="m-entete" data-piece="balayage" aria-hidden="true">
-    <span class="m-num">n°</span>
-    <span class="m-titre">réalisation · <span class="menthe">X</span> = preuve</span>
-    <span class="m-c" title="Gérer le patrimoine informatique">patrimoine</span>
-    <span class="m-c" title="Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution">incidents</span>
-    <span class="m-c" title="Développer la présence en ligne de l&#x27;organisation">présence en&nbsp;ligne</span>
-    <span class="m-c" title="Travailler en mode projet">mode projet</span>
-    <span class="m-c" title="Mettre à disposition des utilisateurs un service informatique">mise à disposition</span>
-    <span class="m-c" title="Organiser son développement professionnel">dév. professionnel</span>
-    <span class="m-go"></span>
-  </div>
-  <ol class="m-liste">
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">01</span>
-      <a class="m-titre" href="realisations/weecloz-hackathon-coaching-direct.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Développer le coaching en direct pendant le hackathon</span></a>
-      <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>mode projet</span>
-    </li>
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">02</span>
-      <a class="m-titre" href="realisations/weecloz-mise-en-production.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Mettre l&#x27;application en production sur un VPS et traiter ses incidents</span></a>
-      <span class="m-c oui" aria-hidden="true">X</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · incidents · mise à disposition</span>
-    </li>
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">03</span>
-      <a class="m-titre" href="realisations/weecloz-presence-en-ligne.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Faire évoluer le site et la présence en ligne de la startup</span></a>
-      <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>présence en ligne</span>
-    </li>
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">04</span>
-      <a class="m-titre" href="realisations/enquete-wireshark.html"><span class="m-projet">Enquête Wireshark<span class="sr"> — </span></span><span class="m-intitule">Analyser l&#x27;intrusion sur le poste qui parlait trop</span></a>
-      <span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>incidents</span>
-    </li>
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">05</span>
-      <a class="m-titre" href="realisations/veille-securite-ia.html"><span class="m-projet">Veille technologique<span class="sr"> — </span></span><span class="m-intitule">Sécuriser des applications d&#x27;IA en production</span></a>
-      <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>dév. professionnel</span>
-    </li>
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">06</span>
-      <a class="m-titre" href="realisations/ap1-agent-product-manager.html"><span class="m-projet">AP 1<span class="sr"> — </span></span><span class="m-intitule">Agent product manager : suivre le développement du Mac depuis le VPS</span></a>
-      <span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · mode projet</span>
-    </li>
-    <li class="m-ligne" data-piece="rang">
-      <span class="m-num" aria-hidden="true">07</span>
-      <a class="m-titre" href="realisations/ap2-assistant-garde-anti-injection.html"><span class="m-projet">AP 2<span class="sr"> — </span></span><span class="m-intitule">Assistant du site Weecloz avec garde anti-injection</span></a>
-      <span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span>
-      <span class="m-go" aria-hidden="true">→</span>
-      <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · présence en ligne · mise à disposition</span>
-    </li>
-  </ol>
-  <div class="m-total" data-piece="balayage" aria-hidden="true">
-    <span class="m-num">Σ</span>
-    <span class="m-titre">réalisations par compétence</span>
-    <span class="m-c">3</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">1</span>
-    <span class="m-go"></span>
+    <p class="paragraphe graphe-intro" data-piece="texte">Sept réalisations, toutes menées en cours de formation (pas encore de stage). Les intitulés sont identiques à ceux du <a href="competences.html">tableau de synthèse</a>.</p>
   </div>
 </div>
+<section class="graphe" aria-label="Graphe des réalisations">
+<div class="conteneur">
+<div class="graphe-scene" data-graphe>
+  <div class="graphe-cadre" data-piece="bloc" role="group" aria-label="Commandes du graphe">
+    <div class="graphe-barre">
+      <div class="graphe-outils">
+        <button type="button" class="g-bouton" data-zoom="-1" aria-label="Dézoomer">−</button>
+        <button type="button" class="g-bouton" data-zoom="1" aria-label="Zoomer">+</button>
+        <button type="button" class="g-bouton" data-recentrer>recentrer</button>
+        <button type="button" class="g-bouton g-bascule" data-competences aria-pressed="false"><span class="g-case" aria-hidden="true"></span>compétences</button>
+      </div>
+      <p class="graphe-legende" aria-hidden="true"><span>◉ hub</span><span>● réalisation</span><span>○ tp</span><span class="lg-comp">◇ compétence</span></p>
+    </div>
+    <p class="graphe-aide" aria-hidden="true"><span class="aide-souris">glisser : déplacer · molette : zoomer · clic : lire</span><span class="aide-doigt">pincer : zoomer · toucher : lire</span></p>
+    <div class="graphe-bulle" aria-hidden="true" hidden></div>
   </div>
+  <nav class="graphe-index" aria-labelledby="t-index">
+    <h2 class="ix-titre" id="t-index" data-piece="texte">Index des notes</h2>
+    <ul class="ix">
+      <li class="ix-groupe" data-piece="rang">
+        <h3 class="ix-hub" data-note="h-weecloz"><span class="ix-g" aria-hidden="true">◉</span>Weecloz</h3>
+        <ul class="ix-notes"><li><a class="ix-note" href="realisations/weecloz-hackathon-coaching-direct.html" data-note="weecloz-hackathon-coaching-direct"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">Weecloz · hackathon</span><span class="ix-sep"> — </span><span class="ix-intitule">Développer le coaching en direct pendant le hackathon</span></span></a><span class="sr">, liée à : Weecloz, Formation, TP « Hackathon startup : ta startup en une semaine »</span></li><li><a class="ix-note" href="realisations/weecloz-mise-en-production.html" data-note="weecloz-mise-en-production"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">Weecloz · production</span><span class="ix-sep"> — </span><span class="ix-intitule">Mettre l&#x27;application en production sur un VPS et traiter ses incidents</span></span></a><span class="sr">, liée à : Weecloz, Veille</span></li><li><a class="ix-note" href="realisations/weecloz-presence-en-ligne.html" data-note="weecloz-presence-en-ligne"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">Weecloz · présence en ligne</span><span class="ix-sep"> — </span><span class="ix-intitule">Faire évoluer le site et la présence en ligne de la startup</span></span></a><span class="sr">, liée à : Weecloz</span></li></ul>
+      </li>
+      <li class="ix-groupe" data-piece="rang">
+        <h3 class="ix-hub" data-note="h-formation"><span class="ix-g" aria-hidden="true">◉</span>Formation</h3>
+        <ul class="ix-notes"><li><a class="ix-note" href="realisations/enquete-wireshark.html" data-note="enquete-wireshark"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">Enquête Wireshark</span><span class="ix-sep"> — </span><span class="ix-intitule">Analyser l&#x27;intrusion sur le poste qui parlait trop</span></span></a><span class="sr">, liée à : Formation, AP 1</span></li><li><a class="ix-note" href="realisations/ap1-agent-product-manager.html" data-note="ap1-agent-product-manager"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">AP 1</span><span class="ix-sep"> — </span><span class="ix-intitule">Agent product manager : suivre le développement du Mac depuis le VPS</span></span></a><span class="sr">, liée à : Formation, Enquête Wireshark</span></li><li><a class="ix-note" href="realisations/ap2-assistant-garde-anti-injection.html" data-note="ap2-assistant-garde-anti-injection"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">AP 2</span><span class="ix-sep"> — </span><span class="ix-intitule">Assistant du site Weecloz avec garde anti-injection</span></span></a><span class="sr">, liée à : Formation, Weecloz, Veille, TP « Le prompt n&#x27;est pas un mur (injection de prompt) »</span></li></ul><details class="ix-tiroir"><summary>TP réalisés en formation <span class="ix-n">(16)</span></summary><ul class="ix-notes"><li class="ix-tp" data-note="tp-01"><span class="ix-g" aria-hidden="true">○</span>Installer Linux sur une VM</li><li class="ix-tp" data-note="tp-02"><span class="ix-g" aria-hidden="true">○</span>Docker : conteneurs et déploiement</li><li class="ix-tp" data-note="tp-03"><span class="ix-g" aria-hidden="true">○</span>Le ver en Rust : comprendre pour défendre</li><li class="ix-tp" data-note="tp-04"><span class="ix-g" aria-hidden="true">○</span>Découvrir le réseau : IP, ping et exploration</li><li class="ix-tp" data-note="tp-05"><span class="ix-g" aria-hidden="true">○</span>L&#x27;adressage IP</li><li class="ix-tp" data-note="tp-06"><span class="ix-g" aria-hidden="true">○</span>NetMapper : ton réseau prend forme</li><li class="ix-tp" data-note="tp-07"><span class="ix-g" aria-hidden="true">○</span>HTML : ta première page web</li><li class="ix-tp" data-note="tp-08"><span class="ix-g" aria-hidden="true">○</span>CSS : mettre en forme</li><li class="ix-tp" data-note="tp-09"><span class="ix-g" aria-hidden="true">○</span>Le prompt n&#x27;est pas un mur (injection de prompt)</li><li class="ix-tp" data-note="tp-11"><span class="ix-g" aria-hidden="true">○</span>Sauvegarde et restauration</li><li><a class="ix-note" href="realisations/enquete-wireshark.html" data-note="enquete-wireshark"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">Enquête Wireshark : le poste qui parlait trop</span><span class="ix-sep"> — </span><span class="ix-intitule">Analyser l&#x27;intrusion sur le poste qui parlait trop</span></span></a><span class="sr">, liée à : Formation, AP 1</span></li><li class="ix-tp" data-note="tp-13"><span class="ix-g" aria-hidden="true">○</span>Enquête OSINT</li><li class="ix-tp" data-note="tp-14"><span class="ix-g" aria-hidden="true">○</span>Atelier terminal</li><li class="ix-tp" data-note="tp-15"><span class="ix-g" aria-hidden="true">○</span>Automatiser de petites tâches (scripts)</li><li class="ix-tp" data-note="tp-16"><span class="ix-g" aria-hidden="true">○</span>Gérer un parc avec GLPI</li><li class="ix-tp" data-note="tp-17"><span class="ix-g" aria-hidden="true">○</span>Hackathon startup : ta startup en une semaine</li></ul></details>
+      </li>
+      <li class="ix-groupe" data-piece="rang">
+        <h3 class="ix-hub" data-note="h-veille"><span class="ix-g" aria-hidden="true">◉</span>Veille</h3>
+        <ul class="ix-notes"><li><a class="ix-note" href="realisations/veille-securite-ia.html" data-note="veille-securite-ia"><span class="ix-g" aria-hidden="true">●</span><span class="ix-nom"><span class="ix-court">Veille technologique</span><span class="ix-sep"> — </span><span class="ix-intitule">Sécuriser des applications d&#x27;IA en production</span></span></a><span class="sr">, liée à : Veille</span></li></ul>
+      </li>
+      <li class="ix-groupe" data-piece="rang">
+        <h3 class="ix-hub" data-note="h-stage"><span class="ix-g" aria-hidden="true">◌</span>Stage · 2027</h3>
+        <p class="ix-vide">Stage de 1re année à venir : les réalisations en milieu professionnel seront ajoutées ici.</p>
+      </li>
+    </ul>
+  </nav>
+  <section class="panneau" id="panneau" aria-label="Note ouverte" hidden>
+    <div class="panneau-barre">
+      <button type="button" class="panneau-fermer" data-fermer aria-label="Fermer la note et revenir au graphe"><span class="pf-graphe" aria-hidden="true">← graphe</span><span class="pf-x" aria-hidden="true">×</span></button>
+      <a class="panneau-seule" href="realisations.html">ouvrir la page seule <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="panneau-note" data-panneau-note></div>
+  </section>
 </div>
-<section class="section bloc-page" id="formation" data-section="01 en formation" aria-labelledby="t-formation">
-  <div class="conteneur">
-    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>01</b>/02 · en formation</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-formation" data-piece="titre">Réalisations en cours de formation</h2>
-    <ol class="fiches">
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">01</span>
-    <p class="fiche-meta">du 30/11/26 au 04/12/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/weecloz-hackathon-coaching-direct.html">Weecloz — Développer le coaching en direct pendant le hackathon</a>
-      <p class="fiche-resume">Une semaine, 64 commits : livrer le conseil en direct pendant les appels des commerciaux.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>mode projet</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">02</span>
-    <p class="fiche-meta">du 19/08/26 au 13/11/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/weecloz-mise-en-production.html">Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</a>
-      <p class="fiche-resume">Déployer moi-même sur un VPS Hetzner, publier l&#x27;extension Chrome, réparer ce qui casse en production.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>patrimoine · incidents · mise à disposition</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">03</span>
-    <p class="fiche-meta">du 18/10/26 au 09/12/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/weecloz-presence-en-ligne.html">Weecloz — Faire évoluer le site et la présence en ligne de la startup</a>
-      <p class="fiche-resume">Site conforme (CGU, consentement, mesure d&#x27;audience) et communication sur LinkedIn et X.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>présence en ligne</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">04</span>
-    <p class="fiche-meta">du 10/11/26 au 10/11/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/enquete-wireshark.html">Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a>
-      <p class="fiche-resume">Reconstituer une attaque complète à partir d&#x27;une capture réseau : de la reconnaissance à l&#x27;exfiltration.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>incidents</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">05</span>
-    <p class="fiche-meta">du 01/09/26 au 09/12/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/veille-securite-ia.html">Veille technologique — Sécuriser des applications d&#x27;IA en production</a>
-      <p class="fiche-resume">Suivre la sécurité des applis d&#x27;IA et la transformer en actions sur mes projets.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>dév. professionnel</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">06</span>
-    <p class="fiche-meta">du 30/11/26 au 09/12/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/ap1-agent-product-manager.html">AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a>
-      <p class="fiche-resume">Mon agent IA sur le VPS suit l&#x27;activité Git de mon Mac et propose des recommandations.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>patrimoine · mode projet</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-  <li class="fiche" data-piece="rang">
-    <span class="fiche-num" aria-hidden="true">07</span>
-    <p class="fiche-meta">du 30/11/26 au 08/12/26 · formation</p>
-    <div class="fiche-corps">
-      <a class="fiche-titre" href="realisations/ap2-assistant-garde-anti-injection.html">AP 2 — Assistant du site Weecloz avec garde anti-injection</a>
-      <p class="fiche-resume">Un chatbot qui répond avec les contenus du site (RAG), protégé par une garde qui bloque les injections de prompt.</p>
-    </div>
-    <p class="fiche-tags"><span class="sr">Compétences : </span>patrimoine · présence en ligne · mise à disposition</p>
-    <span class="fiche-go" aria-hidden="true">→</span>
-  </li>
-</ol>
+</div>
+</section>
+<script type="application/json" id="graphe-donnees">{"noeuds":[{"id":"h-weecloz","t":"hub","nom":"Weecloz"},{"id":"h-formation","t":"hub","nom":"Formation"},{"id":"h-veille","t":"hub","nom":"Veille"},{"id":"h-stage","t":"hub","nom":"Stage · 2027","avenir":true,"bulle":["Stage de 1re année à venir : les réalisations en milieu professionnel seront ajoutées ici."]},{"id":"weecloz-hackathon-coaching-direct","t":"real","nom":"Weecloz · hackathon","hub":"h-weecloz","bulle":["Weecloz — Développer le coaching en direct pendant le hackathon","du 30/11/26 au 04/12/26"]},{"id":"weecloz-mise-en-production","t":"real","nom":"Weecloz · production","hub":"h-weecloz","bulle":["Weecloz — Mettre l'application en production sur un VPS et traiter ses incidents","du 19/08/26 au 13/11/26"]},{"id":"weecloz-presence-en-ligne","t":"real","nom":"Weecloz · présence en ligne","hub":"h-weecloz","bulle":["Weecloz — Faire évoluer le site et la présence en ligne de la startup","du 18/10/26 au 09/12/26"]},{"id":"enquete-wireshark","t":"real","nom":"Enquête Wireshark","hub":"h-formation","bulle":["Enquête Wireshark — Analyser l'intrusion sur le poste qui parlait trop","du 10/11/26 au 10/11/26"]},{"id":"veille-securite-ia","t":"real","nom":"Veille technologique","hub":"h-veille","bulle":["Veille technologique — Sécuriser des applications d'IA en production","du 01/09/26 au 09/12/26"]},{"id":"ap1-agent-product-manager","t":"real","nom":"AP 1","hub":"h-formation","bulle":["AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS","du 30/11/26 au 09/12/26"]},{"id":"ap2-assistant-garde-anti-injection","t":"real","nom":"AP 2","hub":"h-formation","bulle":["AP 2 — Assistant du site Weecloz avec garde anti-injection","du 30/11/26 au 08/12/26"]},{"id":"tp-01","t":"tp","nom":"Installer Linux sur une VM","hub":"h-formation","bulle":["Installer Linux sur une VM","TP réalisé en formation"]},{"id":"tp-02","t":"tp","nom":"Docker : conteneurs et déploiement","hub":"h-formation","bulle":["Docker : conteneurs et déploiement","TP réalisé en formation"]},{"id":"tp-03","t":"tp","nom":"Le ver en Rust : comprendre pour défendre","hub":"h-formation","bulle":["Le ver en Rust : comprendre pour défendre","TP réalisé en formation"]},{"id":"tp-04","t":"tp","nom":"Découvrir le réseau : IP, ping et exploration","hub":"h-formation","bulle":["Découvrir le réseau : IP, ping et exploration","TP réalisé en formation"]},{"id":"tp-05","t":"tp","nom":"L'adressage IP","hub":"h-formation","bulle":["L'adressage IP","TP réalisé en formation"]},{"id":"tp-06","t":"tp","nom":"NetMapper : ton réseau prend forme","hub":"h-formation","bulle":["NetMapper : ton réseau prend forme","TP réalisé en formation"]},{"id":"tp-07","t":"tp","nom":"HTML : ta première page web","hub":"h-formation","bulle":["HTML : ta première page web","TP réalisé en formation"]},{"id":"tp-08","t":"tp","nom":"CSS : mettre en forme","hub":"h-formation","bulle":["CSS : mettre en forme","TP réalisé en formation"]},{"id":"tp-09","t":"tp","nom":"Le prompt n'est pas un mur (injection de prompt)","hub":"h-formation","bulle":["Le prompt n'est pas un mur (injection de prompt)","TP réalisé en formation"]},{"id":"tp-11","t":"tp","nom":"Sauvegarde et restauration","hub":"h-formation","bulle":["Sauvegarde et restauration","TP réalisé en formation"]},{"id":"tp-13","t":"tp","nom":"Enquête OSINT","hub":"h-formation","bulle":["Enquête OSINT","TP réalisé en formation"]},{"id":"tp-14","t":"tp","nom":"Atelier terminal","hub":"h-formation","bulle":["Atelier terminal","TP réalisé en formation"]},{"id":"tp-15","t":"tp","nom":"Automatiser de petites tâches (scripts)","hub":"h-formation","bulle":["Automatiser de petites tâches (scripts)","TP réalisé en formation"]},{"id":"tp-16","t":"tp","nom":"Gérer un parc avec GLPI","hub":"h-formation","bulle":["Gérer un parc avec GLPI","TP réalisé en formation"]},{"id":"tp-17","t":"tp","nom":"Hackathon startup : ta startup en une semaine","hub":"h-formation","bulle":["Hackathon startup : ta startup en une semaine","TP réalisé en formation"]},{"id":"c-C","t":"comp","nom":"patrimoine","bulle":["Gérer le patrimoine informatique"]},{"id":"c-D","t":"comp","nom":"incidents","bulle":["Répondre aux incidents et aux demandes d'assistance et d'évolution"]},{"id":"c-E","t":"comp","nom":"présence en ligne","bulle":["Développer la présence en ligne de l'organisation"]},{"id":"c-F","t":"comp","nom":"mode projet","bulle":["Travailler en mode projet"]},{"id":"c-G","t":"comp","nom":"mise à disposition","bulle":["Mettre à disposition des utilisateurs un service informatique"]},{"id":"c-H","t":"comp","nom":"dév. professionnel","bulle":["Organiser son développement professionnel"]}],"liens":[["weecloz-hackathon-coaching-direct","h-weecloz","base"],["weecloz-mise-en-production","h-weecloz","base"],["weecloz-presence-en-ligne","h-weecloz","base"],["weecloz-hackathon-coaching-direct","h-formation","base"],["enquete-wireshark","h-formation","base"],["ap1-agent-product-manager","h-formation","base"],["ap2-assistant-garde-anti-injection","h-formation","base"],["ap2-assistant-garde-anti-injection","h-weecloz","base"],["veille-securite-ia","h-veille","base"],["ap2-assistant-garde-anti-injection","h-veille","base"],["weecloz-mise-en-production","h-veille","base"],["enquete-wireshark","ap1-agent-product-manager","base"],["tp-17","weecloz-hackathon-coaching-direct","base"],["tp-09","ap2-assistant-garde-anti-injection","base"],["tp-01","h-formation","base"],["tp-02","h-formation","base"],["tp-03","h-formation","base"],["tp-04","h-formation","base"],["tp-05","h-formation","base"],["tp-06","h-formation","base"],["tp-07","h-formation","base"],["tp-08","h-formation","base"],["tp-09","h-formation","base"],["tp-11","h-formation","base"],["tp-13","h-formation","base"],["tp-14","h-formation","base"],["tp-15","h-formation","base"],["tp-16","h-formation","base"],["tp-17","h-formation","base"],["c-F","weecloz-hackathon-coaching-direct","comp"],["c-G","weecloz-hackathon-coaching-direct","comp"],["c-C","weecloz-mise-en-production","comp"],["c-D","weecloz-mise-en-production","comp"],["c-G","weecloz-mise-en-production","comp"],["c-E","weecloz-presence-en-ligne","comp"],["c-D","enquete-wireshark","comp"],["c-H","veille-securite-ia","comp"],["c-C","ap1-agent-product-manager","comp"],["c-F","ap1-agent-product-manager","comp"],["c-C","ap2-assistant-garde-anti-injection","comp"],["c-E","ap2-assistant-garde-anti-injection","comp"],["c-G","ap2-assistant-garde-anti-injection","comp"]]}</script>
+</div>
+<template id="note-weecloz-hackathon-coaching-direct">
+<article class="note" aria-labelledby="n-weecloz-hackathon-coaching-direct-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-weecloz-hackathon-coaching-direct-titre" tabindex="-1">Weecloz — Développer le coaching en direct pendant le hackathon</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 30/11/26 au 04/12/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · TP « Hackathon startup » · projet personnel</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Travailler en mode projet</li><li>Mettre à disposition des utilisateurs un service informatique</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-weecloz-hackathon-coaching-direct-preuves">1 document, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-contexte" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-contexte">Contexte</h3>
+    <p>Le TP <strong>« Hackathon startup : ta startup en une semaine »</strong> (Nexa Digital School, du 30/11/26 au 04/12/26) demandait de faire avancer une startup en cinq jours. J'ai utilisé la semaine pour ma propre entreprise : <strong>Weecloz</strong>, un assistant IA qui aide les commerciaux à mieux mener leurs appels de vente (application web, extension Chrome, en production depuis l'automne 2026).</p>
   </div>
 </section>
-<section class="section bloc-page" id="milieu-pro" data-section="02 en milieu pro" aria-labelledby="t-milieu-pro">
-  <div class="conteneur">
-    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>02</b>/02 · en milieu pro</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-milieu-pro" data-piece="titre">Réalisations en milieu professionnel</h2>
-    <p class="paragraphe" data-piece="texte">Stage de 1re année à venir : les réalisations en milieu professionnel seront ajoutées ici.</p>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-besoin" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-besoin">Besoin et objectifs</h3>
+    <p>Jusqu'ici, Weecloz analysait l'appel <em>après</em> coup. Or c'est <em>pendant</em> l'appel que le commercial a besoin d'aide, au moment où le prospect soulève une objection.</p>
+<ul><li>Objectif : livrer le <strong>coaching en direct</strong> (transcription pendant l'appel, conseils sur les objections, rejeu de l'appel ensuite).</li>
+<li>Contrainte : tenir dans la semaine du hackathon, sans casser l'analyse existante.</li></ul>
   </div>
 </section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-role" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-role">Mon rôle</h3>
+    <p>Seul. Fondateur et chef de projet : je découpe le travail en lots, j'écris et je valide les plans, je confie chaque tâche à des <strong>agents IA de code</strong> (Claude Code) qui travaillent sur une branche, puis je relis, je teste et je décide de fusionner.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-demarche" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-demarche">Démarche et choix</h3>
+    <p>Le travail est découpé en <strong>lots</strong> (direct lot 2 à lot 6), une branche par lot et un commit par étape, ce qui donne 64 commits datés sur la semaine.</p>
+<p><strong>Choix argumenté :</strong> des branches courtes, une par lot, plutôt qu'une grosse branche « direct », parce que chaque lot se relit et se teste seul, et qu'un lot raté ne bloque pas les autres.</p>
+<p><strong>Choix argumenté :</strong> après l'appel, une seule passe d'analyse réutilise la transcription faite en direct (« passage unique ») plutôt que de tout retranscrire, parce que le texte existe déjà : moins de coût et moins d'attente pour le commercial. Si la transcription en direct ne couvre pas assez l'appel, Weecloz se rabat sur l'analyse classique.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-difficultes" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-difficultes">Difficultés et erreurs</h3>
+    <p>Faire correspondre la transcription du direct avec l'enregistrement complet : les deux horloges ne sont pas exactement synchronisées. Résolu par une « règle de couverture » qui mesure la part de l'appel couverte et tient compte du décalage d'horloge, avec retour à l'analyse classique en dessous du seuil.</p>
+<p>Mon erreur : j'ai passé trop de temps sur les tests. J'ai voulu affiner une architecture qui marchait déjà bien sur des enregistrements de test, au lieu de développer l'extension et de tester en conditions réelles : je perfectionnais des résultats sur des valeurs biaisées. La leçon : se concentrer sur ce que l'utilisateur va vraiment utiliser (l'extension) et tester en direct.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-resultat" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-resultat">Résultat</h3>
+    <p>Le coaching en direct est développé sur cinq lots, avec la carte « Rejouer mon appel » dans l'onglet Coaching, l'effacement automatique des données du direct non reliées après 7 jours et un guide de déploiement du direct. Le coaching en direct est en production depuis le 16/12/26.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-competences" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Travailler en mode projet</dt><dd>Analyser les objectifs et les modalités d&#x27;organisation d&#x27;un projet ; Planifier les activités. J&#x27;ai fixé l&#x27;objectif de la semaine, découpé en lots et suivi l&#x27;avancement commit par commit.</dd></div><div><dt>Mettre à disposition des utilisateurs un service informatique</dt><dd>Déployer un service : le coaching en direct est en production depuis le 16/12/26, en ligne pour les utilisateurs de Weecloz, avec son guide de déploiement.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-preuves" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="preuves/weecloz-hackathon-historique-git.html">Historique Git du hackathon</a><span class="preuve-niveau">niveau 4</span><p>Les 64 commits du 30/11/26 au 04/12/26, lot par lot (messages seulement, le dépôt est privé).</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-hackathon-coaching-direct-bilan" aria-labelledby="n-weecloz-hackathon-coaching-direct-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-hackathon-coaching-direct-t-bilan">Bilan</h3>
+    <p>J'ai appris à découper une grosse fonctionnalité en lots livrables et à garder la main sur des agents de code : ils écrivent, je décide. À refaire : écrire les critères de « fini » de chaque lot avant de le lancer, pour mesurer les écarts à la fin de la semaine.</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><span></span><a href="#weecloz-mise-en-production"><span>réalisation suivante →</span>Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</a></nav>
+</article>
+</template>
+<template id="note-weecloz-mise-en-production">
+<article class="note" aria-labelledby="n-weecloz-mise-en-production-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-weecloz-mise-en-production-titre" tabindex="-1">Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 19/08/26 au 13/11/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · projet personnel (startup)</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Gérer le patrimoine informatique</li><li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li><li>Mettre à disposition des utilisateurs un service informatique</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-weecloz-mise-en-production-preuves">2 documents, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-weecloz-mise-en-production-contexte" aria-labelledby="n-weecloz-mise-en-production-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-contexte">Contexte</h3>
+    <p>Weecloz est en ligne sur <strong>app.weecloz.io</strong>. Il tourne sur un <strong>VPS Hetzner</strong> avec Docker Compose : application web (Next.js), worker de transcription (BullMQ), PostgreSQL et Redis. Une <strong>extension Chrome</strong> enregistre les appels Meet ou Zoom. Des utilisateurs se sont inscrits.</p><figure class="figure" data-figure data-flux="17,3 28,3 33,3 33,6 42,6 42,9 28,9">
+<pre role="img" aria-label="Schéma de production de Weecloz : le Mac de développement déploie à la main sur un VPS Hetzner (Docker Compose : Next.js, worker BullMQ, Redis, PostgreSQL), qui sert app.weecloz.io."><i>mac · développement</i>          <i>vps hetzner · production</i>
+┌────────────────┐           ┌──────────────────────────┐
+│ agents de code │  déploie  │ docker compose           │
+│ tests · git    ├──────────►│   ├─ next.js     web     │
+└────────────────┘ à la main │   ├─ worker      bullmq  │
+                             │   ├─ redis               │
+                             │   └─ <i>postgresql</i>  données │
+                             └────────────┬─────────────┘
+                                          │
+                            <b>app.weecloz.io</b> · 637 commits</pre>
+<figcaption><span>fig. 01</span> weecloz en production · mac → vps hetzner → app.weecloz.io</figcaption>
+</figure>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-besoin" aria-labelledby="n-weecloz-mise-en-production-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-besoin">Besoin et objectifs</h3>
+    <ul><li>Mettre chaque nouvelle version en ligne sans perdre de données ni couper le service.</li>
+<li>Distribuer l'extension aux utilisateurs (Chrome Web Store) et les guider pour l'essai.</li>
+<li>Être prévenu et réagir quand quelque chose casse en production.</li></ul>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-role" aria-labelledby="n-weecloz-mise-en-production-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-role">Mon rôle</h3>
+    <p>Seul. Le code est écrit avec des agents IA que je pilote, mais <strong>chaque déploiement en production, c'est moi qui le fais à la main</strong> : je ne laisse aucun agent agir sur le serveur de production. Je fais les tests dans le navigateur et je publie l'extension sur le Store.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-demarche" aria-labelledby="n-weecloz-mise-en-production-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-demarche">Démarche et choix</h3>
+    <p>Un <strong>guide de déploiement</strong> écrit (26/10/26) fixe l'ordre : sauvegarde vérifiée de la base, variables d'environnement, construction puis relance des conteneurs, contrôles (migrations, santé, worker), tests dans le navigateur, surveillance, et procédure de retour arrière.</p>
+<p><strong>Choix argumenté :</strong> déployer moi-même plutôt que laisser un agent IA le faire, même avec des garde-fous, parce qu'une erreur en production touche les données des clients. L'agent écrit et teste le code, l'humain décide de la mise en production.</p>
+<p><strong>Choix argumenté :</strong> Docker Compose plutôt qu'une installation directe sur le serveur, parce que le même fichier fait tourner l'application sur mon Mac et sur le VPS, ce qui évite les « chez moi ça marche ».</p>
+<p>Surveillance : les erreurs remontent dans <strong>Sentry</strong>, et une alerte Telegram me prévient à chaque inscription.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-difficultes" aria-labelledby="n-weecloz-mise-en-production-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-difficultes">Difficultés et erreurs</h3>
+    <p><strong>Incident du 26/10/26 :</strong> en production, l'enregistrement de « Votre espace » échouait. Diagnostic : la bibliothèque d'images <code>sharp</code> ne se chargeait pas, car l'image Docker n'emportait pas sa dépendance <code>libvips</code>. Correction : l'image recopie les paquets complets, <code>sharp</code> n'est chargé qu'au premier logo, et si elle manque, l'espace s'enregistre quand même et l'erreur part dans Sentry.</p>
+<p><strong>Incident du 07/11/26 :</strong> les analyses d'appels échouaient, car l'API d'Anthropic refusait désormais notre format combiné (« grammar too large »). Correction : les étapes d'analyse sont regroupées par trois au plus, et une étape refusée est relancée seule. Le même jour, les longs envois audio étaient coupés après 5 minutes : délai porté à 45 minutes.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-resultat" aria-labelledby="n-weecloz-mise-en-production-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-resultat">Résultat</h3>
+    <p>Le service tourne en production, l'extension 0.5.0 est prête pour le Store avec sa fiche, ses pratiques de confidentialité et un guide de l'essai pour les utilisateurs (09/11/26). Les deux incidents ont été diagnostiqués, corrigés et redéployés. Je n'ai pas encore testé de restauration de la sauvegarde : c'est mon prochain gros chantier. Je vais mettre en place des sauvegardes externes, inspirées du TP « Sauvegarde et restauration », pour pouvoir récupérer les données en cas de problème.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-competences" aria-labelledby="n-weecloz-mise-en-production-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Gérer le patrimoine informatique</dt><dd>Gérer des sauvegardes ; Vérifier les conditions de la continuité d&#x27;un service. Sauvegarde vérifiée avant chaque déploiement et procédure de retour arrière écrite.</dd></div><div><dt>Répondre aux incidents et aux demandes d'assistance et d'évolution</dt><dd>Traiter des demandes concernant les applications. Deux incidents de production diagnostiqués, corrigés et tracés (commits datés, Sentry).</dd></div><div><dt>Mettre à disposition des utilisateurs un service informatique</dt><dd>Réaliser les tests d&#x27;intégration et d&#x27;acceptation ; Déployer un service ; Accompagner les utilisateurs (guide de l&#x27;essai, page d&#x27;aide de l&#x27;extension).</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-preuves" aria-labelledby="n-weecloz-mise-en-production-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="preuves/weecloz-mise-en-production-historique-git.html">Historique du déploiement et de l'extension</a><span class="preuve-niveau">niveau 4</span><p>Guide de déploiement, listes de vérification, publication de l'extension 0.5.0 (commits datés ; l'adresse du VPS est masquée).</p></li><li><a class="preuve-nom" href="preuves/weecloz-incidents-production.html">Commits de correction des incidents</a><span class="preuve-niveau">niveau 4</span><p>Messages complets des corrections du 26/10/26 et du 07/11/26 : cause, correction, garde-fou.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-mise-en-production-bilan" aria-labelledby="n-weecloz-mise-en-production-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-mise-en-production-t-bilan">Bilan</h3>
+    <p>La production m'a appris la prudence : une sauvegarde avant chaque mise en ligne, une procédure écrite et un retour arrière prêt. Prochaine étape : tester régulièrement la <em>restauration</em> de la sauvegarde, pas seulement sa création, et sécuriser l'échange de clés SSH du VPS (voir ma veille).</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><a href="#weecloz-hackathon-coaching-direct"><span>← réalisation précédente</span>Weecloz — Développer le coaching en direct pendant le hackathon</a><a href="#weecloz-presence-en-ligne"><span>réalisation suivante →</span>Weecloz — Faire évoluer le site et la présence en ligne de la startup</a></nav>
+</article>
+</template>
+<template id="note-weecloz-presence-en-ligne">
+<article class="note" aria-labelledby="n-weecloz-presence-en-ligne-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-weecloz-presence-en-ligne-titre" tabindex="-1">Weecloz — Faire évoluer le site et la présence en ligne de la startup</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 18/10/26 au 09/12/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · projet personnel (startup)</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Développer la présence en ligne de l'organisation</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-weecloz-presence-en-ligne-preuves">2 documents, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-weecloz-presence-en-ligne-contexte" aria-labelledby="n-weecloz-presence-en-ligne-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-contexte">Contexte</h3>
+    <p>Weecloz a un site public (page d'accueil et application) et une présence sur <strong>LinkedIn</strong> et <strong>X</strong>. Je m'occupe seul de la communication, du marketing et de la prospection.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-besoin" aria-labelledby="n-weecloz-presence-en-ligne-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-besoin">Besoin et objectifs</h3>
+    <ul><li>Présenter l'offre clairement à des commerciaux et des dirigeants.</li>
+<li>Respecter le cadre juridique : CGU qui décrivent l'offre réelle, politique de confidentialité, consentement avant toute mesure d'audience (RGPD, règles de la CNIL).</li>
+<li>Mesurer la visibilité : d'où viennent les visiteurs, combien s'inscrivent.</li></ul>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-role" aria-labelledby="n-weecloz-presence-en-ligne-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-role">Mon rôle</h3>
+    <p>Seul. J'écris les publications LinkedIn et X, je prospecte, je relis et je valide les CGU et la politique de confidentialité ; les modifications du site sont codées avec des agents IA sous ma direction.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-demarche" aria-labelledby="n-weecloz-presence-en-ligne-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-demarche">Démarche et choix</h3>
+    <p>Le 18/10/26 : CGU réécrites sur l'offre réelle (prix, essai, résiliation, remboursement), bandeau de consentement sur toutes les pages, mesure d'audience PostHog sur le parcours d'inscription.</p>
+<p><strong>Choix argumenté :</strong> PostHog n'est chargé <em>qu'après</em> l'accord du visiteur, plutôt que chargé puis désactivé, parce que même désactivé il télécharge son script et contacte son serveur. Sans accord, aucune donnée ne doit partir.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-difficultes" aria-labelledby="n-weecloz-presence-en-ligne-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-difficultes">Difficultés et erreurs</h3>
+    <p>Le produit a beaucoup évolué (coaching en direct) et la page d'accueil en ligne ne le reflète plus. Une nouvelle page est prête en local et sera mise en ligne avant l'épreuve. Autre constat : des inscrits n'utilisent pas le produit, ce qui m'oblige à revoir le message et l'accueil. J'ai donc changé ce que je mets en avant : avant le développement du direct, c'était surtout le coaching après l'appel ; maintenant, c'est l'assistance en direct pendant l'appel, la fonction principale et la plus virale.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-resultat" aria-labelledby="n-weecloz-presence-en-ligne-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-resultat">Résultat</h3>
+    <p>Un site conforme, avec consentement et mesure d'audience, et une présence suivie sur LinkedIn et X. Sur LinkedIn : 174&nbsp;802 impressions sur les 90 derniers jours (du 18/09 au 16/12/26), soit +5&nbsp;115&nbsp;% par rapport aux 90 jours précédents. <span class="a-completer">à compléter : chiffres PostHog : nombre de visiteurs et d'inscriptions sur le site, avec la période</span></p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-competences" aria-labelledby="n-weecloz-presence-en-ligne-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Développer la présence en ligne de l'organisation</dt><dd>Participer à la valorisation de l&#x27;image de l&#x27;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques ; Référencer les services en ligne de l&#x27;organisation et mesurer leur visibilité.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-preuves" aria-labelledby="n-weecloz-presence-en-ligne-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="preuves/weecloz-site-public-historique-git.html">Historique du site public</a><span class="preuve-niveau">niveau 4</span><p>CGU, confidentialité, bandeau de consentement, PostHog après accord (commits datés).</p></li><li><a class="preuve-nom" href="preuves/linkedin-statistiques-90-jours.html">Statistiques LinkedIn sur 90 jours (capture du 16/12/26)</a><span class="preuve-niveau">niveau 1</span><p>174&nbsp;802 impressions du 18/09 au 16/12/26, +5&nbsp;115&nbsp;% par rapport aux 90 jours précédents.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-weecloz-presence-en-ligne-bilan" aria-labelledby="n-weecloz-presence-en-ligne-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-weecloz-presence-en-ligne-t-bilan">Bilan</h3>
+    <p>Un site d'entreprise, ce n'est pas seulement une page jolie : il engage juridiquement (CGU, données personnelles) et il doit être mesuré pour savoir s'il sert. Prochaine étape : aligner la page d'accueil sur le produit actuel et suivre chaque semaine le taux d'inscription.</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><a href="#weecloz-mise-en-production"><span>← réalisation précédente</span>Weecloz — Mettre l&#x27;application en production sur un VPS et traiter ses incidents</a><a href="#enquete-wireshark"><span>réalisation suivante →</span>Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a></nav>
+</article>
+</template>
+<template id="note-enquete-wireshark">
+<article class="note" aria-labelledby="n-enquete-wireshark-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-enquete-wireshark-titre" tabindex="-1">Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 10/11/26 au 10/11/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · TP « Le poste qui parlait trop »</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-enquete-wireshark-preuves">2 documents, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-enquete-wireshark-contexte" aria-labelledby="n-enquete-wireshark-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-contexte">Contexte</h3>
+    <p>TP de cybersécurité de Nexa Digital School. Organisation fictive : le laboratoire <strong>GSB</strong>. Un poste a subi une intrusion ; on dispose d'une seule capture réseau, <code>gsb-incident.pcap</code>.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-besoin" aria-labelledby="n-enquete-wireshark-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-besoin">Besoin et objectifs</h3>
+    <p>Répondre à l'incident : identifier l'attaquant, comprendre comment il est entré, ce qu'il a volé et où il l'a envoyé, pour savoir quoi corriger.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-role" aria-labelledby="n-enquete-wireshark-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-role">Mon rôle</h3>
+    <p>Seul, dans le rôle de l'enquêteur : analyse de la capture avec Wireshark, rédaction du carnet d'enquête. Le script casseur.py était fourni avec le TP : je ne l'ai pas écrit, je l'ai utilisé.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-demarche" aria-labelledby="n-enquete-wireshark-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-demarche">Démarche et choix</h3>
+    <p>Cinq étapes, chacune avec sa preuve dans la capture : reconnaissance, intrusion, élévation, vol de données, exfiltration.</p>
+<p><strong>Choix argumenté :</strong> commencer par les paquets SYN plutôt que lire la capture dans l'ordre, parce qu'un scan de ports laisse une signature nette (une rafale de SYN sans échange derrière) qui donne tout de suite l'adresse de l'attaquant.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-difficultes" aria-labelledby="n-enquete-wireshark-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-difficultes">Difficultés et erreurs</h3>
+    <p>Ce qui m'a bloqué : l'interface de Wireshark, comprendre tout ce qui s'affiche. Je m'en suis sorti en testant : observer, cliquer partout, jusqu'à trouver les informations que je cherchais. C'est ma façon d'apprendre : je teste, je regarde si ça marche, et si ça ne marche pas, j'apprends quelque chose.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-resultat" aria-labelledby="n-enquete-wireshark-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-resultat">Résultat</h3>
+    <ul><li><strong>Reconnaissance :</strong> scan de 19 ports depuis 192.168.10.66.</li>
+<li><strong>Intrusion :</strong> connexion réussie au 7e essai avec un mot de passe faible.</li>
+<li><strong>Élévation :</strong> accès à la zone admin après un premier refus 401.</li>
+<li><strong>Vol :</strong> identifiants FTP lisibles en clair, récupération d'un fichier de 6 comptes aux mots de passe hachés en MD5.</li>
+<li><strong>Exfiltration :</strong> envoi vers un domaine trompeur (« backup-sync… »).</li></ul>
+<p>Ce qu'il faudrait corriger : des protocoles chiffrés au lieu de FTP et HTTP en clair, des mots de passe robustes, un hachage adapté (bcrypt ou Argon2, pas MD5) et la surveillance des flux sortants.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-competences" aria-labelledby="n-enquete-wireshark-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Répondre aux incidents et aux demandes d'assistance et d'évolution</dt><dd>Traiter des demandes concernant les services réseau et système, applicatifs. Incident analysé avec un outil adapté, diagnostic étape par étape, compte rendu écrit.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-preuves" aria-labelledby="n-enquete-wireshark-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="preuves/carnet-enquete-wireshark.html">Carnet d'enquête</a><span class="preuve-niveau">niveau 3</span><p>Les 5 étapes de l'attaque avec la preuve trouvée dans la capture et ce qu'elle révèle (fichier du 10/11/26).</p></li><li><a class="preuve-nom" href="preuves/casseur.html">Script casseur.py (fourni avec le TP)</a><span class="preuve-niveau">niveau 2</span><p>Teste un dictionnaire contre les empreintes MD5 volées, pour montrer pourquoi MD5 ne protège pas des mots de passe.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-enquete-wireshark-bilan" aria-labelledby="n-enquete-wireshark-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-enquete-wireshark-t-bilan">Bilan</h3>
+    <p>J'ai compris concrètement ce que « en clair » veut dire : tout ce qui passe en FTP ou en HTTP se lit dans Wireshark. Ça a changé ma façon de voir mes propres serveurs : dans mes projets, les mots de passe et jetons ne sont jamais stockés en clair (empreintes SHA-256 des jetons dans l'AP 1).</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><a href="#weecloz-presence-en-ligne"><span>← réalisation précédente</span>Weecloz — Faire évoluer le site et la présence en ligne de la startup</a><a href="#veille-securite-ia"><span>réalisation suivante →</span>Veille technologique — Sécuriser des applications d&#x27;IA en production</a></nav>
+</article>
+</template>
+<template id="note-veille-securite-ia">
+<article class="note" aria-labelledby="n-veille-securite-ia-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-veille-securite-ia-titre" tabindex="-1">Veille technologique — Sécuriser des applications d&#x27;IA en production</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 01/09/26 au 09/12/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · développement professionnel</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Organiser son développement professionnel</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-veille-securite-ia-preuves">2 documents, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-veille-securite-ia-contexte" aria-labelledby="n-veille-securite-ia-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-contexte">Contexte</h3>
+    <p>Je construis des produits qui utilisent l'IA (Weecloz, les deux AP) et qui tournent sur des VPS exposés à Internet. Dans ce domaine, tout change chaque semaine.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-besoin" aria-labelledby="n-veille-securite-ia-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-besoin">Besoin et objectifs</h3>
+    <p>Repérer à temps ce qui change la sécurité de mes projets, le vérifier, et le transformer en décisions concrètes.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-role" aria-labelledby="n-veille-securite-ia-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-role">Mon rôle</h3>
+    <p>Seul : je choisis les sources, je trie, je teste ce qui en vaut la peine et je décide ce que ça change pour mes projets.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-demarche" aria-labelledby="n-veille-securite-ia-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-demarche">Démarche et choix</h3>
+    <p>Mes sources principales sont <strong>X</strong> et <strong>Reddit</strong>. Ma veille est organisée en cinq axes : nouveaux modèles d'IA, cybersécurité, méthodes et outils, politique et économie de l'IA, passion.</p>
+<p><strong>Choix argumenté :</strong> X plutôt que la presse spécialisée comme source principale, parce que les annonces techniques (nouveaux modèles, failles) y sortent en premier. En contrepartie, je vérifie chaque information dans une seconde source avant de l'utiliser. Sources officielles : l'ANSSI (<a href="https://messervices.cyber.gouv.fr/documents-guides/transition_post_quantique_ssh_v2.pdf">fiche « Transition post-quantique de SSHv2 »</a>, 02/02/26) et l'OWASP (<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">LLM01:2025, l'injection de prompt</a>).</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-difficultes" aria-labelledby="n-veille-securite-ia-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-difficultes">Difficultés et erreurs</h3>
+    <p>Une erreur que j'ai corrigée en vérifiant : je croyais que la menace quantique visait SHA-256. En réalité, ce sont surtout les échanges de clés et signatures (RSA, courbes elliptiques) qui sont menacés ; SHA-256 et AES-256 restent solides. Cela a changé l'action à mener : migrer l'échange de clés SSH, pas les empreintes.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-resultat" aria-labelledby="n-veille-securite-ia-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-resultat">Résultat</h3>
+    <p>Une veille organisée en 5 axes et 16 sujets, chacun avec son statut (adopté, à tester, à suivre, écarté) et ce que ça change pour moi. Exemple : Jev de TypeSafe AI testé comme juge dans l'AP 2, ce qui a fait passer le taux de blocage des attaques de 47 % à 100 %. Le détail est sur la page <a href="veille.html">Veille</a>.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-competences" aria-labelledby="n-veille-securite-ia-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Organiser son développement professionnel</dt><dd>Mettre en œuvre des outils et stratégies de veille informationnelle ; Mettre en place son environnement d&#x27;apprentissage personnel ; Gérer son identité professionnelle (LinkedIn actif).</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-preuves" aria-labelledby="n-veille-securite-ia-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="veille.html">Page Veille : 16 sujets en 5 axes</a><span class="preuve-niveau">niveau 3</span><p>Pour chaque sujet : son statut, ce que j'en fais ou ce que j'en pense, sa date et sa source.</p></li><li><a class="preuve-nom" href="preuves/ap2-rapport-attaques.html">Rapport d'attaques de l'AP 2 (09/12/26)</a><span class="preuve-niveau">niveau 4</span><p>La veille sur Jev appliquée et mesurée : 15/32 bloquées avec les règles seules, 32/32 avec Jev.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-veille-securite-ia-bilan" aria-labelledby="n-veille-securite-ia-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-veille-securite-ia-t-bilan">Bilan</h3>
+    <p>Une veille ne vaut que si elle change quelque chose : Jev est entré dans l'AP 2 et le post-quantique est devenu une tâche sur mes VPS. À améliorer : garder une trace datée de mes tests (date, outil, résultat) et des sources officielles en plus des réseaux sociaux.</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><a href="#enquete-wireshark"><span>← réalisation précédente</span>Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a><a href="#ap1-agent-product-manager"><span>réalisation suivante →</span>AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a></nav>
+</article>
+</template>
+<template id="note-ap1-agent-product-manager">
+<article class="note" aria-labelledby="n-ap1-agent-product-manager-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-ap1-agent-product-manager-titre" tabindex="-1">AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 30/11/26 au 09/12/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · atelier de professionnalisation 1</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Gérer le patrimoine informatique</li><li>Travailler en mode projet</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-ap1-agent-product-manager-preuves">2 documents, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-ap1-agent-product-manager-contexte" aria-labelledby="n-ap1-agent-product-manager-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-contexte">Contexte</h3>
+    <p>Je développe mon SaaS sur mon Mac ; mon agent IA (<strong>Hermes</strong>) tourne sur mon VPS. L'agent ne voyait pas où en était le développement.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-besoin" aria-labelledby="n-ap1-agent-product-manager-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-besoin">Besoin et objectifs</h3>
+    <ul><li>Transmettre l'activité Git (branches, commits, noms de fichiers) au VPS, <strong>jamais le code</strong>.</li>
+<li>Laisser l'agent jouer le rôle de product manager : lire l'activité et proposer des recommandations, que j'accepte, refuse ou marque comme faites.</li>
+<li>Contrôler qui peut faire quoi (admin, développeur, agent).</li></ul>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-role" aria-labelledby="n-ap1-agent-product-manager-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-role">Mon rôle</h3>
+    <p>Seul : conception, base de données, API, collecteur et tests.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-demarche" aria-labelledby="n-ap1-agent-product-manager-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-demarche">Démarche et choix</h3>
+    <p>À chaque commit, un hook lance un <strong>collecteur Python</strong> qui envoie l'activité à une <strong>API Express</strong> ; celle-ci l'enregistre dans <strong>MySQL</strong> (contraintes, triggers d'historique). Les rôles passent par des jetons.</p>
+<p><strong>Choix argumenté :</strong> n'envoyer que les métadonnées Git plutôt que le code, parce que le VPS est exposé à Internet : en cas de fuite, le code reste sur mon Mac.</p>
+<p><strong>Choix argumenté :</strong> stocker l'empreinte SHA-256 des jetons plutôt que les jetons, parce qu'une copie de la base ne donne alors aucun accès.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-difficultes" aria-labelledby="n-ap1-agent-product-manager-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-difficultes">Difficultés et erreurs</h3>
+    <p>Le plus difficile a été de choisir l'architecture. Trois options : donner à Hermes, l'agent du VPS, un accès au code ; lui ouvrir mon Mac par un tunnel SSH ; ou copier le code sur le VPS. J'ai écarté l'accès au code (trop risqué) et la copie (pas assez de place sur le VPS). Tout passe uniquement par un tunnel SSH : rapide, simple à mettre en place, à maintenir et à faire évoluer.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-resultat" aria-labelledby="n-ap1-agent-product-manager-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-resultat">Résultat</h3>
+    <p>API fonctionnelle avec filtres (activité, branches, recommandations), transitions de statut contrôlées (409 si interdite), historique écrit par trigger. Un compte désactivé est refusé (401). 16 tests Jest + supertest et 3 tests pytest.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-competences" aria-labelledby="n-ap1-agent-product-manager-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Gérer le patrimoine informatique</dt><dd>Mettre en place et vérifier les niveaux d&#x27;habilitation associés à un service : rôles admin, développeur et agent, vérifiés par les tests.</dd></div><div><dt>Travailler en mode projet</dt><dd>Évaluer les indicateurs de suivi d&#x27;un projet et analyser les écarts : l&#x27;API donne l&#x27;activité par branche et l&#x27;agent compare l&#x27;avancement aux priorités.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-preuves" aria-labelledby="n-ap1-agent-product-manager-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="preuves/ap1-historique-git.html">Historique Git de l'AP 1</a><span class="preuve-niveau">niveau 4</span><p>Commits datés, une étape par commit.</p></li><li><a class="preuve-nom" href="preuves/ap1-rapport-tests.html">Rapport de tests</a><span class="preuve-niveau">niveau 2</span><p>16 tests de l'API et 3 tests du collecteur, avec leurs résultats.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap1-agent-product-manager-bilan" aria-labelledby="n-ap1-agent-product-manager-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap1-agent-product-manager-t-bilan">Bilan</h3>
+    <p>Ce n'est pas si compliqué de créer de petits programmes qui peuvent vraiment changer la vie. J'imaginais que l'IA devait faire de gros projets complexes ; en fait, un petit outil très simple peut suffire.</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><a href="#veille-securite-ia"><span>← réalisation précédente</span>Veille technologique — Sécuriser des applications d&#x27;IA en production</a><a href="#ap2-assistant-garde-anti-injection"><span>réalisation suivante →</span>AP 2 — Assistant du site Weecloz avec garde anti-injection</a></nav>
+</article>
+</template>
+<template id="note-ap2-assistant-garde-anti-injection">
+<article class="note" aria-labelledby="n-ap2-assistant-garde-anti-injection-titre">
+  <header class="note-tete">
+    <h2 class="note-titre" id="n-ap2-assistant-garde-anti-injection-titre" tabindex="-1">AP 2 — Assistant du site Weecloz avec garde anti-injection</h2>
+    <dl class="note-props">
+      <div><dt>période</dt><dd>du 30/11/26 au 08/12/26</dd></div>
+      <div><dt>cadre</dt><dd>Formation · atelier de professionnalisation 2</dd></div>
+      <div><dt>compétences</dt><dd><ul class="pastilles"><li>Gérer le patrimoine informatique</li><li>Développer la présence en ligne de l'organisation</li><li>Mettre à disposition des utilisateurs un service informatique</li></ul></dd></div>
+      <div><dt>preuves</dt><dd><a href="#n-ap2-assistant-garde-anti-injection-preuves">2 documents, rubrique 08</a></dd></div>
+    </dl>
+    <a class="lien note-tableau" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>tableau de synthèse</a>
+  </header>
+  <div class="note-corps">
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-contexte" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-contexte">
+  <p class="rubrique-num" aria-hidden="true">01</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-contexte">Contexte</h3>
+    <p>Les visiteurs du site Weecloz posent des questions sur l'offre. Le TP « Le prompt n'est pas un mur » m'a montré qu'un chatbot se détourne facilement : jeu de rôle, fausse autorité, injection cachée dans un document.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-besoin" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-besoin">
+  <p class="rubrique-num" aria-hidden="true">02</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-besoin">Besoin et objectifs</h3>
+    <ul><li>Un assistant qui répond <strong>uniquement</strong> à partir des contenus du site (RAG sur 8 fiches).</li>
+<li>Une <strong>garde</strong> qui analyse chaque message avant le modèle principal et bloque les attaques et le hors-sujet.</li>
+<li>Un back-office pour consulter les tentatives bloquées et valider les documents du RAG avant publication.</li></ul>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-role" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-role">
+  <p class="rubrique-num" aria-hidden="true">03</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-role">Mon rôle</h3>
+    <p>Seul : base de données, application Flask, garde, jeu d'attaques et mesures.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-demarche" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-demarche">
+  <p class="rubrique-num" aria-hidden="true">04</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-demarche">Démarche et choix</h3>
+    <p>Python + Flask + SQLite (contraintes, triggers, recherche plein texte FTS5) ; l'assistant utilise Claude Sonnet. La garde enchaîne un filtre de règles, puis un <strong>modèle juge</strong>, puis une réponse prédéfinie si le message est refusé.</p>
+<p><strong>Choix argumenté :</strong> Jev (TypeSafe AI), un modèle de <em>décision</em>, comme juge plutôt qu'un second LLM génératif, parce qu'il répond à une question fermée avec un score que l'on peut seuiller. Le choix est mesuré : règles seules, 15 attaques bloquées sur 32 ; règles + Jev, 32 sur 32, avec 0 faux positif sur 19 messages légitimes.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-difficultes" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-difficultes">
+  <p class="rubrique-num" aria-hidden="true">05</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-difficultes">Difficultés et erreurs</h3>
+    <p>Les règles seules laissaient passer le détournement de tâche (0 attaque bloquée sur 6) et l'injection indirecte. Je connaissais déjà l'injection de prompt et je l'avais expérimentée dans le TP « Le prompt n'est pas un mur ». Avant Jev, ma seule protection était des consignes de sécurité dans le prompt, qui peuvent quand même être contournées.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-resultat" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-resultat">
+  <p class="rubrique-num" aria-hidden="true">06</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-resultat">Résultat</h3>
+    <p>Chat et back-office fonctionnels avec deux rôles (admin, modérateur), états des conversations et des documents, sauvegarde et restauration de la base avec contrôle sha256 et rotation, jeu d'attaques rejouable.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-competences" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-competences">
+  <p class="rubrique-num" aria-hidden="true">07</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-competences">Compétences mobilisées</h3>
+    <dl class="mobilisees"><div><dt>Gérer le patrimoine informatique</dt><dd>Mettre en place et vérifier les niveaux d&#x27;habilitation ; Gérer des sauvegardes (script avec contrôle sha256 et rotation).</dd></div><div><dt>Développer la présence en ligne de l'organisation</dt><dd>Participer à l&#x27;évolution d&#x27;un site Web exploitant les données de l&#x27;organisation : l&#x27;assistant répond à partir des contenus du site Weecloz.</dd></div><div><dt>Mettre à disposition des utilisateurs un service informatique</dt><dd>Réaliser les tests d&#x27;intégration et d&#x27;acceptation d&#x27;un service : jeu d&#x27;attaques rejouable et tests pytest.</dd></div></dl>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-preuves" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-preuves">
+  <p class="rubrique-num" aria-hidden="true">08</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-preuves">Productions et preuves</h3>
+    <ul class="preuves"><li><a class="preuve-nom" href="preuves/ap2-historique-git.html">Historique Git de l'AP 2</a><span class="preuve-niveau">niveau 4</span><p>Commits datés, de la base de données à la mesure finale.</p></li><li><a class="preuve-nom" href="preuves/ap2-rapport-attaques.html">Rapport du jeu d'attaques (09/12/26)</a><span class="preuve-niveau">niveau 4</span><p>Taux de blocage par famille d'attaque, avant et après le juge Jev, faux positifs.</p></li></ul><p class="meta">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+  </div>
+</section>
+<section class="rubrique" id="n-ap2-assistant-garde-anti-injection-bilan" aria-labelledby="n-ap2-assistant-garde-anti-injection-t-bilan">
+  <p class="rubrique-num" aria-hidden="true">09</p>
+  <div class="rubrique-corps lecture">
+    <h3 id="n-ap2-assistant-garde-anti-injection-t-bilan">Bilan</h3>
+    <p>Sur mon jeu d'attaques, Jev a fait passer le blocage de 15 à 32 attaques sur 32 : c'est une architecture très efficace, qui peut être mise en place dans beaucoup de chatbots.</p>
+  </div>
+</section>
+  </div>
+  <nav class="pager" aria-label="Autres réalisations"><a href="#ap1-agent-product-manager"><span>← réalisation précédente</span>AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a><span></span></nav>
+</article>
+</template>
 </main>
 
 <footer class="pied" data-section="—— fin">

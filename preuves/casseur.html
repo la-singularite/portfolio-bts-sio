@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
+<title>Script casseur.py (fourni avec le TP) · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Teste un dictionnaire contre les empreintes MD5 volées, pour montrer pourquoi MD5 ne protège pas des mots de passe.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
+     cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
+     avec « réduire les animations », tout s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/ascii.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/page.js" defer></script>
+<script src="../assets/essaim.js" defer></script>
+<link rel="stylesheet" href="../assets/preuve.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Barre de navigation : jamais construite par l'essaim, visible dès la première image -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="../index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>preuve</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../realisations.html" aria-current="true">réalisations</a></li>
+        <li><a href="../competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="../veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="page-tete" data-section="00 preuve">
+  <div class="conteneur">
+    <p class="fil"><a href="../index.html">accueil</a> / <a href="../realisations.html">réalisations</a> / <a href="../realisations.html#enquete-wireshark">Enquête Wireshark</a> / preuve</p>
+    <h1 class="titre-page titre-long" data-piece="titre">Script casseur.py (fourni avec le TP)</h1>
+    <dl class="pv-props" data-piece="liste">
+      <div><dt>réalisation</dt><dd><a href="../realisations.html#enquete-wireshark">Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a></dd></div>
+      <div><dt>période</dt><dd>du 10/11/26 au 10/11/26</dd></div>
+      <div><dt>niveau</dt><dd>2 · production</dd></div>
+      <div><dt>ce qu'elle prouve</dt><dd>Teste un dictionnaire contre les empreintes MD5 volées, pour montrer pourquoi MD5 ne protège pas des mots de passe.</dd></div>
+    </dl><p class="pv-fourni" data-piece="texte">Le script casseur.py était fourni avec le TP : je ne l'ai pas écrit, je l'ai utilisé.</p>
+    <p class="pv-brut" data-piece="texte"><a href="casseur.py" download>fichier brut <span aria-hidden="true">↓</span></a> <span class="pv-brut-nom">casseur.py</span></p>
+  </div>
+</div>
+<div class="conteneur pv-corps pv-type-code" data-section="01 code">
+<p class="pv-resume"><strong>37 lignes</strong> · Python 3</p><div class="pv-code-boite" role="region" aria-label="Code source, défilable horizontalement" tabindex="0"><pre class="pv-code"><code><span class="pv-l"><span class="pv-ln" aria-hidden="true">01</span><span class="c-com">#!/usr/bin/env python3</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">02</span><span class="c-com"># Casseur de mots de passe (secours) : teste chaque mot du dictionnaire contre chaque hash MD5.</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">03</span><span class="c-com"># Accepte les deux formats : &quot;identifiant:hash&quot; (fichier fourni) ET &quot;identifiant,hash&quot; (fichier</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">04</span><span class="c-com"># exfiltré depuis la capture). Ignore les lignes vides, les commentaires (#) et l&#x27;en-tête CSV.</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">05</span><span class="c-com"># Usage : python3 casseur.py sauvegarde_comptes.txt dictionnaire.txt</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">06</span><span class="c-mot">import</span> hashlib, sys</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">07</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">08</span><span class="c-mot">def</span> est_hash_md5(x):</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">09</span>    x = x.strip().lower()</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">10</span>    <span class="c-mot">return</span> len(x) == <span class="c-num">32</span> <span class="c-mot">and</span> all(c <span class="c-mot">in</span> <span class="c-str">&quot;0123456789abcdef&quot;</span> <span class="c-mot">for</span> c <span class="c-mot">in</span> x)</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">11</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">12</span>hashes = {}</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">13</span><span class="c-mot">for</span> ligne <span class="c-mot">in</span> open(sys.argv[<span class="c-num">1</span>]):</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">14</span>    ligne = ligne.strip()</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">15</span>    <span class="c-mot">if</span> <span class="c-mot">not</span> ligne <span class="c-mot">or</span> ligne.startswith(<span class="c-str">&quot;#&quot;</span>):</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">16</span>        <span class="c-mot">continue</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">17</span>    <span class="c-com"># séparateur : deux-points ou virgule</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">18</span>    sep = <span class="c-str">&quot;:&quot;</span> <span class="c-mot">if</span> <span class="c-str">&quot;:&quot;</span> <span class="c-mot">in</span> ligne <span class="c-mot">else</span> (<span class="c-str">&quot;,&quot;</span> <span class="c-mot">if</span> <span class="c-str">&quot;,&quot;</span> <span class="c-mot">in</span> ligne <span class="c-mot">else</span> <span class="c-mot">None</span>)</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">19</span>    <span class="c-mot">if</span> sep <span class="c-mot">is</span> <span class="c-mot">None</span>:</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">20</span>        <span class="c-mot">continue</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">21</span>    user, h = ligne.split(sep, <span class="c-num">1</span>)</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">22</span>    h = h.strip().lower()</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">23</span>    <span class="c-mot">if</span> <span class="c-mot">not</span> est_hash_md5(h):   <span class="c-com"># saute l&#x27;en-tête &quot;identifiant,hash_md5&quot;</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">24</span>        <span class="c-mot">continue</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">25</span>    hashes[user.strip()] = h</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">26</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">27</span>mots = [m.strip() <span class="c-mot">for</span> m <span class="c-mot">in</span> open(sys.argv[<span class="c-num">2</span>]) <span class="c-mot">if</span> m.strip()]</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">28</span>trouves = <span class="c-num">0</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">29</span><span class="c-mot">for</span> user, h <span class="c-mot">in</span> hashes.items():</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">30</span>    <span class="c-mot">for</span> mot <span class="c-mot">in</span> mots:</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">31</span>        <span class="c-mot">if</span> hashlib.md5(mot.encode()).hexdigest() == h:</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">32</span>            print(<span class="c-str">f&quot;[+] {user:12} -&gt; {mot}&quot;</span>)</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">33</span>            trouves += <span class="c-num">1</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">34</span>            <span class="c-mot">break</span></span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">35</span>    <span class="c-mot">else</span>:</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">36</span>        print(<span class="c-str">f&quot;[-] {user:12} -&gt; (non trouvé dans le dictionnaire)&quot;</span>)</span>
+<span class="pv-l"><span class="pv-ln" aria-hidden="true">37</span>print(<span class="c-str">f&quot;\n{trouves}/{len(hashes)} comptes cassés.&quot;</span>)</span></code></pre></div>
+</div>
+</main>
+
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

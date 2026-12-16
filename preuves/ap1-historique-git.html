@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
+<title>Historique Git de l&#x27;AP 1 · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Commits datés, une étape par commit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
+     cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
+     avec « réduire les animations », tout s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/ascii.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/page.js" defer></script>
+<script src="../assets/essaim.js" defer></script>
+<link rel="stylesheet" href="../assets/preuve.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Barre de navigation : jamais construite par l'essaim, visible dès la première image -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="../index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>preuve</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../realisations.html" aria-current="true">réalisations</a></li>
+        <li><a href="../competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="../veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="page-tete" data-section="00 preuve">
+  <div class="conteneur">
+    <p class="fil"><a href="../index.html">accueil</a> / <a href="../realisations.html">réalisations</a> / <a href="../realisations.html#ap1-agent-product-manager">AP 1</a> / preuve</p>
+    <h1 class="titre-page titre-long" data-piece="titre">Historique Git de l&#x27;AP 1</h1>
+    <dl class="pv-props" data-piece="liste">
+      <div><dt>réalisation</dt><dd><a href="../realisations.html#ap1-agent-product-manager">AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a></dd></div>
+      <div><dt>période</dt><dd>du 30/11/26 au 09/12/26</dd></div>
+      <div><dt>niveau</dt><dd>4 · trace datée</dd></div>
+      <div><dt>ce qu'elle prouve</dt><dd>Commits datés, une étape par commit.</dd></div>
+    </dl>
+    <p class="pv-brut" data-piece="texte"><a href="ap1-historique-git.txt" download>fichier brut <span aria-hidden="true">↓</span></a> <span class="pv-brut-nom">ap1-historique-git.txt</span></p>
+  </div>
+</div>
+<div class="conteneur pv-corps pv-type-commits" data-section="01 commits">
+<p class="pv-resume"><strong>7 commits</strong> · du 09/12/26 au 09/12/26 · 1 jour avec des commits</p><p class="pv-export">AP 1 — historique Git</p>
+<nav class="pv-index" aria-label="Aller à un jour"><ol><li><a href="#j-2026-12-09"><span class="pv-ix-date">09/12/26</span><span class="pv-ix-barre" aria-hidden="true">▮▮▮▮▮▮▮</span><span class="pv-ix-n">7</span></a></li></ol></nav>
+<section class="pv-jour" id="j-2026-12-09" aria-labelledby="t-j-2026-12-09">
+  <h2 class="pv-jour-titre" id="t-j-2026-12-09"><span class="pv-jour-nom">mercredi</span> 09/12/26 <span class="pv-jour-n">7 commits</span></h2>
+  <ol class="pv-commits"><li><time datetime="2026-12-09T14:26">14:26</time><p><span class="pv-portee">Documentation<span class="sr"> : </span></span><span class="pv-msg">README, architecture, MLD, déploiement VPS, tests, évolutions</span></p></li><li><time datetime="2026-12-09T14:26">14:26</time><p><span class="pv-portee">Skill Hermes pm-saas<span class="sr"> : </span></span><span class="pv-msg">routine du product manager</span></p></li><li><time datetime="2026-12-09T14:22">14:22</time><p><span class="pv-msg">Docker compose (MySQL 8.4 + API), .env.example, .gitignore</span></p></li><li><time datetime="2026-12-09T14:22">14:22</time><p><span class="pv-msg">Collecteur Python (Mac) + tests pytest + hook post-commit</span></p></li><li><time datetime="2026-12-09T14:22">14:22</time><p><span class="pv-msg">Tests Jest/supertest de l&#x27;API (16 tests)</span></p></li><li><time datetime="2026-12-09T14:22">14:22</time><p><span class="pv-portee">API Express<span class="sr"> : </span></span><span class="pv-msg">synchro, activité, branches, recommandations, rôles</span></p></li><li><time datetime="2026-12-09T14:22">14:22</time><p><span class="pv-portee">Base de données<span class="sr"> : </span></span><span class="pv-msg">schéma, triggers et jeu d&#x27;essai</span></p></li></ol>
+</section>
+</div>
+</main>
+
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

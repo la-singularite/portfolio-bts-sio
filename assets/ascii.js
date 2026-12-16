@@ -8,10 +8,11 @@
    2. Ascii.Atlas : chaque caractère, dans chaque couleur, est dessiné UNE
       seule fois dans une petite image (l'atlas). Ensuite on le recopie avec
       drawImage, ce qui est beaucoup plus rapide que fillText.
-   3. Le champ topographique du hero : des courbes de niveau écrites avec
-      - \ | / selon leur orientation (calculées une seule fois). Par-dessus,
-      à chaque image, seulement ce qui bouge : la colline sous la souris,
-      le sillage des agents, les ondes envoyées par chaque caractère tapé.
+   3. Le champ du hero : tout le fond est rempli de caractères (des lignes
+      de niveau - \ | / qui dérivent lentement). Rien ne suit le curseur :
+      ce sont les caractères qui réagissent à son passage (ils changent de
+      glyphe, s'éclairent, puis retombent en laissant un sillage), comme
+      au passage des agents et des ondes de leur frappe.
    4. L'enseigne : le nom du pied de page, converti en caractères à partir
       de la vraie police (on dessine le texte, puis chaque case devient un
       caractère plus ou moins dense).
@@ -147,11 +148,17 @@
     var x = (n % this.colonnes) * this.tw, y = Math.floor(n / this.colonnes) * this.th;
     var c = this.ctx;
     c.clearRect(x, y, this.tw, this.th);
+    // Le glyphe est coupé au bord de sa tuile : un accent (É, à) ou une descente (g, j) qui
+    // dépasse ne doit pas déborder dans la tuile voisine (sinon de petites marques apparaissent
+    // sous d'autres caractères).
+    c.save();
+    c.beginPath(); c.rect(x, y, this.tw, this.th); c.clip();
     c.fillStyle = this.teintes[te];
     c.font = this.police;
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.fillText(CARS[g], x + this.tw / 2, y + this.th / 2 + this.dpr * 0.5);
+    c.restore();
     this.sx[n] = x; this.sy[n] = y;
     this.index[k] = n;
     return n;
@@ -163,6 +170,7 @@
 
   // Un atlas par taille de police (les figures de même taille le partagent)
   var atlas = {};
+  Ascii.Atlas = Atlas;                               // la classe (un atlas à soi : le champ du hero, le graphe)
   Ascii.atlas = function (taille, cw, lh, dpr) {
     var cle = taille + "|" + lh + "|" + dpr;
     return atlas[cle] || (atlas[cle] = new Atlas(taille, cw, lh, dpr));
@@ -178,195 +186,163 @@
   Ascii.dpr = function () { return Math.min(2, window.devicePixelRatio || 1); };
 
   /* ------------------------------------------------------------------
-     3. Le champ topographique du hero
+     3. Le champ du hero
+     Tout le fond du hero est rempli de caractères. Chaque case reçoit une
+     valeur (une somme de sinus qui dérivent lentement) ; là où cette
+     valeur passe d'une « bande » à la suivante, une ligne de niveau est
+     écrite avec le caractère qui suit sa direction : - \ | /. Entre les
+     lignes, une trame de points très discrète.
+     Rien ne suit le curseur (ni forme, ni rond, ni lentille) : chaque case
+     a une ÉNERGIE. La souris en dépose le long de son trajet, et seulement
+     quand elle bouge (un doigt : une petite salve au toucher). Les agents
+     et les ondes de leur frappe en déposent aussi, dans leur couleur.
+     Une case chargée change de glyphe et s'éclaire (menthe pour les plus
+     proches du trajet), puis retombe en ~0,8 s : le trajet laisse un
+     sillage qui s'éteint.
+     Derrière le titre, le chapeau et le bouton, le champ reste sombre et
+     calme (masque), réactions comprises.
+     Coût : à chaque image, on calcule le caractère, la couleur et
+     l'opacité de chaque case, mais on ne REDESSINE que les cases qui ont
+     changé depuis l'image précédente (jamais tout l'écran).
+     Mouvement réduit : une seule image, immobile, aucune réaction.
      ------------------------------------------------------------------ */
+  var CHAOS = "#*+=%&$01<>{}[]/\\|~^?;";            // glyphes d'une case chargée
+  var TRAITS = ["-", "\\", "|", "/"];                // orientation d'une ligne de niveau
+  var BANDES = 3.2;                                  // nombre de lignes de niveau par unité de valeur
+  var DECROIT = 0.33;                                // s : constante de temps de l'énergie (visible ~0,9 s)
+  var NA = 32;                                       // niveaux d'opacité (une case ne change que si son niveau change)
+  var INTRO = 1.0;                                   // s : balayage d'apparition, du haut vers le bas
+
   function Champ(canvas) {
     this.cv = canvas;
     this.ctx = canvas.getContext("2d");
     this.hero = canvas.parentElement;
     this.agents = [];                                 // { x, y, teinte } en coordonnées de la page (donnés par essaim.js)
-    this.traces = [[], [], [], []];                   // sillage : dernières positions de chaque agent
+    this.precAgents = [];                             // position précédente de chaque agent (sillage)
     this.ondes = [];                                  // ondes de frappe { x, y, t0, teinte }
-    this.souris = { x: 0, y: 0, cx: 0, cy: 0, active: false, force: 0.75 };
-    this.revele = Ascii.essaim && !reduit ? 0 : 1;    // balayage d'apparition (gauche → droite)
-    this.temps = 0;
+    this.ptr = { x: 0, y: 0, px: 0, py: 0, dedans: false, doigt: false };
+    this.salves = [];                                 // touchers (écran tactile) à déposer à la prochaine image
+    this.temps = reduit ? 31 : 6 + Math.random() * 30;   // instant de la dérive (s)
+    this.intro = Ascii.essaim && !reduit ? 0 : 1;     // 0 → 1 : balayage d'apparition
     this.visible = true;
-    this.parite = 0;
     this.pret = false;
     this.image = this.image.bind(this);
 
     var self = this;
     this.dimensionner();
-    var largeurPrec = this.L;
+    var lp = this.L, hp = this.H;
     if (window.ResizeObserver) new ResizeObserver(function () {
-      if (Math.abs(self.hero.clientWidth - largeurPrec) < 1 && Math.abs(self.hero.clientHeight - self.H) < 1) return;
-      largeurPrec = self.hero.clientWidth;
+      var l = self.hero.clientWidth, h = self.hero.clientHeight;
+      if (Math.abs(l - lp) < 1 && Math.abs(h - hp) < 1) return;
+      lp = l; hp = h;
       self.dimensionner();
       if (reduit) self.dessiner(0);
     }).observe(this.hero);
 
-    if (reduit) { this.dessiner(0); return; }         // une seule image, immobile
+    if (reduit) { this.dessiner(0); return; }        // une seule image, immobile
 
-    this.hero.addEventListener("pointermove", function (e) {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      self.souris.x = e.pageX - self.ox; self.souris.y = e.pageY - self.oy; self.souris.active = true;
-      self.reveiller();
+    var hero = this.hero, p = this.ptr;
+    function position(e) { return { x: e.pageX - self.ox, y: e.pageY - self.oy }; }
+    hero.addEventListener("pointermove", function (e) {
+      var q = position(e);
+      if (!p.dedans) { p.px = q.x; p.py = q.y; }     // pas de trait depuis l'ancienne position
+      p.x = q.x; p.y = q.y; p.dedans = true; p.doigt = e.pointerType === "touch";
     }, { passive: true });
-    this.hero.addEventListener("pointerleave", function () { self.souris.active = false; });
+    hero.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "touch") return;
+      var q = position(e);
+      self.salves.push(q);
+      p.x = p.px = q.x; p.y = p.py = q.y; p.dedans = true; p.doigt = true;
+    }, { passive: true });
+    function sortir() { p.dedans = false; }
+    hero.addEventListener("pointerleave", sortir, { passive: true });
+    hero.addEventListener("pointercancel", sortir, { passive: true });   // le doigt fait défiler la page
 
     // On ne dessine que si le hero est à l'écran et l'onglet visible
-    new IntersectionObserver(function (e) { self.visible = e[0].isIntersecting; self.reveiller(); }).observe(this.hero);
+    new IntersectionObserver(function (e) { self.visible = e[0].isIntersecting; self.reveiller(); }).observe(hero);
     doc.addEventListener("visibilitychange", function () { self.reveiller(); });
     this.reveiller();
   }
 
-  var GL = ["-", "\\", "|", "/", "·"];               // 4 orientations de courbe + un point de trame
-  var TAILLE = 13, LH = 17, NIVEAUX = 3.1, RAYON = 170;
-
-  // Relief : une somme de sinusoïdes (calculée une seule fois, à la préparation)
-  function relief(X, Y) {
-    var x = X / 240, y = Y / 240, T = 6;
-    return Math.sin(x + T * 0.19 + Math.sin(y * 0.8 + T * 0.12) * 1.5) * 0.62 +
-           Math.sin(y * 1.25 - T * 0.15 + Math.sin(x * 0.7 - T * 0.1) * 1.3) * 0.48 +
-           Math.sin((x + y) * 0.55 + T * 0.07) * 0.35;
-  }
-
+  // Mesures, masque et atlas : au démarrage et au redimensionnement seulement
   Champ.prototype.dimensionner = function () {
     var hero = this.hero;
     var L = hero.clientWidth, H = hero.clientHeight;
     if (!L || !H) return;
     var r = hero.getBoundingClientRect();
     this.ox = r.left + window.scrollX; this.oy = r.top + window.scrollY;
-    this.dpr = Ascii.dpr();
+    var dpr = this.dpr = Ascii.dpr();
     this.L = L; this.H = H;
-    this.cv.width = Math.round(L * this.dpr);
-    this.cv.height = Math.round(H * this.dpr);
-    this.CW = Ascii.ratioMono() * TAILLE;
-    this.cols = Math.ceil(L / this.CW) + 1;
-    this.rows = Math.ceil(H / LH) + 1;
-    var W = this.W = this.cols + 2, n = this.cols * this.rows;
+    this.cv.width = Math.round(L * dpr);
+    this.cv.height = Math.round(H * dpr);
+    var taille = L < 640 ? 11 : 13;
+    this.lh = Math.round(taille * 1.32);
+    this.cw = Ascii.ratioMono() * taille;
+    var cols = this.cols = Math.ceil(L / this.cw) + 1;
+    var rows = this.rows = Math.ceil(H / this.lh) + 1;
+    var n = cols * rows, i, c, rr;
 
-    // Les zones de texte (lignes du titre, chapeau, bouton) : le champ y est plus discret
+    // Rectangle de chaque case, en pixels de l'écran (bords entiers : deux cases ne se recouvrent jamais)
+    this.X0 = new Int32Array(cols); this.LC = new Int32Array(cols);
+    for (c = 0; c < cols; c++) { this.X0[c] = Math.round(c * this.cw * dpr); this.LC[c] = Math.round((c + 1) * this.cw * dpr) - this.X0[c]; }
+    this.Y0 = new Int32Array(rows); this.HL = new Int32Array(rows);
+    for (rr = 0; rr < rows; rr++) { this.Y0[rr] = Math.round(rr * this.lh * dpr); this.HL[rr] = Math.round((rr + 1) * this.lh * dpr) - this.Y0[rr]; }
+
+    this.V = new Float32Array((cols + 2) * (rows + 2));   // valeur du champ (avec une case de marge pour la pente)
+    this.E = new Float32Array(n);                         // énergie de chaque case
+    this.Te = new Uint8Array(n);                          // couleur de l'énergie (menthe, agent…)
+    this.Gx = new Uint8Array(n);                          // glyphe d'une case chargée (n° dans CHAOS)
+    this.code = new Int32Array(n);                        // ce qui est dessiné dans la case (0 = rien)
+    this.ligneSin = new Float32Array(rows + 2); this.colCos = new Float32Array(cols + 2);
+    this.tout = true;                                     // la prochaine image repart d'un écran propre
+
+    // Masque : le champ s'efface en haut (sous la barre) et en bas (vers la section suivante),
+    // et reste sombre derrière les textes du hero (titre, chapeau, bouton, lignes méta)
     var zones = [], plage = doc.createRange();
     hero.querySelectorAll("h1, .chapeau, .hero-action, .meta").forEach(function (el) {
       plage.selectNodeContents(el);
       var rs = plage.getClientRects();
-      for (var i = 0; i < rs.length; i++) {
-        if (rs[i].width < 2) continue;
-        zones.push([rs[i].left - r.left - 12, rs[i].top - r.top - 8, rs[i].right - r.left + 12, rs[i].bottom - r.top + 8]);
+      for (var k = 0; k < rs.length; k++) {
+        if (rs[k].width < 2) continue;
+        zones.push([rs[k].left - r.left - 14, rs[k].top - r.top - 10, rs[k].right - r.left + 14, rs[k].bottom - r.top + 10]);
       }
     });
-
-    // Hauteurs du relief (avec une case de marge pour calculer la pente au bord)
-    this.H0 = new Float32Array(W * (this.rows + 2));
-    for (var rr = -1; rr <= this.rows; rr++) for (var c = -1; c <= this.cols; c++) {
-      this.H0[(rr + 1) * W + c + 1] = relief(c * this.CW + this.CW / 2, rr * LH + LH / 2);
-    }
-
-    // Masque : présence du champ selon l'endroit (fondu en haut et en bas, plus discret sous le texte)
     this.masque = new Float32Array(n);
-    for (rr = 0; rr < this.rows; rr++) {
-      var Y = rr * LH + LH / 2;
-      var bords = lisse(40, 130, Y) * (1 - lisse(H - 110, H - 10, Y));
-      for (c = 0; c < this.cols; c++) {
-        var X = c * this.CW + this.CW / 2, d = 1e9;
+    for (rr = 0; rr < rows; rr++) {
+      var Y = rr * this.lh + this.lh / 2;
+      var bords = lisse(24, 96, Y) * (1 - lisse(H - 150, H - 8, Y));
+      for (c = 0; c < cols; c++) {
+        var X = c * this.cw + this.cw / 2, d = 1e9;
         for (var z = 0; z < zones.length; z++) {
           var Z = zones[z];
           var dx = Math.max(Z[0] - X, 0, X - Z[2]), dy = Math.max(Z[1] - Y, 0, Y - Z[3]);
-          var dd = Math.sqrt(dx * dx + dy * dy);
+          var dd = dx * dx + dy * dy;
           if (dd < d) d = dd;
         }
-        this.masque[rr * this.cols + c] = bords * (0.42 + 0.58 * lisse(0, 90, d)) * (0.78 + 0.22 * lisse(0, 0.6, X / L));
+        this.masque[rr * cols + c] = bords * (0.1 + 0.9 * lisse(0, 72, Math.sqrt(d)));
       }
     }
 
-    // Atlas : les 5 glyphes dans 6 teintes (courbe, maîtresse, menthe, + une par agent pour le sillage)
-    this.atlas = new Atlas(TAILLE, this.CW, LH, this.dpr);
-    var A = this.atlas, C = Ascii.COULEURS;
-    this.T = { courbe: A.teinte(C.doux), maitresse: A.teinte(C.titre), menthe: A.teinte(C.menthe) };
-    this.Tagent = Ascii.AGENTS.map(function (a) { return A.teinte(a.couleur); });
-    this.G = GL.map(idGlyphe);
-    this.Gplus = idGlyphe("+"); this.Gdeux = idGlyphe(":");
-    // Toutes les tuiles du champ sont dessinées dans l'atlas maintenant, d'un coup (7 glyphes × 7 teintes) :
-    // créer une tuile entre deux drawImage obligerait le navigateur à recopier tout l'atlas.
-    var glyphes = this.G.concat([this.Gplus, this.Gdeux]);
-    for (var gi = 0; gi < glyphes.length; gi++) for (var ti = 0; ti < A.teintes.length; ti++) A.tuile(glyphes[gi], ti);
-
-    // Glyphes de base (sans colline) : calculés une fois, puis peints dans une couche cachée
-    this.gBase = new Uint8Array(n);           // 0 = rien, sinon 1 + n° de glyphe
-    this.aBase = new Float32Array(n);
-    this.tBase = new Uint8Array(n);
-    var S = new Float32Array(W * (this.rows + 2));
-    for (var i = 0; i < S.length; i++) S[i] = this.H0[i] * NIVEAUX;
-    for (rr = 0; rr < this.rows; rr++) for (c = 0; c < this.cols; c++) {
-      var res = this.caseDe(S, W, rr, c, rr, c, 0);
-      var k = rr * this.cols + c;
-      if (!res) continue;
-      this.gBase[k] = res.g + 1; this.aBase[k] = res.a * this.masque[k]; this.tBase[k] = res.t;
-    }
-    // La couche de base est peinte colonne par colonne, au rythme du balayage
-    // d'apparition (quelques dizaines de cases par image au lieu de toutes d'un coup).
-    this.couche = doc.createElement("canvas");
-    this.couche.width = this.cv.width; this.couche.height = this.cv.height;
-    this.cc = this.couche.getContext("2d");
-    this.colonnesPeintes = 0;
-    this.sales = [];
-    this.zoneColline = [0, 0, 0, 0];         // rectangle de la colline dessinée en dernier
-    this.toutRepeindre = true;               // la prochaine image repart d'un écran propre
-    this.zoneH = new Float32Array(1);
-    if (!this.souris.cx) { this.souris.cx = L * 0.74; this.souris.cy = H * 0.3; }
+    // Atlas : tous les glyphes du champ, dans toutes ses couleurs, dessinés d'un coup maintenant
+    // (créer une tuile entre deux drawImage obligerait le navigateur à recopier tout l'atlas)
+    var A = this.atlas = new Atlas(taille, this.cw, this.lh, dpr), C = Ascii.COULEURS;
+    this.palette = [C.titre, C.menthe, C.doux].concat(Ascii.AGENTS.map(function (a) { return a.couleur; }));
+    var teintes = this.palette.map(function (coul) { return A.teinte(coul); });   // n° de couleur dans l'atlas
+    this.Gtraits = TRAITS.map(idGlyphe);
+    this.Gchaos = CHAOS.split("").map(idGlyphe);
+    this.Gpoint = idGlyphe("·"); this.Gplus = idGlyphe("+"); this.Gdeux = idGlyphe(":");
+    var glyphes = this.Gtraits.concat(this.Gchaos, [this.Gpoint, this.Gplus, this.Gdeux]);
+    this.T = new Int32Array((Math.max.apply(null, glyphes) + 1) * 8);   // (glyphe, couleur) → n° de tuile
+    for (i = 0; i < glyphes.length; i++) for (var te = 0; te < teintes.length; te++) this.T[glyphes[i] * 8 + te] = A.tuile(glyphes[i], teintes[te]);
     this.pret = true;
   };
 
-  // Peint dans la couche de base les colonnes qui ne le sont pas encore, jusqu'à « jusqua »
-  Champ.prototype.peindreColonnes = function (jusqua) {
-    var A = this.atlas, cc = this.cc, cols = this.cols;
-    jusqua = Math.min(cols, jusqua);
-    for (var c = this.colonnesPeintes; c < jusqua; c++) {
-      var x = Math.round(c * this.CW * this.dpr);
-      for (var rr = 0; rr < this.rows; rr++) {
-        var k = rr * cols + c;
-        if (!this.gBase[k] || this.aBase[k] < 0.015) continue;
-        cc.globalAlpha = Math.min(1, this.aBase[k]);
-        A.poser(cc, A.tuile(this.G[this.gBase[k] - 1], this.tBase[k]), x, Math.round(rr * LH * this.dpr));
-      }
-    }
-    cc.globalAlpha = 1;
-    if (jusqua > this.colonnesPeintes) this.colonnesPeintes = jusqua;
-  };
-
-  // Une case du champ : y a-t-il une courbe de niveau ? quel caractère, quelle teinte, quelle opacité ?
-  // S = hauteurs × NIVEAUX (avec marge), colline = 0..1 (proximité de la colline)
-  var res = { g: 0, a: 0, t: 0 };
-  // (ri, ci) = position dans le tableau S ; (rr, c) = vraie ligne et colonne du champ
-  Champ.prototype.caseDe = function (S, W, ri, ci, rr, c, colline) {
-    var CW = this.CW, i = (ri + 1) * W + ci + 1, v = S[i], n = Math.round(v), ecart = Math.abs(v - n);
-    var gx = (S[i + 1] - S[i - 1]) / (2 * CW), gy = (S[i + W] - S[i - W]) / (2 * LH);
-    var ax = Math.abs(gx), ay = Math.abs(gy), g = Math.sqrt(gx * gx + gy * gy) + 1e-6;
-    var dist = ecart / g, seuil = 0.55 * (ax / g * CW + ay / g * LH);
-    if (dist < seuil) {
-      // l'orientation de la courbe (perpendiculaire à la pente) choisit le caractère.
-      // On compare les deux pentes (0,414 = tan 22,5°) au lieu de calculer un angle : c'est plus rapide.
-      res.g = ax < 0.414 * ay ? 0 : ay < 0.414 * ax ? 2 : gx * gy < 0 ? 1 : 3;     // - | \ /
-      var net = 1 - dist / seuil, maitresse = ((n % 4) + 4) % 4 === 0;
-      if (colline > 0.3) { res.t = this.T.menthe; res.a = net * (0.32 + 0.6 * colline); }
-      else { res.t = maitresse ? this.T.maitresse : this.T.courbe; res.a = net * (maitresse ? 0.56 : 0.34); }
-      return res;
-    }
-    if (c % 6 === 0 && rr % 3 === 0) {
-      res.g = 4; res.t = colline > 0.3 ? this.T.menthe : this.T.courbe; res.a = 0.12 + colline * 0.4;
-      return res;
-    }
-    return null;
-  };
-
   // API utilisée par essaim.js
-  Champ.prototype.suivre = function (liste) { this.agents = liste; if (liste.length) this.reveiller(); };
+  Champ.prototype.suivre = function (liste) { this.agents = liste; };
   Champ.prototype.onde = function (x, y, teinte) {
     if (reduit) return;
     if (this.ondes.length >= 3) this.ondes.shift();
     this.ondes.push({ x: x - this.ox, y: y - this.oy, t0: performance.now(), teinte: teinte || 0 });
-    this.reveiller();
   };
 
   Champ.prototype.reveiller = function () {
@@ -375,174 +351,166 @@
     else Ascii.arreter(this.image);
   };
 
+  // Dépose de l'énergie autour du point (x, y) (px CSS dans le hero) : rayon R, force k, couleur te.
+  // Le contour est irrégulier (une case sur quatre est sautée, les autres reçoivent plus ou moins) :
+  // aucune forme nette, seulement des caractères qui réagissent.
+  Champ.prototype.deposer = function (x, y, k, R, te) {
+    var cw = this.cw, lh = this.lh, cols = this.cols, E = this.E;
+    var c0 = Math.max(0, Math.floor((x - R) / cw)), c1 = Math.min(cols - 1, Math.floor((x + R) / cw));
+    var r0 = Math.max(0, Math.floor((y - R) / lh)), r1 = Math.min(this.rows - 1, Math.floor((y + R) / lh));
+    for (var rr = r0; rr <= r1; rr++) {
+      var dy = rr * lh + lh / 2 - y;
+      for (var c = c0; c <= c1; c++) {
+        var dx = c * cw + cw / 2 - x, d = Math.sqrt(dx * dx + dy * dy * 0.6) / R;   // un peu plus haut que large : 3 lignes
+        if (d >= 1) continue;
+        var bruit = Math.random();
+        if (bruit < 0.22) continue;
+        var n = rr * cols + c, e = k * (1 - d * d) * (0.55 + 0.45 * bruit);
+        if (e > E[n]) {
+          if (E[n] < 0.2 && e >= 0.2) this.Gx[n] = (Math.random() * CHAOS.length) | 0;     // la case change de glyphe
+          E[n] = e; this.Te[n] = te;
+        }
+      }
+    }
+  };
+  // Le long d'un trajet (de a à b) : un dépôt toutes les ~6 px, et quelques étincelles à côté
+  Champ.prototype.trajet = function (ax, ay, bx, by, k, R, te) {
+    var d = Math.hypot(bx - ax, by - ay), pas = Math.max(1, Math.ceil(d / 6));
+    for (var s = 1; s <= pas; s++) {
+      var u = s / pas, x = ax + (bx - ax) * u, y = ay + (by - ay) * u;
+      this.deposer(x, y, k, R, te);
+      if (Math.random() < 0.18) {
+        var an = Math.random() * 6.2832, ray = R + Math.random() * 26;
+        this.deposer(x + Math.cos(an) * ray, y + Math.sin(an) * ray * 0.7, k * 0.45, 5, te);
+      }
+    }
+  };
+
   Champ.prototype.image = function (t, dt) {
     if (!this.visible || doc.hidden) return false;
-    this.temps += dt;
-    var s = this.souris;
-    // La colline suit la souris avec un ressort amorti ; sans souris, elle dérive lentement
-    var cibleX, cibleY;
-    if (s.active) { cibleX = s.x; cibleY = s.y; }
-    else { cibleX = this.L * (0.72 + 0.14 * Math.sin(this.temps * 0.23)); cibleY = this.H * (0.3 + 0.12 * Math.sin(this.temps * 0.37 + 1.3)); }
-    var k = 1 - Math.exp(-dt * 7);
-    s.cx += (cibleX - s.cx) * k; s.cy += (cibleY - s.cy) * k;
-    s.force += ((s.active ? 1 : 0.75) - s.force) * (1 - Math.exp(-dt * 2.5));
-    if (this.revele < 1) this.revele = Math.min(1, this.revele + dt / 1.1);
-
-    // Au repos (rien d'autre que la dérive lente), une image sur deux suffit.
-    // Quand ça bouge (agents, ondes, souris), tout est dessiné à chaque image, sauf la colline
-    // (la partie la plus coûteuse) qui n'est recalculée qu'une image sur deux.
-    var calme = !s.active && !this.agents.length && !this.ondes.length && this.revele >= 1;
-    this.parite ^= 1;
-    if (calme && this.parite) return true;
-    this.dessiner(calme || this.parite === 0);
+    this.dessiner(dt);
     return true;
   };
 
-  /* Dessin d'une image du champ. Pour rester léger même sans carte graphique,
-     on ne repeint PAS tout l'écran : la couche de base reste affichée, et on
-     répare seulement les endroits modifiés à l'image précédente (« zones
-     sales »), avant d'y dessiner ce qui bouge cette fois-ci. */
-  Champ.prototype.dessiner = function (avecColline) {
-    if (avecColline === undefined) avecColline = true;
-    var ctx = this.ctx, A = this.atlas, dpr = this.dpr, CW = this.CW, cols = this.cols, rows = this.rows;
-    var front = this.revele >= 1 ? 1e9 : this.revele * (this.L + 240);
-    var LW = this.cv.width, LHt = this.cv.height, tw = A.tw, th = A.th, sales = this.sales;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = 1;
+  /* Une image du champ. dt = 0 : image figée (mouvement réduit). */
+  Champ.prototype.dessiner = function (dt) {
+    if (!this.pret) return;
+    var ctx = this.ctx, A = this.atlas, cols = this.cols, rows = this.rows, cw = this.cw, lh = this.lh;
+    var V = this.V, E = this.E, Te = this.Te, Gx = this.Gx, M = this.masque, CODE = this.code, W = cols + 2;
+    var i, c, rr, n;
 
-    // 0. La couche de base : tout repeindre (début, redimensionnement) ou ajouter les colonnes révélées
-    if (this.toutRepeindre) {
-      this.toutRepeindre = false;
-      if (this.revele >= 1) this.peindreColonnes(cols);
-      ctx.clearRect(0, 0, LW, LHt);
-      ctx.drawImage(this.couche, 0, 0);
-      sales.length = 0;
-    } else if (this.colonnesPeintes < cols) {
-      var avant = this.colonnesPeintes;
-      this.peindreColonnes(Math.ceil(front / CW) + 1);
-      if (this.colonnesPeintes > avant) {
-        var x0 = Math.max(0, Math.round(avant * CW * dpr) - 2), x1 = Math.min(LW, Math.round(this.colonnesPeintes * CW * dpr) + tw);
-        ctx.clearRect(x0, 0, x1 - x0, LHt);
-        ctx.drawImage(this.couche, x0, 0, x1 - x0, LHt, x0, 0, x1 - x0, LHt);
-      }
+    // 1. Le temps de la dérive, l'apparition, la décroissance de l'énergie
+    this.temps += dt;
+    if (this.intro < 1) this.intro = Math.min(1, this.intro + dt / INTRO);
+    if (dt > 0) {
+      var f = Math.exp(-dt / DECROIT), nn = E.length;
+      for (i = 0; i < nn; i++) if (E[i] > 0) { E[i] *= f; if (E[i] < 0.02) E[i] = 0; }
     }
 
-    // 1. On répare ce qui avait été ajouté à l'image précédente (on remet la couche de base).
-    //    Sans colline cette fois-ci, on ne touche pas à sa zone : elle reste affichée telle quelle.
-    var zc = this.zoneColline, garder = [];
-    for (var i = 0; i < sales.length; i += 4) {
-      if (!avecColline && sales[i] < zc[0] + zc[2] && sales[i] + sales[i + 2] > zc[0] && sales[i + 1] < zc[1] + zc[3] && sales[i + 1] + sales[i + 3] > zc[1]) {
-        garder.push(sales[i], sales[i + 1], sales[i + 2], sales[i + 3]);
-        continue;
-      }
-      ctx.clearRect(sales[i], sales[i + 1], sales[i + 2], sales[i + 3]);
-      ctx.drawImage(this.couche, sales[i], sales[i + 1], sales[i + 2], sales[i + 3], sales[i], sales[i + 1], sales[i + 2], sales[i + 3]);
+    // 2. L'énergie déposée cette image : souris (seulement si elle a bougé), doigt, agents, ondes
+    var p = this.ptr;
+    if (p.dedans && (p.x !== p.px || p.y !== p.py)) {
+      var vitesse = Math.hypot(p.x - p.px, p.y - p.py) / Math.max(dt, 1 / 120);
+      this.trajet(p.px, p.py, p.x, p.y, borne(0.6 + vitesse / 1400, 0.6, 1) * (p.doigt ? 0.8 : 1), 17, 1);
+      p.px = p.x; p.py = p.y;
     }
-    sales.length = 0;
-    for (i = 0; i < garder.length; i++) sales.push(garder[i]);
-    // une case modifiée cette image : à réparer à la suivante
-    function sale(x, y, w, h) {
-      if (x < 0) { w += x; x = 0; } if (y < 0) { h += y; y = 0; }
-      if (x + w > LW) w = LW - x; if (y + h > LHt) h = LHt - y;
-      if (w > 0 && h > 0) sales.push(x, y, w, h);
+    while (this.salves.length) {
+      var s = this.salves.shift();
+      this.deposer(s.x, s.y, 0.9, 20, 1);
+      for (i = 0; i < 6; i++) { var a0 = Math.random() * 6.2832, r0 = 20 + Math.random() * 30; this.deposer(s.x + Math.cos(a0) * r0, s.y + Math.sin(a0) * r0 * 0.7, 0.5, 5, 1); }
     }
-
-    // 2. La colline : on efface sa zone et on la redessine avec le relief soulevé
-    var s = this.souris, R = RAYON, amp = 1.25 * s.force;
-    var c0 = Math.max(0, Math.floor((s.cx - R) / CW)), c1 = Math.min(cols - 1, Math.ceil((s.cx + R) / CW));
-    var r0 = Math.max(0, Math.floor((s.cy - R) / LH)), r1 = Math.min(rows - 1, Math.ceil((s.cy + R) / LH));
-    if (avecColline && c1 >= c0 && r1 >= r0 && amp > 0.01) {
-      var W = c1 - c0 + 3, Hh = r1 - r0 + 3, need = W * Hh;
-      if (this.zoneH.length < need) { this.zoneH = new Float32Array(need); this.zoneK = new Float32Array(need); }
-      var S = this.zoneH, K = this.zoneK, R2 = R * R, rr, c;
-      for (rr = r0 - 1; rr <= r1 + 1; rr++) {
-        var dy = rr * LH + LH / 2 - s.cy;
-        for (c = c0 - 1; c <= c1 + 1; c++) {
-          var dx = c * CW + CW / 2 - s.cx, d2 = dx * dx + dy * dy;
-          var q = d2 < R2 ? 1 - d2 / R2 : 0, kk = q * q;        // bosse lisse, nulle au bord : aucun raccord visible
-          var j = (rr - r0 + 1) * W + (c - c0 + 1);
-          S[j] = (this.H0[(rr + 1) * this.W + c + 1] + amp * kk) * NIVEAUX;
-          K[j] = kk * s.force;
-        }
+    for (i = 0; i < this.agents.length; i++) {
+      var ag = this.agents[i], ax = ag.x - this.ox, ay = ag.y - this.oy, pr = this.precAgents[ag.teinte];
+      if (ax > -40 && ay > -40 && ax < this.L + 40 && ay < this.H + 40) {
+        if (pr && Math.abs(pr.x - ax) + Math.abs(pr.y - ay) < 400) this.trajet(pr.x, pr.y, ax, ay, 0.5, 9, 3 + (ag.teinte % 4));
       }
-      var zx = Math.round(c0 * CW * dpr), zy = Math.round(r0 * LH * dpr);
-      var zw = Math.round((c1 + 1) * CW * dpr) + 2 - zx, zh = Math.round((r1 + 1) * LH * dpr) + 2 - zy;
-      ctx.clearRect(zx, zy, zw, zh);
-      sale(zx, zy, zw, zh);
-      zc[0] = zx; zc[1] = zy; zc[2] = zw; zc[3] = zh;
-      for (rr = r0; rr <= r1; rr++) for (c = c0; c <= c1; c++) {
-        if (c * CW > front) break;
-        var jj = (rr - r0 + 1) * W + (c - c0 + 1);
-        if (K[jj] === 0 && K[jj - 1] === 0 && K[jj + 1] === 0 && K[jj - W] === 0 && K[jj + W] === 0) {
-          // hors de la colline : la case de base, déjà calculée (pas besoin de refaire le calcul)
-          var kb0 = rr * cols + c;
-          if (this.gBase[kb0] && this.aBase[kb0] >= 0.015) {
-            ctx.globalAlpha = Math.min(1, this.aBase[kb0]);
-            A.poser(ctx, A.tuile(this.G[this.gBase[kb0] - 1], this.tBase[kb0]), Math.round(c * CW * dpr), Math.round(rr * LH * dpr));
-          }
-          continue;
-        }
-        var cas = this.caseDe(S, W, rr - r0, c - c0, rr, c, K[jj]);
-        if (!cas) continue;
-        var a = cas.a * Math.max(this.masque[rr * cols + c], K[jj] * 0.9);
-        if (a < 0.015) continue;
-        ctx.globalAlpha = a > 1 ? 1 : a;
-        A.poser(ctx, A.tuile(this.G[cas.g], cas.t), Math.round(c * CW * dpr), Math.round(rr * LH * dpr));
-      }
+      this.precAgents[ag.teinte] = { x: ax, y: ay };
     }
-
-    // 3. Les ondes de frappe : un anneau qui s'élargit et allume les courbes qu'il croise
+    if (!this.agents.length) this.precAgents.length = 0;
     var maintenant = performance.now();
     for (var o = this.ondes.length - 1; o >= 0; o--) {
-      var On = this.ondes[o], age = (maintenant - On.t0) / 650;
+      var On = this.ondes[o], age = (maintenant - On.t0) / 900;
       if (age >= 1) { this.ondes.splice(o, 1); continue; }
-      var rayon = 26 + age * 380, vie = (1 - age) * (1 - age);
-      var nb = Math.ceil(2 * Math.PI * rayon / (CW * 2)), te = this.Tagent[On.teinte] || this.T.menthe;
-      for (var p = 0; p < nb; p++) {
-        var an = p / nb * 6.2832;
-        var cx = Math.floor((On.x + rayon * Math.cos(an)) / CW), cy = Math.floor((On.y + 0.62 * rayon * Math.sin(an)) / LH);
-        if (cx < 0 || cy < 0 || cx >= cols || cy >= rows || cx * CW > front) continue;
-        var kb = cy * cols + cx, gb = this.gBase[kb];
-        if (!gb || gb === 5 || this.aBase[kb] < 0.04) continue;
-        var ox = Math.round(cx * CW * dpr), oy = Math.round(cy * LH * dpr);
-        ctx.globalAlpha = Math.min(1, vie * (0.35 + 0.5 * this.masque[kb]) + 0.05);
-        A.poser(ctx, A.tuile(this.G[gb - 1], te), ox, oy);
-        sale(ox, oy, tw, th);
+      var rayon = 24 + age * 380, vie = (1 - age) * (1 - age), nb = Math.ceil(6.2832 * rayon / (cw * 1.6));
+      for (var q = 0; q < nb; q++) {
+        if (Math.random() < 0.55) continue;
+        var an = q / nb * 6.2832, oc = Math.floor((On.x + rayon * Math.cos(an)) / cw), orr = Math.floor((On.y + 0.62 * rayon * Math.sin(an)) / lh);
+        if (oc < 0 || orr < 0 || oc >= cols || orr >= rows) continue;
+        n = orr * cols + oc;
+        var eo = 0.3 * vie;
+        if (eo > E[n]) {
+          if (E[n] < 0.2 && eo >= 0.2) Gx[n] = (Math.random() * CHAOS.length) | 0;
+          E[n] = eo; Te[n] = 3 + (On.teinte % 4);
+        }
       }
     }
 
-    // 4. Le sillage des agents : quelques signes de leur couleur qui s'éteignent
-    for (var ia = 0; ia < 4; ia++) {
-      var tr = this.traces[ia], ag = null;
-      for (var b = 0; b < this.agents.length; b++) if (this.agents[b].teinte === ia) ag = this.agents[b];
-      if (ag) {
-        var ax = ag.x - this.ox, ay = ag.y - this.oy;
-        var der = tr[tr.length - 1];
-        if (!der || Math.abs(der.x - ax) + Math.abs(der.y - ay) > CW * 1.5) tr.push({ x: ax, y: ay, t: maintenant });
-      }
-      while (tr.length && (maintenant - tr[0].t > 520 || tr.length > 9)) tr.shift();
-      for (var m = 0; m < tr.length; m++) {
-        var P = tr[m], vieT = 1 - (maintenant - P.t) / 520;
-        var tc = Math.floor(P.x / CW), trr = Math.floor(P.y / LH);
-        if (tc < 0 || trr < 0 || tc >= cols || trr >= rows || vieT <= 0) continue;
-        var kt = trr * cols + tc, px = Math.round(tc * CW * dpr), py = Math.round(trr * LH * dpr);
-        ctx.clearRect(px, py, tw, th);
-        ctx.globalAlpha = Math.min(1, vieT * 0.85 * (0.45 + 0.55 * this.masque[kt]));
-        A.poser(ctx, A.tuile(vieT > 0.55 ? this.Gplus : vieT > 0.25 ? this.Gdeux : this.G[4], this.Tagent[ia]), px, py);
-        sale(px, py, tw, th);
+    // 3. La valeur du champ dans chaque case (les termes qui ne dépendent que de la ligne
+    //    ou que de la colonne sont calculés une fois par ligne / par colonne)
+    var T = this.temps, LS = this.ligneSin, CC = this.colCos;
+    for (rr = -1; rr <= rows; rr++) LS[rr + 1] = 1.5 * Math.sin((rr * lh + lh / 2) * 0.0105 - T * 0.19);
+    for (c = -1; c <= cols; c++) CC[c + 1] = 1.7 * Math.cos((c * cw + cw / 2) * 0.0047 + T * 0.13);
+    var t1 = T * 0.30, t2 = T * 0.24, t3 = T * 0.11;
+    for (rr = -1; rr <= rows; rr++) {
+      var y = rr * lh + lh / 2, ls = LS[rr + 1], base = (rr + 1) * W + 1, sy = y * 0.0125 - t2;
+      for (c = -1; c <= cols; c++) {
+        var x = c * cw + cw / 2;
+        V[base + c] = Math.sin(x * 0.0072 + t1 + ls) + Math.sin(sy + CC[c + 1]) + 0.5 * Math.sin((x + y) * 0.0053 + t3);
       }
     }
 
-    // 5. Le front du balayage d'apparition : une bande de courbes en menthe
-    if (this.revele < 1) {
-      var cf0 = Math.max(0, Math.floor((front - 30) / CW)), cf1 = Math.min(cols - 1, Math.floor(front / CW));
-      for (var rf = 0; rf < rows; rf++) for (var cfc = cf0; cfc <= cf1; cfc++) {
-        var kf = rf * cols + cfc, gf = this.gBase[kf];
-        if (!gf) continue;
-        var fx = Math.round(cfc * CW * dpr), fy = Math.round(rf * LH * dpr);
-        ctx.globalAlpha = Math.min(1, 0.25 + this.aBase[kf] * 1.4);
-        A.poser(ctx, A.tuile(this.G[gf - 1], this.T.menthe), fx, fy);
-        sale(fx, fy, tw, th);
+    // 4. Chaque case : quel glyphe, quelle couleur, quelle opacité ? Si rien n'a changé, on n'y touche pas.
+    if (this.tout) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, this.cv.width, this.cv.height); CODE.fill(0); this.tout = false; }
+    var front = this.intro >= 1 ? 1e9 : this.intro * (this.H + 3 * lh), rapport = cw / lh;
+    var flicker = Math.min(1, dt * 11), img = A.cv, TT = this.T, Gtr = this.Gtraits, Gch = this.Gchaos;
+    var X0 = this.X0, LC = this.LC, Y0 = this.Y0, HL = this.HL, sx = A.sx, sy2 = A.sy;
+    ctx.globalAlpha = 1;
+    for (rr = 0; rr < rows; rr++) {
+      var cy = rr * lh + lh / 2, avant = front - cy, rang = (rr + 1) * W + 1;
+      for (c = 0; c < cols; c++) {
+        n = rr * cols + c;
+        var m = M[n], g = -1, te = 0, al = 0;
+        if (avant >= 0) {
+          // la ligne de niveau (ou la trame de points)
+          var v = V[rang + c], val = v * BANDES, fr = val - Math.floor(val), proche = (fr < 0.5 ? fr : 1 - fr) * 2;
+          if (proche < 0.2) {
+            var gx = V[rang + c + 1] - V[rang + c - 1], gy = (V[rang + c + W] - V[rang + c - W]) * rapport;
+            var ax2 = Math.abs(gy), ay2 = Math.abs(gx);          // direction de la ligne = perpendiculaire à la pente
+            g = Gtr[ay2 < ax2 * 0.41 ? 0 : ax2 < ay2 * 0.41 ? 2 : (gy * gx > 0 ? 3 : 1)];
+            al = (0.1 + 0.28 * (1 - proche / 0.2)) * m;
+          } else if ((c + rr * 3) % 5 === 0) { g = this.Gpoint; al = 0.07 * m; }
+          // l'énergie : la case change de glyphe, s'éclaire, puis retombe
+          var e = E[n];
+          if (e > 0.05) {
+            var ae;
+            if (e > 0.45) {                                   // chargée : un glyphe qui change, dans la couleur reçue (menthe au plus près)
+              if (Math.random() < flicker * e) Gx[n] = (Math.random() * CHAOS.length) | 0;
+              g = Gch[Gx[n]]; te = Te[n]; ae = 0.3 + 0.7 * e;
+            } else if (e > 0.18) {                            // elle retombe : même glyphe, en indigo, plus sombre
+              g = Gch[Gx[n]]; te = Te[n] === 1 ? 0 : Te[n]; ae = 0.12 + 0.9 * e;
+            } else {                                          // presque éteinte : son caractère d'origine, un peu plus clair
+              if (g < 0) g = this.Gpoint; te = Te[n] === 1 ? 0 : Te[n]; ae = e * 1.5;
+            }
+            ae *= m > 0.32 ? m : 0.32;
+            if (ae > al) al = ae;
+          }
+          // le front du balayage d'apparition : une bande de glyphes menthe qui se décode
+          if (avant < 3 * lh) {
+            var u = 1 - avant / (3 * lh);
+            if (Math.random() < 0.6) g = Gch[(Math.random() * CHAOS.length) | 0];
+            if (g >= 0) { te = 1; al = Math.max(al, 0.55 * u * (m > 0.4 ? m : 0.4)); }
+          }
+        }
+        var aq = g < 0 ? 0 : Math.round((al > 1 ? 1 : al) * NA);
+        var code = aq ? (g + 1) | (te << 12) | (aq << 16) : 0;
+        if (code === CODE[n]) continue;
+        CODE[n] = code;
+        var X = X0[c], Y = Y0[rr], lc = LC[c], hl = HL[rr];
+        ctx.clearRect(X, Y, lc, hl);
+        if (!code) continue;
+        var tu = TT[g * 8 + te];
+        ctx.globalAlpha = aq / NA;
+        ctx.drawImage(img, sx[tu], sy2[tu], lc, hl, X, Y, lc, hl);
       }
     }
     ctx.globalAlpha = 1;

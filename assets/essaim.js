@@ -34,7 +34,8 @@
                   avec son badge « L × H », puis la pièce apparaît ;
        cadre    → pareil, mais la pièce n'est jamais cachée (le CTA) ;
        figure   → cadre, puis le dessin est écrit case par case sur canvas
-                  (une plume suit les traits, un 2e agent tape les étiquettes).
+                  (une plume suit les traits, un 2e agent tape les étiquettes ;
+                  data-ordre : l'ordre est donné par le dessin, data-duree : sa durée).
    - Une pièce qui attend plus de 5 s apparaît d'office (repli).
    - La frappe (titres, textes) garde toujours son rythme : même quand
      beaucoup de pièces attendent, elle n'est jamais accélérée.
@@ -933,10 +934,13 @@
     var ecrivains = aide ? [a, aide] : [a];
     // confiée dans la 1re seconde et demie (premier écran) : écriture plafonnée plus bas
     var figMax = T.debut - debut < R.premierFenetre ? R.premierFigMax : R.figMax;
+    // data-duree (ms) : une figure qui raconte sa construction (le graphique des résultats : l'axe,
+    // puis les barres une à une) fixe elle-même sa durée d'écriture, au rythme normal (× T.f comme le reste)
+    var imposee = parseFloat(p.el.getAttribute("data-duree")) || 0;
     T.ecrivains = ecrivains.map(function (ag, i) {
       var parCase = n.length > 1 ? (i === 0 ? R.figTrait : R.figTexte) : R.figSeul;
       // une petite figure (une barre de 7 cases) n'a pas besoin de 1,5 s : au moins R.figCase par case
-      var duree = (fig.vague ? R.figVague : borne(n[i] * parCase, Math.min(R.figMin, n[i] * R.figCase), figMax)) * T.f;
+      var duree = (imposee || (fig.vague ? R.figVague : borne(n[i] * parCase, Math.min(R.figMin, n[i] * R.figCase), figMax))) * T.f;
       // pas = ms par case (pour les cases reprises plus tard, quand elles entrent à l'écran)
       return { agent: ag, n: n[i], duree: duree, pas: duree / Math.max(1, n[i]), credit: 0, tPrec: t };
     });

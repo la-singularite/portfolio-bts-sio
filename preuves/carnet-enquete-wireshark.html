@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
+<title>Carnet d&#x27;enquête · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="Les 5 étapes de l&#x27;attaque avec la preuve trouvée dans la capture et ce qu&#x27;elle révèle (fichier du 10/11/26).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
+     cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
+     avec « réduire les animations », tout s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/ascii.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/page.js" defer></script>
+<script src="../assets/essaim.js" defer></script>
+<link rel="stylesheet" href="../assets/preuve.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Barre de navigation : jamais construite par l'essaim, visible dès la première image -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="../index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>preuve</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../realisations.html" aria-current="true">réalisations</a></li>
+        <li><a href="../competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="../veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="page-tete" data-section="00 preuve">
+  <div class="conteneur">
+    <p class="fil"><a href="../index.html">accueil</a> / <a href="../realisations.html">réalisations</a> / <a href="../realisations.html#enquete-wireshark">Enquête Wireshark</a> / preuve</p>
+    <h1 class="titre-page titre-long" data-piece="titre">Carnet d&#x27;enquête</h1>
+    <dl class="pv-props" data-piece="liste">
+      <div><dt>réalisation</dt><dd><a href="../realisations.html#enquete-wireshark">Enquête Wireshark — Analyser l&#x27;intrusion sur le poste qui parlait trop</a></dd></div>
+      <div><dt>période</dt><dd>du 10/11/26 au 10/11/26</dd></div>
+      <div><dt>niveau</dt><dd>3 · production annotée</dd></div>
+      <div><dt>ce qu'elle prouve</dt><dd>Les 5 étapes de l'attaque avec la preuve trouvée dans la capture et ce qu'elle révèle (fichier du 10/11/26).</dd></div>
+    </dl>
+    <p class="pv-brut" data-piece="texte"><a href="carnet-enquete-wireshark.txt" download>fichier brut <span aria-hidden="true">↓</span></a> <span class="pv-brut-nom">carnet-enquete-wireshark.txt</span></p>
+  </div>
+</div>
+<div class="conteneur pv-corps pv-type-carnet" data-section="01 carnet">
+<nav class="pv-frise" aria-label="Les 5 étapes de l'attaque"><ol><li><a href="#etape-1"><span class="pv-frise-n">01</span> reconnaissance</a></li><li><a href="#etape-2"><span class="pv-frise-n">02</span> intrusion / accès</a></li><li><a href="#etape-3"><span class="pv-frise-n">03</span> élévation / zone admin</a></li><li><a href="#etape-4"><span class="pv-frise-n">04</span> vol de données</a></li><li><a href="#etape-5"><span class="pv-frise-n">05</span> fuite / exfiltration</a></li></ol></nav>
+<section class="pv-etape" id="etape-1" aria-labelledby="t-etape-1">
+  <h2 class="pv-etape-titre" id="t-etape-1"><span class="pv-etape-n">01</span> Reconnaissance</h2>
+  <dl class="pv-etape-dl">
+    <div><dt>preuve</dt><dd><p>Beaucoup de SYN en rafale avec 192.168.10.66 comme source et sans paquets échangés après. Il a scanné 19 ports</p></dd></div>
+    <div class="pv-revele"><dt>ce que ça révèle</dt><dd><p>L’adresse IP de l’attaquant est 192.168.10.66.</p></dd></div>
+  </dl>
+</section>
+<section class="pv-etape" id="etape-2" aria-labelledby="t-etape-2">
+  <h2 class="pv-etape-titre" id="t-etape-2"><span class="pv-etape-n">02</span> Intrusion / Accès</h2>
+  <dl class="pv-etape-dl">
+    <div><dt>preuve</dt><dd><p>L’attaquant a essayé de se connecter 6 fois sur le port 50140. Puis il a réussi au 7e essai avec le nom d’utilisateur « j.petit » et le mot de passe « sunshine »</p></dd></div>
+    <div class="pv-revele"><dt>ce que ça révèle</dt><dd><p>Il a trouvé le mot de passe de l’utilisateur facilement</p></dd></div>
+  </dl>
+</section>
+<section class="pv-etape" id="etape-3" aria-labelledby="t-etape-3">
+  <h2 class="pv-etape-titre" id="t-etape-3"><span class="pv-etape-n">03</span> Élévation / zone admin</h2>
+  <dl class="pv-etape-dl">
+    <div><dt>preuve</dt><dd><p>L’attaquant a tenté 2 fois d’accéder à la zone admin. La première fois il a reçu une réponse 401 UNAUTHORIZED mais la 2e fois il a réussi à rentrer avec l’identifiant « admin » et le mdp «  SuperAdmin2021 »</p></dd></div>
+    <div class="pv-revele"><dt>ce que ça révèle</dt><dd><p>Il a réussi à accéder très facilement à une zone protégée</p></dd></div>
+  </dl>
+</section>
+<section class="pv-etape" id="etape-4" aria-labelledby="t-etape-4">
+  <h2 class="pv-etape-titre" id="t-etape-4"><span class="pv-etape-n">04</span> Vol de données</h2>
+  <dl class="pv-etape-dl">
+    <div><dt>preuve</dt><dd><pre class="pv-cmd"><code>USER gsbadmin
+PASS Gsb#Ftp2021
+RETR sauvegarde_comptes.csv</code></pre><p>Dans le fichier il y a 6 comptes avec les identifiants et les leurs mots de passe hashés en md5</p></dd></div>
+    <div class="pv-revele"><dt>ce que ça révèle</dt><dd><p>L’attaquant peut maintenant se connecter à tous les comptes en cassant les mdp</p></dd></div>
+  </dl>
+</section>
+<section class="pv-etape" id="etape-5" aria-labelledby="t-etape-5">
+  <h2 class="pv-etape-titre" id="t-etape-5"><span class="pv-etape-n">05</span> Fuite / exfiltration</h2>
+  <dl class="pv-etape-dl">
+    <div><dt>preuve</dt><dd><p>L’attaquant envoie le fichier vers backup-sync.ddns-share.net</p><p>La combinaison de « backup » avec un sous-domaine à rallonge et un .net aurait du alerter un admin</p></dd></div>
+    <div class="pv-revele"><dt>ce que ça révèle</dt><dd><p>Le fichier complet avec les 6 identifiants et comptes a été récupéré par l’attaquant et envoyé sur l’un de ses serveurs</p></dd></div>
+  </dl>
+</section>
+</div>
+</main>
+
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

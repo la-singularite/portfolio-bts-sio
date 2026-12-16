@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060c">
+<title>Rapport de tests · Zeïlani Halilou · BTS SIO SLAM</title>
+<meta name="description" content="16 tests de l&#x27;API et 3 tests du collecteur, avec leurs résultats.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
+     cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
+     avec « réduire les animations », tout s'affiche normalement, immédiatement. -->
+<script>
+(function (h) {
+  var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/ascii.js" defer></script>
+<script src="../assets/figures.js" defer></script>
+<script src="../assets/page.js" defer></script>
+<script src="../assets/essaim.js" defer></script>
+<link rel="stylesheet" href="../assets/preuve.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Barre de navigation : jamais construite par l'essaim, visible dès la première image -->
+<header class="nav">
+  <div class="conteneur nav-dedans">
+    <a class="nav-marque" href="../index.html" aria-label="Accueil, Zeïlani Halilou">
+      <span class="nav-nom">Zeïlani Halilou</span><span class="nav-court" aria-hidden="true">z.halilou</span>
+      <span class="nav-role" aria-hidden="true">bts sio · slam</span>
+    </a>
+    <p class="nav-ou" aria-hidden="true"><span class="nav-ou-num" data-ou-num>00</span> <span data-ou-nom>preuve</span></p>
+    <p class="nav-statut" data-statut aria-hidden="true"><i></i><span data-statut-texte>4 agents au travail</span><kbd class="nav-aide">échap · tout afficher</kbd></p>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../realisations.html" aria-current="true">réalisations</a></li>
+        <li><a href="../competences.html"><span class="nav-lien-long">tableau de synthèse</span><span class="nav-lien-court">tableau</span></a></li>
+        <li><a href="../veille.html">veille</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="page-tete" data-section="00 preuve">
+  <div class="conteneur">
+    <p class="fil"><a href="../index.html">accueil</a> / <a href="../realisations.html">réalisations</a> / <a href="../realisations.html#ap1-agent-product-manager">AP 1</a> / preuve</p>
+    <h1 class="titre-page titre-long" data-piece="titre">Rapport de tests</h1>
+    <dl class="pv-props" data-piece="liste">
+      <div><dt>réalisation</dt><dd><a href="../realisations.html#ap1-agent-product-manager">AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a></dd></div>
+      <div><dt>période</dt><dd>du 30/11/26 au 09/12/26</dd></div>
+      <div><dt>niveau</dt><dd>2 · production</dd></div>
+      <div><dt>ce qu'elle prouve</dt><dd>16 tests de l'API et 3 tests du collecteur, avec leurs résultats.</dd></div>
+    </dl>
+    <p class="pv-brut" data-piece="texte"><a href="ap1-rapport-tests.txt" download>fichier brut <span aria-hidden="true">↓</span></a> <span class="pv-brut-nom">ap1-rapport-tests.txt</span></p>
+  </div>
+</div>
+<div class="conteneur pv-corps pv-type-rapport" data-section="01 rapport">
+<h2 class="pv-titre2">Rapport de tests (09/12/2026)</h2>
+<p>Environnement : macOS, Docker 28, MySQL 8.4 (conteneur), Node 22, Jest 30 + supertest 7, Python 3.12 + pytest.</p>
+<h3 class="pv-titre3">1. Tests automatisés de l&#x27;API (Jest + supertest) : 16/16 <span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></h3>
+<p>Commande : <code>cd api &amp;&amp; npm test</code> (la base doit tourner)</p>
+<div class="pv-table" role="region" aria-label="Tableau, défilable horizontalement" tabindex="0"><table><thead><tr><th scope="col">#</th><th scope="col">Groupe</th><th scope="col">Test</th><th scope="col">Attendu</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>1</td><td>Auth</td><td>La route santé répond sans jeton</td><td>200</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>2</td><td>Auth</td><td>Sans jeton</td><td>401</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>3</td><td>Auth</td><td>Jeton inconnu</td><td>401</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>4</td><td>Auth</td><td>Compte désactivé</td><td>401</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>5</td><td>Rôles</td><td>L&#x27;agent ne peut pas envoyer de synchro</td><td>403</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>6</td><td>Synchro</td><td>Création du projet, des branches et des commits</td><td>201, 2 commits</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>7</td><td>Synchro</td><td>Renvoyer les mêmes commits ne crée pas de doublon</td><td>0 nouveau</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>8</td><td>Synchro</td><td>Une branche disparue du Mac passe « abandonnee »</td><td>statut abandonnee</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>9</td><td>Activité</td><td>Filtre par branche</td><td>1 commit, 2 fichiers</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>10</td><td>Synchro</td><td>Synchro sans « projet »</td><td>400</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>11</td><td>Reco</td><td>L&#x27;agent propose une recommandation</td><td>201, proposee</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>12</td><td>Reco</td><td>Priorité invalide</td><td>400</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>13</td><td>Rôles</td><td>Le développeur ne peut pas proposer</td><td>403</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>14</td><td>Trigger</td><td>proposee → acceptee → faite : <code>traite_le</code> rempli + 2 lignes d&#x27;historique</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>15</td><td>États</td><td>Retour faite → proposee interdit</td><td>409</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>16</td><td>Filtre</td><td>Statut inconnu dans le filtre</td><td>400</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr></tbody></table></div>
+<h3 class="pv-titre3">2. Tests du collecteur (pytest) : 3/3 <span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></h3>
+<p>Commande : <code>python3 -m pytest collecteur -v</code> (sans base, crée un dépôt Git temporaire)</p>
+<div class="pv-table" role="region" aria-label="Tableau, défilable horizontalement" tabindex="0"><table><thead><tr><th scope="col">Test</th><th scope="col">Vérifie</th></tr></thead><tbody><tr><td><code>test_date_convertie_en_utc</code></td><td><code>2026-12-08T12:20:00+01:00</code> → <code>2026-12-08 11:20:00</code></td></tr><tr><td><code>test_analyser_log_lit_commits_et_fichiers</code></td><td>découpage de la sortie de <code>git log</code> en commits et fichiers</td></tr><tr><td><code>test_construire_donnees_sur_un_vrai_depot</code></td><td>sur un vrai dépôt : 3 branches trouvées, statut <code>mergee</code> ou <code>active</code> correct, fichiers du commit</td></tr></tbody></table></div>
+<h3 class="pv-titre3">3. Tests manuels (recette)</h3>
+<div class="pv-table" role="region" aria-label="Tableau, défilable horizontalement" tabindex="0"><table><thead><tr><th scope="col">Scénario</th><th scope="col">Résultat</th></tr></thead><tbody><tr><td>Démarrage à froid (<code>docker compose down -v</code> puis <code>up -d</code>) : API prête</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span> en 15 s</td></tr><tr><td>Jeu d&#x27;essai chargé : 4 utilisateurs, 4 branches, 6 commits, 4 recommandations, historique rempli par les triggers</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>Collecteur lancé à la main sur le dépôt du projet : 5 commits reçus</td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr><tr><td>Hook <code>post-commit</code> installé sur un dépôt neuf : un commit déclenche l&#x27;envoi en arrière-plan, journal dans <code>collecteur.log</code></td><td><span class="pv-ok" aria-hidden="true">✓</span><span class="sr">réussi</span></td></tr></tbody></table></div>
+<h3 class="pv-titre3">Limites connues</h3>
+<ul class="pv-liste"><li>Les tests de l&#x27;API écrivent dans la base de démo (projets <code>test-&lt;horodatage&gt;</code>). Pour repartir propre : <code>docker compose down -v &amp;&amp; docker compose up -d</code>.</li><li>Un commit hérité de <code>main</code> apparaît une fois par branche dans <code>/api/activite</code> (voir l&#x27;évolution n° 4).</li></ul>
+</div>
+</main>
+
+<footer class="pied" data-section="—— fin">
+  <div class="conteneur">
+    <p class="pied-stats" data-stats aria-hidden="true"></p>
+    <div class="pied-bas">
+      <p>Zeïlani Halilou · BTS SIO option SLAM · Nexa Digital School, Lyon</p>
+      <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../competences.html">Tableau de synthèse</a> · aucun cookie, aucun traceur</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

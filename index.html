@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04060c">
 <title>Accueil · Zeïlani Halilou · BTS SIO SLAM</title>
-<meta name="description" content="Portfolio BTS SIO SLAM de Zeïlani Halilou : tableau de synthèse E5, sept réalisations avec leurs preuves, veille technologique.">
+<meta name="description" content="Portfolio BTS SIO SLAM de Zeïlani Halilou : apprendre les bases du dev pour entreprendre dans l'IA. Tableau de synthèse E5, sept réalisations avec leurs preuves, veille technologique.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
 <!-- Ce petit script s'exécute AVANT le premier affichage.
      Si les animations sont permises, il pose la classe « essaim » sur <html> :
@@ -15,6 +15,7 @@
      posée : tout le contenu s'affiche normalement, immédiatement. -->
 <script>
 (function (h) {
+  h.classList.add("js");                    // JavaScript actif (la frise horizontale peut s'afficher)
   var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!calme && "IntersectionObserver" in window && "animate" in h && window.requestAnimationFrame) h.classList.add("essaim");
 })(document.documentElement);
@@ -61,7 +62,7 @@
   </div>
   <div class="conteneur hero-bas">
     <!-- Deux lignes, deux pièces : deux agents les tapent en parallèle -->
-    <h1 id="titre-accueil"><span class="h1-l1" data-piece="titre">Entreprendre dans&nbsp;l'IA,</span> <span class="h1-l2" data-piece="titre">sur des bases&nbsp;solides.</span></h1>
+    <h1 id="titre-accueil"><span class="h1-l1" data-piece="titre">Apprendre les bases du&nbsp;dev</span> <span class="h1-l2" data-piece="titre">pour entreprendre dans&nbsp;l'IA.</span></h1>
     <p class="chapeau" data-piece="texte">Portfolio de <strong>Zeïlani Halilou</strong>, étudiant en BTS SIO option SLAM à Nexa Digital School, Lyon.</p>
     <!-- data-piece="cadre" : le CTA n'est JAMAIS caché (visible et cliquable dès la 1re image) ;
          un agent vient seulement l'encadrer, une fois le titre lancé -->
@@ -72,41 +73,185 @@
   </div>
 </section>
 
-<!-- ============ 01 · Parcours : texte court + frise ASCII ============ -->
+<!-- ============ 01 · Parcours : la frise ASCII, en pleine largeur ============ -->
 <section class="section" id="parcours" data-section="01 parcours" aria-labelledby="t-parcours">
   <div class="conteneur">
     <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>01</b>/05 · parcours</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-parcours" data-piece="titre">Fondateur d'une startup&nbsp;IA, <br>étudiant pour en maîtriser les&nbsp;bases.</h2>
+    <h2 id="t-parcours" data-piece="titre">De la science politique à&nbsp;l'IA.</h2>
 
-    <div class="duo">
-      <div class="duo-texte">
-        <ol class="jalons">
-          <li data-piece="rang"><b class="jalon-date">2022</b><span>Je découvre ChatGPT et j'utilise l'IA chaque jour depuis.</span></li>
-          <li data-piece="rang"><b class="jalon-date">08/2026</b><span>Je lance <strong>Weecloz</strong>, un assistant IA qui coache les commerciaux pendant leurs appels.</span></li>
-          <li data-piece="rang"><b class="jalon-date">09/2026</b><span>J'entre en <strong>BTS SIO option SLAM</strong> à Nexa Digital School, Lyon.</span></li>
-          <li class="jalon-avenir" data-piece="rang"><b class="jalon-date">à venir</b><span>Stage de 1re année.</span></li>
-        </ol>
-        <p class="a-completer" data-piece="texte">à compléter : ce que tu veux ajouter sur ton parcours</p>
+    <!-- Les événements de la frise, en vraie liste, pour les lecteurs d'écran (la frise est un dessin) -->
+    <ol class="sr">
+      <li>Septembre 2022 : je commence des études de science politique.</li>
+      <li>Décembre 2022 : je découvre ChatGPT, coup de foudre.</li>
+      <li>De décembre 2022 à octobre 2023 : pris de passion pour la tech, je m'informe sur le sujet.</li>
+      <li>Octobre 2023 : j'arrête la science politique pour me lancer à fond dans l'IA.</li>
+      <li>D'octobre 2023 à avril 2025 : je me forme, je lance plusieurs projets, aucun ne marche.</li>
+      <li>D'avril 2025 à août 2026 : je travaille dans un bar en parallèle de mes projets, toujours rien ne marche.</li>
+      <li>Août 2026 : je lance Weecloz, premier commit le 19/08/26.</li>
+      <li>Septembre 2026 : j'entre en BTS SIO SLAM à Nexa Digital School.</li>
+      <li>De septembre 2026 à aujourd'hui : formation en cours à Nexa Digital School.</li>
+      <li>En 2027, à venir : stage de première année.</li>
+    </ol>
+    <figure class="figure frise" data-figure data-piece="figure" data-taille-max="16" data-survol data-flux="2,4 99,4" data-pouls="95,4">
+<pre role="img" aria-label="Frise de 2022 à 2027. Septembre 2022 : je commence des études de science politique. Décembre 2022 : je découvre ChatGPT, coup de foudre. De décembre 2022 à octobre 2023 : pris de passion pour la tech, je m&#x27;informe sur le sujet. Octobre 2023 : j&#x27;arrête la science politique pour me lancer à fond dans l&#x27;IA. D&#x27;octobre 2023 à avril 2025 : je me forme, je lance plusieurs projets, aucun ne marche. D&#x27;avril 2025 à août 2026 : je travaille dans un bar en parallèle de mes projets, toujours rien ne marche. Août 2026 : je lance Weecloz, premier commit le 19/08/26. Septembre 2026 : j&#x27;entre en BTS SIO SLAM à Nexa Digital School. De septembre 2026 à aujourd&#x27;hui : formation en cours à Nexa Digital School. En 2027, à venir : stage de première année.">
+
+
+
+                     ├░░░░░░░░░░░░░░┤║                              ├░░░░░░░░░░░░░░░░░░░░░░░░┤
+  ├ 2022 ──────●────●─┼ 2023 ────────<i>●</i>────┼ 2024 ─────────────┼ 2025 ─────────────┼ 2026 ─────<i>●</i><b>●</b>──────┼ 2027 ○ - - - - - - - -
+                                     ║├▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒┤                             <b>├██┤</b>
+
+</pre>
+<pre data-calque data-etiquette="sept22" hidden>
+
+
+
+
+
+               │
+               │
+               └─ <i>sept. 2022 </i>· je commence des études de science politique</pre>
+<pre data-calque data-etiquette="dec22" hidden>
+
+                    ┌─ <i>déc. 2022 </i>· je découvre chatgpt : coup de foudre
+                    │
+                    │
+
+
+
+</pre>
+<pre data-calque data-etiquette="passion" hidden>
+
+                     ┌─ <i>déc. 2022 → oct. 2023 </i>· pris de passion pour la tech, je m'informe sur le sujet
+                     │
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="oct23" hidden>
+
+                                     ┌─ <i>oct. 2023 </i>· j'arrête la science politique pour me lancer à fond dans l'ia
+                                     │
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="forme" hidden>
+
+
+
+
+
+
+                                      │
+                                      └─ <i>oct. 2023 → avr. 2025 </i>· je me forme, je lance plusieurs projets, aucun ne marche</pre>
+<pre data-calque data-etiquette="bar" hidden>
+                                                                       <i>avr. 2025 → août 2026 </i>· je travaille dans un bar
+                                                                    ┌─ en parallèle de mes projets, toujours rien ne marche
+                                                                    │
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="weecloz" hidden>
+
+                                       <i>août 2026 </i>· je lance <i>weecloz </i>· 1er commit le 19/08/26 ─┐
+                                                                                              │
+                                                                                              │
+
+
+
+</pre>
+<pre data-calque data-etiquette="bts" hidden>
+
+
+
+
+
+                                                                                               │
+                                                                                               │
+                                   <i>sept. 2026 </i>· j'entre en <b>bts sio slam </b>à nexa digital school ─┘</pre>
+<pre data-calque data-etiquette="nexa" hidden>
+
+
+
+
+
+
+                                                                                                 │
+                            <b>sept. 2026 → aujourd'hui </b>· formation en cours à nexa digital school ─┘</pre>
+<pre data-calque data-etiquette="stage" hidden>
+
+                                                                        stage de 1re année · 2027 · <i>à venir </i>─┐
+                                                                                                             │
+                                                                                                             │
+
+
+
+</pre>
+      <div class="figure-cibles">
+        <button type="button" class="figure-cible cible-point" data-etiquette="sept22" data-zone="15,4,15,4" aria-label="Septembre 2022 : je commence des études de science politique."></button>
+        <button type="button" class="figure-cible cible-point" data-etiquette="dec22" data-zone="20,4,20,4" aria-label="Décembre 2022 : je découvre ChatGPT, coup de foudre."></button>
+        <button type="button" class="figure-cible cible-periode" data-etiquette="passion" data-zone="21,3,36,3" aria-label="De décembre 2022 à octobre 2023 : pris de passion pour la tech, je m&#x27;informe sur le sujet."></button>
+        <button type="button" class="figure-cible cible-point" data-etiquette="oct23" data-zone="37,3,37,5" aria-label="Octobre 2023 : j&#x27;arrête la science politique pour me lancer à fond dans l&#x27;IA."></button>
+        <button type="button" class="figure-cible cible-periode" data-etiquette="forme" data-zone="38,5,66,5" aria-label="D&#x27;octobre 2023 à avril 2025 : je me forme, je lance plusieurs projets, aucun ne marche."></button>
+        <button type="button" class="figure-cible cible-periode" data-etiquette="bar" data-zone="68,3,93,3" aria-label="D&#x27;avril 2025 à août 2026 : je travaille dans un bar en parallèle de mes projets, toujours rien ne marche."></button>
+        <button type="button" class="figure-cible cible-point" data-etiquette="weecloz" data-zone="94,4,94,4" aria-label="Août 2026 : je lance Weecloz, premier commit le 19/08/26."></button>
+        <button type="button" class="figure-cible cible-point" data-etiquette="bts" data-zone="95,4,95,4" aria-label="Septembre 2026 : j&#x27;entre en BTS SIO SLAM à Nexa Digital School."></button>
+        <button type="button" class="figure-cible cible-periode" data-etiquette="nexa" data-zone="96,5,99,5" aria-label="De septembre 2026 à aujourd&#x27;hui : formation en cours à Nexa Digital School."></button>
+        <button type="button" class="figure-cible cible-point" data-etiquette="stage" data-zone="109,4,109,4" aria-label="En 2027, à venir : stage de première année."></button>
       </div>
-
-      <figure class="figure duo-figure" data-figure data-piece="figure" data-flux="0,3 59,3" data-pouls="42,3">
-<pre role="img" aria-label="Frise de 2022 à 2027 : ChatGPT en 2022 et l'IA chaque jour depuis, Weecloz en août 2026, BTS SIO SLAM en septembre 2026, stage de première année à venir.">        l'ia, chaque jour
-        ░░░░░░░▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓█████████
-2022     2023     2024     2025     2026     2027
-├───────●┼────────┼────────┼────────┼────●<b>●</b>─-┼- ○ - - - - -
-        │                                ││     │
-        └─ chatgpt                       ││     └─ stage
-                        <i>weecloz</i> · 08/26 ─┘│        1re année
-                   <b>bts sio slam</b> · 09/26 ──┘</pre>
-        <figcaption><span>fig. 01</span> frise · 2022 → 2027</figcaption>
-      </figure>
-    </div>
+      <figcaption><span>fig. 01</span> frise · 2022 → 2027</figcaption>
+    </figure>
+    <!-- la même frise, verticale, tous ses textes visibles : tablette, téléphone, et sans JavaScript -->
+    <figure class="figure frise-v" data-figure data-piece="figure" data-flux="5,0 5,31" data-pouls="5,25">
+<pre role="img" aria-label="Frise de 2022 à 2027. Septembre 2022 : je commence des études de science politique. Décembre 2022 : je découvre ChatGPT, coup de foudre. De décembre 2022 à octobre 2023 : pris de passion pour la tech, je m&#x27;informe sur le sujet. Octobre 2023 : j&#x27;arrête la science politique pour me lancer à fond dans l&#x27;IA. D&#x27;octobre 2023 à avril 2025 : je me forme, je lance plusieurs projets, aucun ne marche. D&#x27;avril 2025 à août 2026 : je travaille dans un bar en parallèle de mes projets, toujours rien ne marche. Août 2026 : je lance Weecloz, premier commit le 19/08/26. Septembre 2026 : j&#x27;entre en BTS SIO SLAM à Nexa Digital School. De septembre 2026 à aujourd&#x27;hui : formation en cours à Nexa Digital School. En 2027, à venir : stage de première année.">
+2022 ┬
+     ●─ <i>sept. 2022 </i>· je commence des
+     │  études de science politique
+     ●─ <i>déc. 2022 </i>· je découvre chatgpt :
+     │  coup de foudre
+     ░  <i>déc. 2022 → oct. 2023</i>
+     ░  pris de passion pour la tech,
+     ░  je m'informe sur le sujet
+2023 ░
+     <i>●</i>─ <i>oct. 2023 </i>· j'arrête la science
+     │  politique pour me lancer à fond
+     │  dans l'ia
+     ▒  <i>oct. 2023 → avr. 2025</i>
+     ▒  je me forme, je lance plusieurs
+     ▒  projets, aucun ne marche
+2024 ▒
+     ▒
+2025 ▒
+     ░  <i>avr. 2025 → août 2026</i>
+     ░  je travaille dans un bar en
+     ░  parallèle de mes projets,
+     ░  toujours rien ne marche
+2026 ░
+     <i>●</i>─ <i>août 2026 </i>· je lance <i>weecloz</i>
+     │  1er commit le 19/08/26
+     <b>●</b>─ <i>sept. 2026 </i>· j'entre en <b>bts sio slam</b>
+     │  à nexa digital school
+     <b>█  sept. 2026 → aujourd'hui</b>
+     <b>█  </b>formation en cours à
+     <b>█  </b>nexa digital school
+2027 ┼
+     ¦
+     ○─ stage de 1re année · 2027
+     │  <i>à venir</i></pre>
+      <figcaption><span>fig. 01</span> frise · 2022 → 2027</figcaption>
+    </figure>
 
     <div class="tiroirs">
       <details class="tiroir" data-piece="bloc">
-        <summary>TP réalisés en formation <span class="tiroir-n">(17)</span></summary>
+        <summary>TP réalisés en formation <span class="tiroir-n">(16)</span></summary>
         <ol class="tp">
-          <li>Installer Linux sur une VM</li><li>Docker : conteneurs et déploiement</li><li>Le ver en Rust : comprendre pour défendre</li><li>Découvrir le réseau : IP, ping et exploration</li><li>L'adressage IP</li><li>NetMapper : ton réseau prend forme</li><li>HTML : ta première page web</li><li>CSS : mettre en forme</li><li>Le prompt n'est pas un mur (injection de prompt)</li><li>SQL et bases de données</li><li>Sauvegarde et restauration</li><li>Enquête Wireshark : le poste qui parlait trop</li><li>Enquête OSINT</li><li>Atelier terminal</li><li>Automatiser de petites tâches (scripts)</li><li>Gérer un parc avec GLPI</li><li>Hackathon startup : ta startup en une semaine</li>
+          <li>Installer Linux sur une VM</li><li>Docker : conteneurs et déploiement</li><li>Le ver en Rust : comprendre pour défendre</li><li>Découvrir le réseau : IP, ping et exploration</li><li>L'adressage IP</li><li>NetMapper : ton réseau prend forme</li><li>HTML : ta première page web</li><li>CSS : mettre en forme</li><li>Le prompt n'est pas un mur (injection de prompt)</li><li>Sauvegarde et restauration</li><li>Enquête Wireshark : le poste qui parlait trop</li><li>Enquête OSINT</li><li>Atelier terminal</li><li>Automatiser de petites tâches (scripts)</li><li>Gérer un parc avec GLPI</li><li>Hackathon startup : ta startup en une semaine</li>
+          <li class="tp-avenir"><span>SQL et bases de données <span class="tp-etat">à venir</span></span></li>
         </ol>
       </details>
       <details class="tiroir" data-piece="bloc">
@@ -114,7 +259,7 @@
         <ul class="env">
           <li><strong>Agents de code</strong> (Claude Code) : je leur confie l'écriture du code, je relis, je teste, je décide.</li>
           <li><strong>Mon Mac</strong> pour développer, <strong>deux VPS</strong> : la production de Weecloz et mes agents.</li>
-          <li><strong>X, Reddit, LinkedIn</strong> et un agent de veille autonome.</li>
+          <li><strong>X et Reddit</strong> pour ma veille, et un agent autonome pour ma veille marketing (idées de contenu).</li>
           <li><strong>Les cours et TP</strong> de Nexa Digital School pour les bases : réseau, systèmes, BDD, sécurité.</li>
         </ul>
       </details>
@@ -122,165 +267,572 @@
   </div>
 </section>
 
-<!-- ============ 02 · Réalisations : chiffres + matrice réalisations × compétences ============ -->
+<!-- ============ 02 · Réalisations : un seul grand schéma « résultats » (console ASCII) ============ -->
 <section class="section" id="realisations" data-section="02 réalisations" aria-labelledby="t-realisations">
   <div class="conteneur">
     <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>02</b>/05 · réalisations</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-realisations" data-piece="titre">Sept réalisations, <br>chacune avec ses preuves&nbsp;datées.</h2>
+    <h2 id="t-realisations" data-piece="titre">C'est en forgeant <br>qu'on devient forgeron.</h2>
 
-    <div class="chiffres">
-      <p class="chiffre" data-piece="bloc"><b><span class="compte" style="--n:3" data-compte="637">637</span></b><span class="chiffre-txt">commits sur Weecloz en production</span></p>
-      <p class="chiffre" data-piece="bloc"><b><span class="compte" style="--n:1" data-compte="2">2</span></b><span class="chiffre-txt">incidents de production résolus</span></p>
-      <p class="chiffre" data-piece="bloc"><b><span class="compte" style="--n:2" data-compte="32">32</span><span class="chiffre-sur">/32</span></b><span class="chiffre-txt">attaques bloquées par la garde de l'AP&nbsp;2</span></p>
-    </div>
-
-    <!-- La matrice : une réalisation par ligne, une colonne par compétence du bloc 1 -->
-    <div class="matrice">
-      <div class="m-entete" data-piece="balayage" aria-hidden="true">
-        <span class="m-num">n°</span>
-        <span class="m-titre">réalisation · <span class="menthe">X</span> = preuve</span>
-        <span class="m-c" title="Gérer le patrimoine informatique">patrimoine</span>
-        <span class="m-c" title="Répondre aux incidents et aux demandes d'assistance et d'évolution">incidents</span>
-        <span class="m-c" title="Développer la présence en ligne de l'organisation">présence en&nbsp;ligne</span>
-        <span class="m-c" title="Travailler en mode projet">mode projet</span>
-        <span class="m-c" title="Mettre à disposition des utilisateurs un service informatique">mise à disposition</span>
-        <span class="m-c" title="Organiser son développement professionnel">dév. professionnel</span>
-        <span class="m-go"></span>
-      </div>
-      <ol class="m-liste">
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">01</span>
-          <a class="m-titre" href="realisations/weecloz-hackathon-coaching-direct.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Développer le coaching en direct pendant le hackathon</span></a>
-          <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>mode projet</span>
-        </li>
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">02</span>
-          <a class="m-titre" href="realisations/weecloz-mise-en-production.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Mettre l'application en production sur un VPS et traiter ses incidents</span></a>
-          <span class="m-c oui" aria-hidden="true">X</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · incidents · mise à disposition</span>
-        </li>
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">03</span>
-          <a class="m-titre" href="realisations/weecloz-presence-en-ligne.html"><span class="m-projet">Weecloz<span class="sr"> — </span></span><span class="m-intitule">Faire évoluer le site et la présence en ligne de la startup</span></a>
-          <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>présence en ligne</span>
-        </li>
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">04</span>
-          <a class="m-titre" href="realisations/enquete-wireshark.html"><span class="m-projet">Enquête Wireshark<span class="sr"> — </span></span><span class="m-intitule">Analyser l'intrusion sur le poste qui parlait trop</span></a>
-          <span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>incidents</span>
-        </li>
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">05</span>
-          <a class="m-titre" href="realisations/veille-securite-ia.html"><span class="m-projet">Veille technologique<span class="sr"> — </span></span><span class="m-intitule">Sécuriser des applications d'IA en production</span></a>
-          <span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>dév. professionnel</span>
-        </li>
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">06</span>
-          <a class="m-titre" href="realisations/ap1-agent-product-manager.html"><span class="m-projet">AP 1<span class="sr"> — </span></span><span class="m-intitule">Agent product manager : suivre le développement du Mac depuis le VPS</span></a>
-          <span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c" aria-hidden="true">·</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · mode projet</span>
-        </li>
-        <li class="m-ligne" data-piece="rang">
-          <span class="m-num" aria-hidden="true">07</span>
-          <a class="m-titre" href="realisations/ap2-assistant-garde-anti-injection.html"><span class="m-projet">AP 2<span class="sr"> — </span></span><span class="m-intitule">Assistant du site Weecloz avec garde anti-injection</span></a>
-          <span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span><span class="m-c oui" aria-hidden="true">X</span><span class="m-c" aria-hidden="true">·</span>
-          <span class="m-go" aria-hidden="true">→</span>
-          <span class="m-tags"><span class="sr">Compétences : </span>patrimoine · présence en ligne · mise à disposition</span>
-        </li>
-      </ol>
-      <div class="m-total" data-piece="balayage" aria-hidden="true">
-        <span class="m-num">Σ</span>
-        <span class="m-titre">réalisations par compétence</span>
-        <span class="m-c">3</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">2</span><span class="m-c">1</span>
-        <span class="m-go"></span>
-      </div>
-    </div>
-
-    <p class="liens" data-piece="texte"><a class="lien" href="realisations.html"><span class="lien-signe" aria-hidden="true">→</span>voir toutes les réalisations</a></p>
+    <figure class="figure resultats" data-figure data-piece="figure" data-taille-max="16" data-grille="non" data-ordre data-duree="3600" data-flux="16,0 127,0 127,22" data-pouls="116,4 116,11 117,16" data-pouls-decales data-reflet>
+<pre role="img" aria-label="Résultats. Weecloz, dépôt git : 1 181 commits du 19/08/26 au 13/12/26, en 46 jours actifs. Commits par semaine de 2026, de la semaine 34 à la semaine 50 : 4, 0, 1, 19, 0, 72, 32, 4, 119, 280, 48, 2, 99, 27, 155, 93, 226. Weecloz en production : app.weecloz.io en ligne, sur un VPS Hetzner ; 2 incidents de production résolus. Extension Chrome 0.5.0 : en ligne sur le Chrome Web Store. Hermes, agent autonome : déployé sur un VPS. LinkedIn : 174 802 impressions sur les 90 derniers jours (au 16/12/26).">
+<span data-o="0" data-e="1">┌─<i>[ résultats ]</i>─┬───────────────┬───────────────┬───────────────┬───────────┬───────────────────┬───────────────┬──────────────┐</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                                                           </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│  </span><span data-o="5" data-e="1"><i>01 </i>weecloz · dépôt git                                19/08 → 13/12/26   </span><span data-o="4" data-e="1">│  </span><span data-o="31" data-e="1"><i>02 </i>weecloz · en production                      </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                                                           </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">├  </span><span data-o="6" data-e="1">░░<i>██</i>░░     </span><span data-o="6.1" data-e="1">░░<i>██</i>░░  </span><span data-o="6.2" data-e="1"><i>██████  </i></span><span data-o="6.3" data-e="1">░░<i>██</i>░░                                        </span><span data-o="4" data-e="1">│    </span><span data-o="32" data-e="1"><i>app.weecloz.io </i>··················· <b>● en ligne </b></span><span data-o="1" data-e="1">┤</span>
+<span data-o="3" data-e="1" data-sens="haut">│  </span><span data-o="6" data-e="1"><i>████</i>░░     </span><span data-o="6.1" data-e="1"><i>████</i>░░  </span><span data-o="6.2" data-e="1"><i>██</i>░░<i>██  </i></span><span data-o="6.3" data-e="1"><i>████</i>░░    </span><span data-o="7" data-e="1"><i>commits                             </i></span><span data-o="4" data-e="1">│    </span><span data-o="33" data-e="1">en production sur ··············· vps hetzner </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│  </span><span data-o="6" data-e="1">░░<i>██</i>░░     </span><span data-o="6.1" data-e="1">░░<i>██</i>░░  </span><span data-o="6.2" data-e="1"><i>██████  </i></span><span data-o="6.3" data-e="1">░░<i>██</i>░░    </span><span data-o="7" data-e="1">en 46 jours actifs                  </span><span data-o="4" data-e="1">│    </span><span data-o="34" data-e="1">incidents de prod ················· <i>2 résolus </i></span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│  </span><span data-o="6" data-e="1">░░<i>██</i>░░     </span><span data-o="6.1" data-e="1">░░<i>██</i>░░  </span><span data-o="6.2" data-e="1"><i>██</i>░░<i>██  </i></span><span data-o="6.3" data-e="1">░░<i>██</i>░░                                        </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">├  </span><span data-o="6" data-e="1"><i>██████     </i></span><span data-o="6.1" data-e="1"><i>██████  </i></span><span data-o="6.2" data-e="1"><i>██████  </i></span><span data-o="6.3" data-e="1"><i>██████                                        </i></span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">┤</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                                                           </span><span data-o="4" data-e="1">│  </span><span data-o="35" data-e="1"><i>03 </i>extension chrome 0.5.0                       </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│   </span><span data-o="10">commits par semaine · 2026                                              </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                         </span><span data-o="29.5"><i>280                               </i></span><span data-o="4" data-e="1">│    </span><span data-o="36" data-e="1">→ chrome web store ··············· <b>● en ligne </b></span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">├                                         </span><span data-o="29" data-sens="haut">███                         </span><span data-o="36.5"><i>226   </i></span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">┤</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                         </span><span data-o="29" data-sens="haut">███                         </span><span data-o="36" data-sens="haut">▄▄▄   </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                         </span><span data-o="29" data-sens="haut">███                 </span><span data-o="34.5"><i>155     </i></span><span data-o="36" data-sens="haut">███   </span><span data-o="4" data-e="1">│  </span><span data-o="37" data-e="1"><i>04 </i>hermes · agent autonome                      </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│                                     </span><span data-o="28.5">119 </span><span data-o="29" data-sens="haut">███                 </span><span data-o="34" data-sens="haut">▃▃▃     </span><span data-o="36" data-sens="haut">███   </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">├                                     </span><span data-o="28" data-sens="haut">▃▃▃ </span><span data-o="29" data-sens="haut">███          </span><span data-o="32.5">99     </span><span data-o="34" data-sens="haut">███  </span><span data-o="35.5">93 </span><span data-o="36" data-sens="haut">███   </span><span data-o="4" data-e="1">│    </span><span data-o="38" data-e="1">vps ······························· <b>● déployé </b></span><span data-o="1" data-e="1">┤</span>
+<span data-o="3" data-e="1" data-sens="haut">│                          </span><span data-o="25.5">72         </span><span data-o="28" data-sens="haut">███ </span><span data-o="29" data-sens="haut">███  </span><span data-o="30.5">48     </span><span data-o="32" data-sens="haut">▇▇▇     </span><span data-o="34" data-sens="haut">███ </span><span data-o="35" data-sens="haut">▅▅▅ </span><span data-o="36" data-sens="haut">███   </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│       </span><span data-o="20.5">4       </span><span data-o="22.5">1  </span><span data-o="23.5">19     </span><span data-o="25" data-sens="haut">███  </span><span data-o="26.5">32   </span><span data-o="27.5">4 </span><span data-o="28" data-sens="haut">███ </span><span data-o="29" data-sens="haut">███ </span><span data-o="30" data-sens="haut">▃▃▃   </span><span data-o="31.5">2 </span><span data-o="32" data-sens="haut">███  </span><span data-o="33.5">27 </span><span data-o="34" data-sens="haut">███ </span><span data-o="35" data-sens="haut">███ </span><span data-o="36" data-sens="haut">███   </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">│     </span><span data-o="20" data-sens="haut">▁▁▁   </span><span data-o="21.5">0 </span><span data-o="22" data-sens="haut">▁▁▁ </span><span data-o="23" data-sens="haut">▄▄▄   </span><span data-o="24.5">0 </span><span data-o="25" data-sens="haut">███ </span><span data-o="26" data-sens="haut">▇▇▇ </span><span data-o="27" data-sens="haut">▁▁▁ </span><span data-o="28" data-sens="haut">███ </span><span data-o="29" data-sens="haut">███ </span><span data-o="30" data-sens="haut">███ </span><span data-o="31" data-sens="haut">▁▁▁ </span><span data-o="32" data-sens="haut">███ </span><span data-o="33" data-sens="haut">▆▆▆ </span><span data-o="34" data-sens="haut">███ </span><span data-o="35" data-sens="haut">███ </span><span data-o="36" data-sens="haut">███   </span><span data-o="4" data-e="1">│  </span><span data-o="39" data-e="1"><i>05 </i>linkedin                                     </span><span data-o="1" data-e="1">│</span>
+<span data-o="3" data-e="1" data-sens="haut">├   </span><span data-o="11">└─────────────────────────────────────────────────────────────────────  </span><span data-o="4" data-e="1">│                                                  </span><span data-o="1" data-e="1">┤</span>
+<span data-o="3" data-e="1" data-sens="haut">│      </span><span data-o="12">34  35  36  37  38  39  40  41  42  43  44  45  46  47  48  49  50   </span><span data-o="4" data-e="1">│    </span><span data-o="40" data-e="1">impressions · 90 j ·················· <i>174 802 </i></span><span data-o="1" data-e="1">│</span>
+<span data-o="2" data-e="1" data-sens="gauche">└───────────────┴───────────────┴───────────────┴───────────────┴───────────┴───────────────────┴───────────────┴──────────────┘</span></pre>
+    </figure>
+    <p class="actions actions-serre" data-piece="texte"><a class="cta-sec" href="realisations.html">voir toutes mes réalisations<span class="cta-sec-fleche" aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
-<!-- ============ 03 · Compétences : barres ASCII sur 7 réalisations ============ -->
+<!-- ============ 03 · Compétences : le circuit imprimé (1 piste = 1 réalisation qui prouve une compétence) ============ -->
 <section class="section" id="competences" data-section="03 compétences" aria-labelledby="t-competences">
   <div class="conteneur">
     <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>03</b>/05 · compétences</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-competences" data-piece="titre">Les six compétences du bloc&nbsp;1, <br>une croix seulement avec une&nbsp;preuve.</h2>
-
-    <!-- Chaque ligne est une petite figure (une pièce) : un agent écrit sa barre case par case
-         sur un canvas quand CETTE ligne arrive à l'écran (pas toute la liste d'un coup) -->
-    <ol class="comp">
-      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">01</span><span class="comp-nom">Gérer le patrimoine informatique</span><span class="barre" data-figure-src aria-hidden="true"><i>███</i>░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>3<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
-      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">02</span><span class="comp-nom">Répondre aux incidents et aux demandes d'assistance et d'évolution</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
-      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">03</span><span class="comp-nom">Développer la présence en ligne de l'organisation</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
-      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">04</span><span class="comp-nom">Travailler en mode projet</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
-      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">05</span><span class="comp-nom">Mettre à disposition des utilisateurs un service informatique</span><span class="barre" data-figure-src aria-hidden="true"><i>██</i>░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>2<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisations sur 7</span></span></li>
-      <li class="figure" data-figure data-piece="figure" data-ecrivains="1" data-grille="non" data-cases="separees"><span class="comp-num" aria-hidden="true">06</span><span class="comp-nom">Organiser son développement professionnel</span><span class="barre" data-figure-src aria-hidden="true"><i>█</i>░░░░░░</span><span class="comp-n"><span class="sr">mobilisée dans </span>1<span class="comp-sur" aria-hidden="true">/7</span><span class="sr"> réalisation sur 7</span></span></li>
-    </ol>
-    <p class="meta comp-meta" data-piece="texte">nombre de réalisations qui mobilisent chaque compétence · 1 case = 1 réalisation</p>
-
-    <p class="liens" data-piece="texte">
-      <a class="lien" href="competences.html"><span class="lien-signe" aria-hidden="true">→</span>ouvrir le tableau de synthèse</a>
+    <h2 id="t-competences" data-piece="titre">Des compétences <br>en cours d'apprentissage.</h2>
+    <p class="actions actions-haut" data-piece="texte">
+      <a class="cta-sec" href="competences.html">explorer les compétences<span class="cta-sec-fleche" aria-hidden="true">→</span></a>
       <a class="lien" href="E5_tableau_synthese.xlsx" download><span class="lien-signe" aria-hidden="true">↓</span>télécharger le .xlsx</a>
     </p>
+
+    <figure class="figure circuit" data-figure data-piece="figure" data-taille-max="16" data-grille="non" data-traits="lignes" data-ordre data-duree="6500" data-pistes="prod>C:25,4 38,4;prod>D:25,5 35,5 35,7 38,7;prod>G:25,6 32,6 32,16 38,16;pres>E:25,10 38,10;hack>F:25,14 38,14;hack>G:25,15 28,15 28,17 38,17;ap1>C:98,4 87,4;ap1>F:98,5 93,5 93,13 87,13;wire>D:98,8 87,8;ap2>C:98,12 90,12 90,5 87,5;ap2>E:98,13 95,13 95,11 87,11;ap2>G:98,14 92,14 92,16 87,16;veille>H:98,19 87,19" data-pouls="18,20">
+<pre role="img" aria-label="Circuit des compétences du bloc 1. Chaque piste relie une réalisation à une compétence qu’elle prouve. Gérer le patrimoine informatique : Weecloz · production, AP 1 et AP 2. Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution : Weecloz · production et Enquête Wireshark. Développer la présence en ligne de l&#x27;organisation : Weecloz · présence en ligne et AP 2. Travailler en mode projet : Weecloz · hackathon et AP 1. Mettre à disposition des utilisateurs un service informatique : Weecloz · production, Weecloz · hackathon et AP 2. Organiser son développement professionnel : Veille technologique. Un emplacement reste libre pour la prochaine réalisation : le stage de 1re année, en 2027.">
+<span data-o="0" data-e="1"><s>╭── </s>weecloz · ma startup <s>────────────────────────── </s>compétences · bloc 1 <s>─────────────────────────────── </s>formation · veille <s>─╮</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│ </s></span><span data-o="0.4" data-e="1"><s>◎                                                                                                                        ◎ </s></span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│                                                                                                                            </s></span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2" data-e="1">┌────────────────────┐              </span><span data-o="1">┌──────────────────────────────────────────────┐            </span><span data-o="2.3" data-e="1">┌───────────────────────┐ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2" data-e="1">│ </span><span data-o="2.05" data-e="1"><i>production         </i></span><span data-o="2" data-e="1">├</span><span data-o="10" data-attente="90">─────────────</span><span data-o="10.5"><i>●</i></span><span data-o="1">┤ </span><span data-o="5" data-e="1"><i>01  gérer le patrimoine informatique         </i></span><span data-o="1">├</span><span data-o="16.5"><i>●</i></span><span data-o="16" data-attente="22">───────────</span><span data-o="2.3" data-e="1">┤ </span><span data-o="2.35" data-e="1"><i>ap 1                  </i></span><span data-o="2.3" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2" data-e="1">│ </span><span data-o="2.05" data-e="1">vps · incidents    </span><span data-o="2" data-e="1">├</span><span data-o="11" data-attente="22">──────────╮   </span><span data-o="1">│                                     </span><span data-o="10.5"><i>● </i></span><span data-o="16.5"><i>● </i></span><span data-o="19.5"><i>● </i></span><span data-o="40">○  </span><span data-o="1">├</span><span data-o="19.5"><i>●</i></span><span data-o="19" data-attente="22">──╮  </span><span data-o="17" data-attente="22">╭─────</span><span data-o="2.3" data-e="1">┤ </span><span data-o="2.35" data-e="1">agent product manager </span><span data-o="2.3" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2" data-e="1">│                    ├</span><span data-o="12" data-attente="22">───────╮  </span><span data-o="11" data-attente="22">│   </span><span data-o="1">├</span><span data-o="4.9" data-e="1"><s>┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</s></span><span data-o="1">┤   </span><span data-o="19" data-attente="22">│  </span><span data-o="17" data-attente="22">│     </span><span data-o="2.3" data-e="1">└───────────────────────┘ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2" data-e="1">└────────────────────┘       </span><span data-o="12" data-attente="22">│  </span><span data-o="11" data-attente="22">╰──</span><span data-o="11.5"><i>●</i></span><span data-o="1">┤ </span><span data-o="5.1" data-e="1"><i>02  répondre aux incidents et aux demandes   </i></span><span data-o="1">│   </span><span data-o="19" data-attente="22">│  </span><span data-o="17" data-attente="22">│     </span><span data-o="2.4" data-e="1">┌───────────────────────┐ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│                               </s></span><span data-o="12" data-attente="22">│      </span><span data-o="1">│     </span><span data-o="5.1" data-e="1"><i>d'assistance et d'évolution       </i></span><span data-o="11.5"><i>● </i></span><span data-o="18.5"><i>● </i></span><span data-o="40">○  </span><span data-o="1">├</span><span data-o="18.5"><i>●</i></span><span data-o="18" data-attente="22">──╪──</span><span data-o="17" data-attente="22">╪</span><span data-o="18" data-attente="22">─────</span><span data-o="2.4" data-e="1">┤ </span><span data-o="2.45" data-e="1"><i>enquête wireshark     </i></span><span data-o="2.4" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.1" data-e="1">┌────────────────────┐       </span><span data-o="12" data-attente="22">│      </span><span data-o="1">├</span><span data-o="4.9" data-e="1"><s>┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</s></span><span data-o="1">┤   </span><span data-o="19" data-attente="22">│  </span><span data-o="17" data-attente="22">│     </span><span data-o="2.4" data-e="1">│ </span><span data-o="2.45" data-e="1">analyse d'intrusion   </span><span data-o="2.4" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.1" data-e="1">│ </span><span data-o="2.15" data-e="1"><i>présence en ligne  </i></span><span data-o="2.1" data-e="1">├</span><span data-o="13" data-attente="22">───────</span><span data-o="12" data-attente="22">╪</span><span data-o="13" data-attente="22">─────</span><span data-o="13.5"><i>●</i></span><span data-o="1">┤ </span><span data-o="5.2" data-e="1"><i>03  développer la présence en ligne de       </i></span><span data-o="1">│   </span><span data-o="19" data-attente="22">│  </span><span data-o="17" data-attente="22">│     </span><span data-o="2.4" data-e="1">└───────────────────────┘ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.1" data-e="1">│ </span><span data-o="2.15" data-e="1">site de la startup </span><span data-o="2.1" data-e="1">│       </span><span data-o="12" data-attente="22">│      </span><span data-o="1">│     </span><span data-o="5.2" data-e="1"><i>l'organisation                    </i></span><span data-o="13.5"><i>● </i></span><span data-o="20.5"><i>● </i></span><span data-o="40">○  </span><span data-o="1">├</span><span data-o="20.5"><i>●</i></span><span data-o="20" data-attente="22">──</span><span data-o="19" data-attente="22">╪</span><span data-o="20" data-attente="22">──</span><span data-o="17" data-attente="22">╪</span><span data-o="20" data-attente="22">─╮   </span><span data-o="2.5" data-e="1">┌───────────────────────┐ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.1" data-e="1">└────────────────────┘       </span><span data-o="12" data-attente="22">│      </span><span data-o="1">├</span><span data-o="4.9" data-e="1"><s>┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</s></span><span data-o="1">┤   </span><span data-o="19" data-attente="22">╰──</span><span data-o="17" data-attente="22">╪</span><span data-o="19" data-attente="22">─╪───</span><span data-o="2.5" data-e="1">┤ </span><span data-o="2.55" data-e="1"><i>ap 2                  </i></span><span data-o="2.5" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.2" data-e="1">┌────────────────────┐       </span><span data-o="12" data-attente="22">│      </span><span data-o="1">│ </span><span data-o="5.3" data-e="1"><i>04  travailler en mode projet                </i></span><span data-o="1">├</span><span data-o="17.5"><i>●</i></span><span data-o="17" data-attente="22">─────╯ </span><span data-o="20" data-attente="22">╰───</span><span data-o="2.5" data-e="1">┤ </span><span data-o="2.55" data-e="1">garde anti-injection  </span><span data-o="2.5" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.2" data-e="1">│ </span><span data-o="2.25" data-e="1"><i>hackathon          </i></span><span data-o="2.2" data-e="1">├</span><span data-o="14" data-attente="22">───────</span><span data-o="12" data-attente="22">╪</span><span data-o="14" data-attente="22">─────</span><span data-o="14.5"><i>●</i></span><span data-o="1">┤                                       </span><span data-o="14.5"><i>● </i></span><span data-o="17.5"><i>● </i></span><span data-o="40">○  </span><span data-o="1">│     </span><span data-o="21" data-attente="22">╭──────</span><span data-o="2.5" data-e="1">┤                       │ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.2" data-e="1">│ </span><span data-o="2.25" data-e="1">coaching en direct </span><span data-o="2.2" data-e="1">├</span><span data-o="15" data-attente="22">───╮   </span><span data-o="12" data-attente="22">│      </span><span data-o="1">├</span><span data-o="4.9" data-e="1"><s>┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</s></span><span data-o="1">┤     </span><span data-o="21" data-attente="22">│      </span><span data-o="2.5" data-e="1">└───────────────────────┘ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="2.2" data-e="1">└────────────────────┘   </span><span data-o="15" data-attente="22">│   </span><span data-o="12" data-attente="22">╰─────</span><span data-o="12.5"><i>●</i></span><span data-o="1">┤ </span><span data-o="5.4" data-e="1"><i>05  mettre à disposition des utilisateurs un </i></span><span data-o="1">├</span><span data-o="21.5"><i>●</i></span><span data-o="21" data-attente="22">────╯                                </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│                           </s></span><span data-o="15" data-attente="22">╰─────────</span><span data-o="15.5"><i>●</i></span><span data-o="1">┤     </span><span data-o="5.4" data-e="1"><i>service informatique            </i></span><span data-o="12.5"><i>● </i></span><span data-o="15.5"><i>● </i></span><span data-o="21.5"><i>● </i></span><span data-o="40">○  </span><span data-o="1">│                                      </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="3" data-e="1">┌┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┐              </span><span data-o="1">├</span><span data-o="4.9" data-e="1"><s>┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</s></span><span data-o="1">┤            </span><span data-o="2.6" data-e="1">┌───────────────────────┐ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="3" data-e="1">┆ emplacement libre  ┆ <s>┄ ┄ ┄        </s></span><span data-o="1">│ </span><span data-o="5.5" data-e="1"><i>06  organiser son développement              </i></span><span data-o="1">├</span><span data-o="22.5"><i>●</i></span><span data-o="22" data-attente="22">───────────</span><span data-o="2.6" data-e="1">┤ </span><span data-o="2.65" data-e="1"><i>veille techno         </i></span><span data-o="2.6" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="3" data-e="1">┆ stage · 2027 <b>▌     </b>┆              </span><span data-o="1">│     </span><span data-o="5.5" data-e="1"><i>professionnel                       </i></span><span data-o="22.5"><i>● </i></span><span data-o="40">○  </span><span data-o="1">│            </span><span data-o="2.6" data-e="1">│ </span><span data-o="2.65" data-e="1">sécurité de l'ia      </span><span data-o="2.6" data-e="1">│ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│  </s></span><span data-o="3" data-e="1">└┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┘              </span><span data-o="1">└──────────────────────────────────────────────┘            </span><span data-o="2.6" data-e="1">└───────────────────────┘ </span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.3" data-e="1" data-sens="haut"><s>│ </s></span><span data-o="0.4" data-e="1"><s>◎                                                                                                                        ◎ </s></span><span data-o="0.1" data-e="1"><s>│</s></span>
+<span data-o="0.2" data-e="1" data-sens="gauche"><s>╰──────────────────────────────────────────────────────────────────────────────────────────────── </s>bts sio slam · 1re année <s>──╯</s></span></pre>
+      <div class="figure-cibles">
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-mise-en-production" data-cible="prod" data-zone="3,3,24,7" aria-label="Weecloz · production : Mettre l&#x27;application en production sur un VPS et traiter ses incidents. Prouve : gérer le patrimoine informatique, répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution et mettre à disposition des utilisateurs un service informatique."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-presence-en-ligne" data-cible="pres" data-zone="3,9,24,12" aria-label="Weecloz · présence en ligne : Faire évoluer le site et la présence en ligne de la startup. Prouve : développer la présence en ligne de l&#x27;organisation."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-hackathon-coaching-direct" data-cible="hack" data-zone="3,13,24,16" aria-label="Weecloz · hackathon : Développer le coaching en direct pendant le hackathon. Prouve : travailler en mode projet et mettre à disposition des utilisateurs un service informatique."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap1-agent-product-manager" data-cible="ap1" data-zone="99,3,123,6" aria-label="AP 1 : Agent product manager : suivre le développement du Mac depuis le VPS. Prouve : gérer le patrimoine informatique et travailler en mode projet."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#enquete-wireshark" data-cible="wire" data-zone="99,7,123,10" aria-label="Enquête Wireshark : Analyser l&#x27;intrusion sur le poste qui parlait trop. Prouve : répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap2-assistant-garde-anti-injection" data-cible="ap2" data-zone="99,11,123,15" aria-label="AP 2 : Assistant du site Weecloz avec garde anti-injection. Prouve : gérer le patrimoine informatique, développer la présence en ligne de l&#x27;organisation et mettre à disposition des utilisateurs un service informatique."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#veille-securite-ia" data-cible="veille" data-zone="99,18,123,21" aria-label="Veille technologique : Sécuriser des applications d&#x27;IA en production. Prouve : organiser son développement professionnel."></a>
+        <button type="button" class="figure-cible cible-comp" data-cible="C" data-zone="38,4,87,5" aria-label="Gérer le patrimoine informatique : prouvée par 3 réalisations, Weecloz · production, AP 1 et AP 2."></button>
+        <button type="button" class="figure-cible cible-comp" data-cible="D" data-zone="38,7,87,8" aria-label="Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution : prouvée par 2 réalisations, Weecloz · production et Enquête Wireshark."></button>
+        <button type="button" class="figure-cible cible-comp" data-cible="E" data-zone="38,10,87,11" aria-label="Développer la présence en ligne de l&#x27;organisation : prouvée par 2 réalisations, Weecloz · présence en ligne et AP 2."></button>
+        <button type="button" class="figure-cible cible-comp" data-cible="F" data-zone="38,13,87,14" aria-label="Travailler en mode projet : prouvée par 2 réalisations, Weecloz · hackathon et AP 1."></button>
+        <button type="button" class="figure-cible cible-comp" data-cible="G" data-zone="38,16,87,17" aria-label="Mettre à disposition des utilisateurs un service informatique : prouvée par 3 réalisations, Weecloz · production, Weecloz · hackathon et AP 2."></button>
+        <button type="button" class="figure-cible cible-comp" data-cible="H" data-zone="38,19,87,20" aria-label="Organiser son développement professionnel : prouvée par 1 réalisation, Veille technologique."></button>
+      </div>
+      <figcaption><span>fig. 02</span> circuit · 1 piste = 1 réalisation qui alimente une compétence · ○ la prochaine</figcaption>
+    </figure>
+    <!-- le même circuit, en arbre : tablette et téléphone -->
+    <figure class="figure circuit-v" data-figure data-piece="figure" data-grille="non" data-traits="lignes" data-pouls="34,35">
+<pre role="img" aria-label="Circuit des compétences du bloc 1. Chaque piste relie une réalisation à une compétence qu’elle prouve. Gérer le patrimoine informatique : Weecloz · production, AP 1 et AP 2. Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution : Weecloz · production et Enquête Wireshark. Développer la présence en ligne de l&#x27;organisation : Weecloz · présence en ligne et AP 2. Travailler en mode projet : Weecloz · hackathon et AP 1. Mettre à disposition des utilisateurs un service informatique : Weecloz · production, Weecloz · hackathon et AP 2. Organiser son développement professionnel : Veille technologique. Un emplacement reste libre pour la prochaine réalisation : le stage de 1re année, en 2027.">
+<i>01  gérer le patrimoine informatique</i>
+    <i>● ● ● </i>○
+    ├──● weecloz · production
+    ├──● ap 1 · agent product manager
+    └──● ap 2 · garde anti-injection
+
+<i>02  répondre aux incidents et aux demandes</i>
+    <i>d'assistance et d'évolution</i>
+    <i>● ● </i>○
+    ├──● weecloz · production
+    └──● enquête wireshark
+
+<i>03  développer la présence en ligne de</i>
+    <i>l'organisation</i>
+    <i>● ● </i>○
+    ├──● weecloz · présence en ligne
+    └──● ap 2 · garde anti-injection
+
+<i>04  travailler en mode projet</i>
+    <i>● ● </i>○
+    ├──● weecloz · hackathon
+    └──● ap 1 · agent product manager
+
+<i>05  mettre à disposition des utilisateurs</i>
+    <i>un service informatique</i>
+    <i>● ● ● </i>○
+    ├──● weecloz · production
+    ├──● weecloz · hackathon
+    └──● ap 2 · garde anti-injection
+
+<i>06  organiser son développement</i>
+    <i>professionnel</i>
+    <i>● </i>○
+    └──● veille techno · sécurité de l'ia
+
+··  ○ la prochaine : stage · 2027 <b>▌</b></pre>
+      <div class="figure-cibles">
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-mise-en-production" data-cible="prod" data-zone="4,2,28,2" aria-label="Weecloz · production : Mettre l&#x27;application en production sur un VPS et traiter ses incidents (prouve : gérer le patrimoine informatique)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap1-agent-product-manager" data-cible="ap1" data-zone="4,3,36,3" aria-label="AP 1 : Agent product manager : suivre le développement du Mac depuis le VPS (prouve : gérer le patrimoine informatique)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap2-assistant-garde-anti-injection" data-cible="ap2" data-zone="4,4,35,4" aria-label="AP 2 : Assistant du site Weecloz avec garde anti-injection (prouve : gérer le patrimoine informatique)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-mise-en-production" data-cible="prod" data-zone="4,9,28,9" aria-label="Weecloz · production : Mettre l&#x27;application en production sur un VPS et traiter ses incidents (prouve : répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#enquete-wireshark" data-cible="wire" data-zone="4,10,25,10" aria-label="Enquête Wireshark : Analyser l&#x27;intrusion sur le poste qui parlait trop (prouve : répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-presence-en-ligne" data-cible="pres" data-zone="4,15,35,15" aria-label="Weecloz · présence en ligne : Faire évoluer le site et la présence en ligne de la startup (prouve : développer la présence en ligne de l&#x27;organisation)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap2-assistant-garde-anti-injection" data-cible="ap2" data-zone="4,16,35,16" aria-label="AP 2 : Assistant du site Weecloz avec garde anti-injection (prouve : développer la présence en ligne de l&#x27;organisation)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-hackathon-coaching-direct" data-cible="hack" data-zone="4,20,27,20" aria-label="Weecloz · hackathon : Développer le coaching en direct pendant le hackathon (prouve : travailler en mode projet)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap1-agent-product-manager" data-cible="ap1" data-zone="4,21,36,21" aria-label="AP 1 : Agent product manager : suivre le développement du Mac depuis le VPS (prouve : travailler en mode projet)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-mise-en-production" data-cible="prod" data-zone="4,26,28,26" aria-label="Weecloz · production : Mettre l&#x27;application en production sur un VPS et traiter ses incidents (prouve : mettre à disposition des utilisateurs un service informatique)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#weecloz-hackathon-coaching-direct" data-cible="hack" data-zone="4,27,27,27" aria-label="Weecloz · hackathon : Développer le coaching en direct pendant le hackathon (prouve : mettre à disposition des utilisateurs un service informatique)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#ap2-assistant-garde-anti-injection" data-cible="ap2" data-zone="4,28,35,28" aria-label="AP 2 : Assistant du site Weecloz avec garde anti-injection (prouve : mettre à disposition des utilisateurs un service informatique)."></a>
+        <a class="figure-cible cible-puce" href="realisations.html#veille-securite-ia" data-cible="veille" data-zone="4,33,40,33" aria-label="Veille technologique : Sécuriser des applications d&#x27;IA en production (prouve : organiser son développement professionnel)."></a>
+      </div>
+      <figcaption><span>fig. 02</span> circuit · 1 piste = 1 réalisation qui alimente une compétence · ○ la prochaine</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ============ 04 · Veille : texte + radar ASCII ============ -->
+<!-- ============ 04 · Veille : le radar en pleine largeur (les 16 sujets de la page veille) ============ -->
 <section class="section" id="veille" data-section="04 veille" aria-labelledby="t-veille">
   <div class="conteneur">
     <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>04</b>/05 · veille</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-veille" data-piece="titre">Sécuriser des applications d'IA <br>en&nbsp;production.</h2>
+    <h2 id="t-veille" data-piece="titre">La tech ne finit jamais <br>d'avancer.</h2>
+    <p class="sous-titre" data-piece="texte">Je m'informe principalement sur X et Reddit.</p>
 
-    <div class="duo">
-      <div class="duo-texte">
-        <p class="paragraphe" data-piece="texte">Modèles juges contre l'injection de prompt, cryptographie post-quantique, chiffrement des données des utilisateurs. Une veille qui se transforme en actions : le juge JEV, découvert en veille, bloque aujourd'hui 100&nbsp;% des attaques de mon AP&nbsp;2.</p>
-        <p class="liens" data-piece="texte"><a class="lien" href="veille.html"><span class="lien-signe" aria-hidden="true">→</span>lire mes notes de veille</a></p>
-      </div>
+    <!-- Les sujets du radar, en vraie liste, pour les lecteurs d'écran (statut et axe de chacun) -->
+    <ul class="sr">
+      <li>Claude Haiku 5.5 (Anthropic) : adopté, axe « Nouveaux modèles d'IA ».</li>
+      <li>Jev (TypeSafe AI) : adopté, axe « Nouveaux modèles d'IA ».</li>
+      <li>DeepSeek : adopté, axe « Nouveaux modèles d'IA ».</li>
+      <li>Modèles abliterated (open source) : à tester, axe « Nouveaux modèles d'IA ».</li>
+      <li>GPT-6.3 Astra (OpenAI) : à suivre, axe « Nouveaux modèles d'IA ».</li>
+      <li>SubQ (Subquadratic) : à suivre, axe « Nouveaux modèles d'IA ».</li>
+      <li>Strix (open source) : adopté, axe « Cybersécurité ».</li>
+      <li>Échange de clés SSH ML-KEM (post-quantique) : à tester, axe « Cybersécurité ».</li>
+      <li>Chiffrement des données des utilisateurs : à suivre, axe « Cybersécurité ».</li>
+      <li>La vague d'attaques : à suivre, axe « Cybersécurité ».</li>
+      <li>Skills (Claude) : adopté, axe « Méthodes de travail et outils ».</li>
+      <li>Skydive (OpenAI) : écarté pour l'instant, axe « Méthodes de travail et outils ».</li>
+      <li>AI Act (règlement européen sur l'IA) : à suivre, axe « Politique et économie de l'IA ».</li>
+      <li>Au-delà des Transformers : à suivre, axe « Politique et économie de l'IA ».</li>
+      <li>Neurones humains sur puce (Cortical Labs) : à suivre, axe « Passion ».</li>
+      <li>Robotique et impression 3D : à suivre, axe « Passion ».</li>
+    </ul>
+    <figure class="figure radar" data-figure data-piece="figure" data-taille-max="16" data-grille="non" data-radar="63,17,3.2,15.4" data-radar-etiquettes="sillage" data-defile="centre" data-pouls="55,16 55,15 59,16 46,14 32,15 41,10 61,14 56,11 51,8 65,7 67,15 82,5 85,10 91,12 92,14 97,16">
+<pre role="img" aria-label="Radar de veille : 16 sujets, en anneaux selon leur statut (adopté au centre, puis à tester, à suivre, écarté) et en secteurs selon leur axe. Adopté : Claude Haiku 5.5, Jev, DeepSeek, Strix, Skills. À tester : Modèles abliterated, Échange de clés SSH ML-KEM. À suivre : GPT-6.3 Astra, SubQ, Chiffrement des données des utilisateurs, La vague d&#x27;attaques, AI Act, Au-delà des Transformers, Neurones humains sur puce, Robotique et impression 3D. Écarté pour l&#x27;instant : Skydive.">
 
-      <figure class="figure duo-figure" data-figure data-piece="figure" data-grille="non" data-radar="26,12,2.15" data-pouls="29,10 17,7 42,6">
-<pre role="img" aria-label="Radar de veille : le juge JEV est adopté, l'échange de clés SSH ML-KEM est à tester, le chiffrement des données est à suivre.">                   ···············
-              ······      │      ······
-          ····                         ····
-        ···               │               ···
-      ···           ·············           ···
-    ···         ·····     │     ·····         ···
-   ··         ···                   ···   ○ chiffrement
-  ··  ssh ml-kem ●        │           ···        ··
- ··        ··         ·········         ··        ··
- ·        ··       ····   │   ····       ··        ·
-··       ··       ··         <b>● juge jev</b>   ··       ··
-·        ·       ··       │       ··       ·        ·
-┴────────┴───────┴────────┴────────┴───────┴────────┴
-                           adopté  à tester à suivre</pre>
-        <figcaption><span>fig. 02</span> radar de veille · 09/12/26</figcaption>
-      </figure>
-    </div>
+                                               <i>02 </i>cybersécurité
+                                                   ·························           <i>03 </i>méthodes et outils
+                                          ·········                      <s>/  </s>·········
+                                     ······                             <s>/           </s>······
+                                ·····    <s>\             </s>·················<s>/         </s>×       ·····
+                             ····          <s>\  </s>·········                <s>/</s>·········          <s>/  </s>····
+                          ···            ······                  ○    <s>/          </s>·····   <s>/       </s>····    <i>04 </i>politique, économie
+                        ···          ····     <s>\    </s>○                  <s>/               </s>····          ···
+   <i>01 </i>modèles d'ia    ··          ····          <s>\    </s>·····················         <s>/     </s>····          ··
+                    ··          ···      ○     ······               <s>/     </s>······ <s>/   </s>○      ···          ··
+                  ··          ··            ····    <s>\   </s><i>●          </i><s>/          /</s>····            ··      <s>/  </s>··
+                 ··         ···          ···          <s>\      </s>······<s>/        /      </s>···     ○    <s>/</s>··         ··
+                ··         ··          ···            ·······     ·······<s>/           </s>··   <s>/       </s>··         ··    <i>05 </i>passion
+                ·         ··          ··      <i>●    </i>···   <s>\   </s><b>●   </b><s>/     / </s>···       <s>/   </s>··   ○      ··         ·
+               ··         ·     ○    ··          ··    <b>●   </b><s>\    /  </s><b>●</b><s>/      </s>···          ··          ·         ··
+               ·         ··          ·          ··     <b>●   ●          </b><s>/      </s>··          ·       ○  ··         ·
+               ┴─────────┴───────────┴──────────┴──────────────┴──────────────┴──────────┴───────────┴─────────┴
+                 écarté    à suivre    à tester      adopté        adopté      à tester    à suivre    écarté</pre>
+<pre data-calque data-etiquette="haiku" data-point="55,16" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                      <i>claude haiku 5.5</i>
+
+</pre>
+<pre data-calque data-etiquette="jev" data-point="55,15" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                              <i>juge jev</i>
+
+
+</pre>
+<pre data-calque data-etiquette="deepseek" data-point="59,16" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                             <i>deepseek</i>
+
+</pre>
+<pre data-calque data-etiquette="abliterated" data-point="46,14" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          <i>modèles abliterated</i>
+
+
+
+</pre>
+<pre data-calque data-etiquette="astra" data-point="32,15" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  gpt-6.3 astra
+
+
+</pre>
+<pre data-calque data-etiquette="subq" data-point="41,10" hidden>
+
+
+
+
+
+
+
+
+
+
+                     subq (subquadratic)
+
+
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="strix" data-point="61,14" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                               <i>strix</i>
+
+
+
+</pre>
+<pre data-calque data-etiquette="ssh" data-point="56,11" hidden>
+
+
+
+
+
+
+
+
+
+
+
+                                             <i>ssh ml-kem</i>
+
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="chiffrement" data-point="51,8" hidden>
+
+
+
+
+
+
+
+
+                              chiffrer les données
+
+
+
+
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="attaques" data-point="65,7" hidden>
+
+
+
+
+
+
+
+                                                vague d'attaques
+
+
+
+
+
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="skills" data-point="67,15" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                     <i>skills</i>
+
+
+</pre>
+<pre data-calque data-etiquette="skydive" data-point="82,5" hidden>
+
+
+
+
+
+                                                                                    skydive
+
+
+
+
+
+
+
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="aiact" data-point="85,10" hidden>
+
+
+
+
+
+
+
+
+
+
+                                                                                       ai act
+
+
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="architectures" data-point="91,12" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                             après les transformers
+
+
+
+
+
+</pre>
+<pre data-calque data-etiquette="neurones" data-point="92,14" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                              neurones sur puce
+
+
+
+</pre>
+<pre data-calque data-etiquette="robots" data-point="97,16" hidden>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                   robots, impression 3d
+
+</pre>
+      <figcaption><span>fig. 03</span> radar de veille · 16/12/26 · anneaux = statut · secteurs = axes 01 à 05</figcaption>
+    </figure>
+
+    <p class="actions" data-piece="texte"><a class="cta-sec" href="veille.html">explorer ma veille<span class="cta-sec-fleche" aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
-<!-- ============ 05 · Projet professionnel ============ -->
+<!-- ============ 05 · Projet professionnel : la feuille de route, puis trois colonnes ============ -->
 <section class="section" id="projet" data-section="05 projet pro" aria-labelledby="t-projet">
   <div class="conteneur">
     <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>05</b>/05 · projet professionnel</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-projet" data-piece="titre">Développer Weecloz, <br>puis entreprendre avec&nbsp;l'IA.</h2>
+    <h2 id="t-projet" data-piece="titre">Développer Weecloz, <br>puis entreprendre dans&nbsp;l'IA.</h2>
+
+    <figure class="figure route" data-figure data-piece="figure" data-taille-max="16" data-grille="non" data-flux="2,3 112,3" data-pouls="2,3">
+<pre role="img" aria-label="Feuille de route. Aujourd&#x27;hui, vous êtes ici : le BTS SIO, pour apprendre les bases. En travaux, ce qu&#x27;il me manque : lire et comprendre le code ligne à ligne, les bases de données relationnelles, la sécurité et la cryptographie. Ensuite : faire de Weecloz une entreprise solide, puis reprendre des entreprises et les transformer grâce à l&#x27;IA.">
+      ┌─ en travaux : ce qu'il me manque ──────────────────────────┐
+       lire le code          bases de données      sécurité et
+       ligne à ligne         relationnelles        cryptographie
+  <b>●</b>═══<i>░░░░░░░░░░░░░░░░░░</i>════<i>░░░░░░░░░░░░░░░░░░</i>════<i>░░░░░░░░░░░░░░░░░░</i>═►<i>● </i>- - - - - - - - - - -►○ - - - - - - - -►○
+  │                                                                   │                       │                 │
+  <i>bts sio · les bases                                                 weecloz, une            reprendre des     les transformer</i>
+  <b>vous êtes ici                                                       </b>entreprise solide       entreprises       grâce à l'ia</pre>
+      <figcaption><span>fig. 04</span> feuille de route · après le bts</figcaption>
+    </figure>
+    <!-- la même feuille de route, verticale : tablette et téléphone -->
+    <figure class="figure route-v" data-figure data-piece="figure" data-grille="non" data-flux="1,0 1,12" data-pouls="1,0">
+<pre role="img" aria-label="Feuille de route. Aujourd&#x27;hui, vous êtes ici : le BTS SIO, pour apprendre les bases. En travaux, ce qu&#x27;il me manque : lire et comprendre le code ligne à ligne, les bases de données relationnelles, la sécurité et la cryptographie. Ensuite : faire de Weecloz une entreprise solide, puis reprendre des entreprises et les transformer grâce à l&#x27;IA.">
+ <b>●  </b><i>bts sio · les bases</i>
+ ║  <b>vous êtes ici</b>
+ ░  en travaux : ce qu'il me manque
+ ░  · lire le code ligne à ligne
+ ░  · bases de données relationnelles
+ ░  · sécurité et cryptographie
+ ║
+ ▼
+ <i>●  weecloz, une entreprise solide</i>
+ ¦
+ ○  <i>reprendre des entreprises</i>
+ ¦
+ ○  <i>les transformer grâce à l'ia</i></pre>
+      <figcaption><span>fig. 04</span> feuille de route · après le bts</figcaption>
+    </figure>
+
     <div class="trois">
-      <div class="col">
-        <h3 data-piece="titre">Après le BTS</h3>
-        <p data-piece="texte">Faire de Weecloz une entreprise solide, puis reprendre des entreprises et les transformer grâce à l'IA.</p>
-      </div>
       <div class="col">
         <h3 data-piece="titre">Pourquoi le BTS SIO</h3>
         <p data-piece="texte">Sans bases solides, on n'obtient pas de bons résultats de l'IA. Pour diriger des agents de code, il faut savoir développer.</p>
+      </div>
+      <div class="col">
+        <h3 data-piece="titre">Après le BTS</h3>
+        <p data-piece="texte">Faire de Weecloz une entreprise solide, puis reprendre des entreprises et les transformer grâce à l'IA.</p>
       </div>
       <div class="col">
         <h3 data-piece="titre">Ce qu'il me manque</h3>
@@ -289,7 +841,6 @@
           <li>Bases de données relationnelles</li>
           <li>Sécurité et cryptographie</li>
         </ul>
-        <p data-piece="texte">Certifications envisagées : SecNumacadémie (ANSSI), atelier RGPD (CNIL). <span class="a-completer">à compléter : confirmer</span></p>
       </div>
     </div>
     <p class="liens" data-piece="texte"><a class="lien" href="https://www.linkedin.com/in/zeilani/"><span class="lien-signe" aria-hidden="true">→</span>mon profil linkedin</a></p>

@@ -93,14 +93,14 @@
   <div class="rubrique-corps lecture">
     <h2 id="t-demarche" data-piece="titre">Démarche et choix</h2>
     <p data-piece="texte">Python + Flask + SQLite (contraintes, triggers, recherche plein texte FTS5) ; l'assistant utilise Claude Sonnet. La garde enchaîne un filtre de règles, puis un <strong>modèle juge</strong>, puis une réponse prédéfinie si le message est refusé.</p>
-<p data-piece="texte"><strong>Choix argumenté :</strong> JEV (TypeSafe AI), un modèle de <em>décision</em>, comme juge plutôt qu'un second LLM génératif, parce qu'il répond à une question fermée avec un score que l'on peut seuiller. Le choix est mesuré : règles seules, 15 attaques bloquées sur 32 ; règles + JEV, 32 sur 32, avec 0 faux positif sur 19 messages légitimes.</p>
+<p data-piece="texte"><strong>Choix argumenté :</strong> Jev (TypeSafe AI), un modèle de <em>décision</em>, comme juge plutôt qu'un second LLM génératif, parce qu'il répond à une question fermée avec un score que l'on peut seuiller. Le choix est mesuré : règles seules, 15 attaques bloquées sur 32 ; règles + Jev, 32 sur 32, avec 0 faux positif sur 19 messages légitimes.</p>
   </div>
 </section>
 <section class="rubrique" id="difficultes" data-section="05 difficultés et erreurs" aria-labelledby="t-difficultes">
   <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">05</p>
   <div class="rubrique-corps lecture">
     <h2 id="t-difficultes" data-piece="titre">Difficultés et erreurs</h2>
-    <p data-piece="texte">Les règles seules laissaient passer le détournement de tâche (0 attaque bloquée sur 6) et l'injection indirecte. <span class="a-completer">à compléter : comment tu l'as découvert et ce que tu as essayé avant JEV</span></p>
+    <p data-piece="texte">Les règles seules laissaient passer le détournement de tâche (0 attaque bloquée sur 6) et l'injection indirecte. Je connaissais déjà l'injection de prompt et je l'avais expérimentée dans le TP « Le prompt n'est pas un mur ». Avant Jev, ma seule protection était des consignes de sécurité dans le prompt, qui peuvent quand même être contournées.</p>
   </div>
 </section>
 <section class="rubrique" id="resultat" data-section="06 résultat" aria-labelledby="t-resultat">
@@ -121,14 +121,14 @@
   <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">08</p>
   <div class="rubrique-corps lecture">
     <h2 id="t-preuves" data-piece="titre">Productions et preuves</h2>
-    <ul class="preuves"><li data-piece="rang"><a class="preuve-nom" href="../preuves/ap2-historique-git.txt">Historique Git de l'AP 2</a><span class="preuve-niveau">niveau 4</span><p>Commits datés, de la base de données à la mesure finale.</p></li><li data-piece="rang"><a class="preuve-nom" href="../preuves/ap2-rapport-attaques.txt">Rapport du jeu d'attaques (09/12/26)</a><span class="preuve-niveau">niveau 4</span><p>Taux de blocage par famille d'attaque, avant et après le juge JEV, faux positifs.</p></li></ul><p class="meta" data-piece="texte">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
+    <ul class="preuves"><li data-piece="rang"><a class="preuve-nom" href="../preuves/ap2-historique-git.html">Historique Git de l'AP 2</a><span class="preuve-niveau">niveau 4</span><p>Commits datés, de la base de données à la mesure finale.</p></li><li data-piece="rang"><a class="preuve-nom" href="../preuves/ap2-rapport-attaques.html">Rapport du jeu d'attaques (09/12/26)</a><span class="preuve-niveau">niveau 4</span><p>Taux de blocage par famille d'attaque, avant et après le juge Jev, faux positifs.</p></li></ul><p class="meta" data-piece="texte">Niveaux : 1 capture · 2 production · 3 production annotée · 4 trace datée.</p>
   </div>
 </section>
 <section class="rubrique" id="bilan" data-section="09 bilan" aria-labelledby="t-bilan">
   <p class="rubrique-num" data-piece="balayage" data-priorite="1" aria-hidden="true">09</p>
   <div class="rubrique-corps lecture">
     <h2 id="t-bilan" data-piece="titre">Bilan</h2>
-    <p data-piece="texte"><span class="a-completer">à compléter : ce que tu retiens de l'AP 2, une fois terminée</span></p>
+    <p data-piece="texte">Sur mon jeu d'attaques, Jev a fait passer le blocage de 15 à 32 attaques sur 32 : c'est une architecture très efficace, qui peut être mise en place dans beaucoup de chatbots.</p>
   </div>
 </section>
 <nav class="pager" aria-label="Autres réalisations" data-piece="liste"><a href="ap1-agent-product-manager.html"><span>← réalisation précédente</span>AP 1 — Agent product manager : suivre le développement du Mac depuis le VPS</a><span></span></nav>

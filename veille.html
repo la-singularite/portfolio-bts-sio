@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04060c">
 <title>Veille technologique · Zeïlani Halilou · BTS SIO SLAM</title>
-<meta name="description" content="Portfolio BTS SIO SLAM de Zeïlani Halilou">
+<meta name="description" content="Veille technologique de Zeïlani Halilou, BTS SIO SLAM : nouveaux modèles d&#x27;IA, cybersécurité, méthodes et outils, politique et économie de l&#x27;IA, passion.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304060c'/%3E%3Ctext x='2' y='12' font-family='monospace' font-size='11' fill='%238fd9c3'%3E%3E_%3C/text%3E%3C/svg%3E">
 <!-- Avant le premier affichage : si les animations sont permises, la classe « essaim »
      cache les pièces que les agents vont construire (aucun flash). Sans JavaScript ou
@@ -22,6 +22,7 @@
 <script src="assets/figures.js" defer></script>
 <script src="assets/page.js" defer></script>
 <script src="assets/essaim.js" defer></script>
+<link rel="stylesheet" href="assets/veille.css">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -50,88 +51,221 @@
   <div class="conteneur">
     <p class="fil"><a href="index.html">accueil</a> / veille</p>
     <h1 class="titre-page" data-piece="titre">Veille technologique</h1>
-    
+    <p class="paragraphe veille-intro" data-piece="texte">Je m'informe principalement sur X et Reddit. Je suis solo founder : j'applique peu de ce que je vois. J'analyse ce que les gens disent et font, puis je décide si ça vaut la peine de tester. Je ne garde que ce qui est efficient.</p>
+    <p class="meta veille-compte" data-piece="texte">5 adoptés · 2 à tester · 8 à suivre · 1 écarté pour l'instant · mise à jour le 16/12/26</p>
   </div>
 </div>
-<section class="section bloc-page" id="sujet" data-section="01 sujet" aria-labelledby="t-sujet">
+<section class="section bloc-page" id="axes" data-section="01 axes" aria-labelledby="t-axes">
   <div class="conteneur">
-    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>01</b>/04 · sujet</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-sujet" data-piece="titre">Sujet</h2>
-    <div class="duo">
-      <div class="duo-texte">
-        <p class="paragraphe" data-piece="texte"><strong>Sécuriser des applications d'IA en production.</strong> Mes projets (Weecloz, les deux AP) utilisent des modèles d'IA et tournent sur des serveurs exposés à Internet. Je suis ce qui change leur sécurité : modèles juges contre l'injection de prompt, cryptographie post-quantique, chiffrement des données des utilisateurs.</p>
-      </div>
-      <figure class="figure duo-figure" data-figure data-piece="figure" data-grille="non" data-radar="26,12,2.15" data-pouls="29,10 17,7 42,6">
-<pre role="img" aria-label="Radar de veille : le juge JEV est adopté, l'échange de clés SSH ML-KEM est à tester, le chiffrement des données est à suivre.">                   ···············
-              ······      │      ······
-          ····                         ····
-        ···               │               ···
-      ···           ·············           ···
-    ···         ·····     │     ·····         ···
-   ··         ···                   ···   ○ chiffrement
-  ··  ssh ml-kem ●        │           ···        ··
- ··        ··         ·········         ··        ··
- ·        ··       ····   │   ····       ··        ·
-··       ··       ··         <b>● juge jev</b>   ··       ··
-·        ·       ··       │       ··       ·        ·
-┴────────┴───────┴────────┴────────┴───────┴────────┴
-                           adopté  à tester à suivre</pre>
-<figcaption><span>fig. 01</span> radar de veille · 09/12/26</figcaption>
-</figure>
-    </div>
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>01</b>/03 · axes</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <h2 id="t-axes" data-piece="titre">16 sujets, 5 axes</h2>
+    <p class="sous-titre" data-piece="texte">Pour chaque axe : la question que je me pose, puis les sujets, du plus utilisé au plus lointain.</p>
+<div class="axes">
+  <article class="axe" id="axe-01" data-section="01 modèles d'ia" aria-labelledby="t-axe-01">
+    <header class="axe-tete">
+      <p class="axe-num" data-piece="texte" aria-hidden="true">axe 01 · 6 sujets</p>
+      <h3 id="t-axe-01" data-piece="titre">Nouveaux modèles d&#x27;IA</h3>
+      <p class="axe-critere" data-piece="texte"><span class="axe-etiquette">critère</span> <strong>L'efficience.</strong> Pour Weecloz : un nouveau modèle a-t-il un meilleur rapport rapidité / intelligence que Claude Haiku 5.5 ? Pour moi : quel modèle est le plus efficace pour quelle tâche ?</p>
+      <p class="axe-intro" data-piece="texte">Je suis de très près les sorties de nouveaux modèles, surtout celles d'Anthropic : j'utilise Claude.</p>
+    </header>
+    <ul class="sujets">
+      <li class="sujet s-adopte" id="sujet-haiku" data-piece="rang">
+        <h4 class="sujet-nom">Claude Haiku 5.5<span class="sujet-qui"><span class="sr">, </span>Anthropic</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> adopté</p>
+        <p class="sujet-texte">Le modèle actuel de Weecloz. Un nouveau modèle doit faire mieux que lui en rapidité et en intelligence.</p>
+        <p class="sujet-meta"><span class="sujet-date">07/10/26</span><a href="https://www.anthropic.com/claude-haiku-5-5">anthropic.com<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-adopte" id="sujet-jev" data-piece="rang">
+        <h4 class="sujet-nom">Jev<span class="sujet-qui"><span class="sr">, </span>TypeSafe AI</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> adopté</p>
+        <p class="sujet-texte">Un modèle de <em>décision</em>, sorti en septembre 2026. C'est le juge de la garde de mon AP 2 : 15 attaques bloquées sur 32 avec mes règles seules, 32 sur 32 avec Jev, sans faux positif (<a href="preuves/ap2-rapport-attaques.html">rapport du 09/12/26</a>).</p>
+        <p class="sujet-meta"><span class="sujet-date">sept. 2026</span><a href="https://typesafe.ai">typesafe.ai<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-adopte" id="sujet-deepseek" data-piece="rang">
+        <h4 class="sujet-nom">DeepSeek</h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> adopté</p>
+        <p class="sujet-texte">Pour les demandes « un peu touchy », je préfère DeepSeek : ses restrictions sont moins fortes.</p>
+        <p class="sujet-meta"><a href="https://www.deepseek.com">deepseek.com<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-tester" id="sujet-abliterated" data-piece="rang">
+        <h4 class="sujet-nom">Modèles « abliterated »<span class="sujet-qui"><span class="sr">, </span>open source</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> à tester</p>
+        <p class="sujet-texte">Des modèles open source dont on modifie les poids pour leur retirer la capacité de refuser une demande. « Abliterated » est un jeu de mots entre <em>ablation</em> (on retire du modèle la direction qui le fait refuser) et <em>obliterated</em>. C'est la tendance sur X et Reddit, les gens commencent à jouer avec : bien, et en même temps un peu dangereux. Je les testerai en local quand j'aurai un ordinateur capable de les faire tourner, juste pour le kiff.</p>
+        <p class="sujet-meta"><a href="https://huggingface.co/blog/mlabonne/abliteration">la méthode, Hugging Face (13/06/24)<span class="sujet-ext" aria-hidden="true"> ↗</span></a><a href="https://arxiv.org/abs/2406.11717">l&#x27;article de recherche, arXiv<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-suivre" id="sujet-astra" data-piece="rang">
+        <h4 class="sujet-nom">GPT-6.3 Astra<span class="sujet-qui"><span class="sr">, </span>OpenAI</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">Il fait beaucoup de bruit. Pas testé : je n'ai pas d'abonnement.</p>
+        <p class="sujet-meta"><span class="sujet-date">déc. 2026</span><a href="https://openai.com/index/introducing-gpt-6-3-astra/">openai.com<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-suivre" id="sujet-subq" data-piece="rang">
+        <h4 class="sujet-nom">SubQ<span class="sujet-qui"><span class="sr">, </span>Subquadratic</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">Sorti récemment, à suivre.</p>
+        <p class="sujet-meta"><a href="https://subq.ai">subq.ai<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+    </ul>
+  </article>
+  <article class="axe" id="axe-02" data-section="01 cybersécurité" aria-labelledby="t-axe-02">
+    <header class="axe-tete">
+      <p class="axe-num" data-piece="texte" aria-hidden="true">axe 02 · 4 sujets</p>
+      <h3 id="t-axe-02" data-piece="titre">Cybersécurité</h3>
+      <p class="axe-critere" data-piece="texte"><span class="axe-etiquette">critère</span> <strong>Le risque est-il réel ?</strong> Pour mon app : peut-elle être piratée ? Pour mes serveurs : faut-il déjà passer au chiffrement post-quantique ?</p>
+      <p class="axe-intro" data-piece="texte">C'est le sujet de ma réalisation <a href="realisations/veille-securite-ia.html">« Sécuriser des applications d'IA en production »</a>.</p>
+    </header>
+    <ul class="sujets">
+      <li class="sujet s-adopte" id="sujet-strix" data-piece="rang">
+        <h4 class="sujet-nom">Strix<span class="sujet-qui"><span class="sr">, </span>open source</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> adopté</p>
+        <p class="sujet-texte">Des agents IA de test d'intrusion, open source. Je teste souvent mon app avec. Je lance aussi souvent des revues de sécurité avec Claude Mythos 5.2, le modèle d'Anthropic.</p>
+        <p class="sujet-meta"><a href="https://github.com/usestrix/strix">github.com/usestrix/strix<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-tester" id="sujet-ssh" data-piece="rang">
+        <h4 class="sujet-nom">Échange de clés SSH ML-KEM<span class="sujet-qui"><span class="sr">, </span>post-quantique</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> à tester</p>
+        <p class="sujet-texte">Un ordinateur quantique menacerait surtout les échanges de clés : du trafic enregistré aujourd'hui pourrait être déchiffré plus tard. OpenSSH propose par défaut l'échange hybride <code>mlkem768x25519-sha256</code> depuis sa version 10.0 (avril 2025), et l'ANSSI recommande l'hybridation. À tester : vérifier que mes deux VPS le proposent (<code>ssh -Q kex</code>) et l'imposer. Pas encore fait.</p>
+        <p class="sujet-meta"><span class="sujet-date">03/12/26</span><a href="https://messervices.cyber.gouv.fr/documents-guides/transition_post_quantique_ssh_v2.pdf">ANSSI, fiche SSHv2 (02/02/26)<span class="sujet-ext" aria-hidden="true"> ↗</span></a><a href="https://www.openssh.org/pq.html">openssh.org<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-suivre" id="sujet-chiffrement" data-piece="rang">
+        <h4 class="sujet-nom">Chiffrement des données des utilisateurs</h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">À terme, chiffrer les données des utilisateurs de Weecloz pour que même moi je ne puisse pas les lire.</p>
+      </li>
+      <li class="sujet s-suivre" id="sujet-attaques" data-piece="rang">
+        <h4 class="sujet-nom">La vague d&#x27;attaques</h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">Les attaques se multiplient en ce moment et beaucoup de sites officiels sont piratés ; à mon avis, la France est en retard. J'y vois un risque pour mon app, en lien avec les modèles abliterated. Deux exemples : une intrusion découverte le 06/12/26 sur une plateforme d'hébergement utilisée par des applications des ministères du Travail et de la Santé, et un système non classifié de la CIA, piraté selon Defense One.</p>
+        <p class="sujet-meta"><a href="https://www.clubic.com/actualite-644101-cyberattaque-ministere-travail-sante-anssi.html">Clubic (12/12/26)<span class="sujet-ext" aria-hidden="true"> ↗</span></a><a href="https://www.defenseone.com/threats/2026/11/cia-odni-unclassified-intelligence-system-hacked/417445/">Defense One (24/11/26)<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+    </ul>
+  </article>
+  <article class="axe" id="axe-03" data-section="01 méthodes et outils" aria-labelledby="t-axe-03">
+    <header class="axe-tete">
+      <p class="axe-num" data-piece="texte" aria-hidden="true">axe 03 · 2 sujets</p>
+      <h3 id="t-axe-03" data-piece="titre">Méthodes de travail et outils</h3>
+      <p class="axe-critere" data-piece="texte"><span class="axe-etiquette">critère</span> <strong>Moins de tokens, moins de temps.</strong> Est-ce que ça me donne de meilleurs résultats avec l'IA, en consommant moins ?</p>
+      <p class="axe-intro" data-piece="texte">Je passe plus de temps à regarder ce que font les autres pour m'en inspirer qu'à appliquer chaque outil qui sort : c'est souvent une perte de temps.</p>
+    </header>
+    <ul class="sujets">
+      <li class="sujet s-adopte" id="sujet-skills" data-piece="rang">
+        <h4 class="sujet-nom">Skills<span class="sujet-qui"><span class="sr">, </span>Claude</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">●</span> adopté</p>
+        <p class="sujet-texte">J'utilise des skills faits par d'autres, ou je crée les miens selon mes usages.</p>
+        <p class="sujet-meta"><a href="https://code.claude.com/docs/en/skills">documentation Claude Code<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-ecarte" id="sujet-skydive" data-piece="rang">
+        <h4 class="sujet-nom">Skydive<span class="sujet-qui"><span class="sr">, </span>OpenAI</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">×</span> écarté pour l'instant</p>
+        <p class="sujet-texte">Piloter son ordinateur à la voix : « clique là, tape ça ». C'est du <em>computer use</em>, qui existe depuis longtemps, poussé plus loin. Sans abonnement ChatGPT, j'ai testé un dépôt GitHub qui fait la même chose : pas convaincu. Je le mets de côté et je suis son évolution. Dépôt testé : Freefall, le 15/12/26.</p>
+        <p class="sujet-meta"><span class="sujet-date">14/12/26</span><a href="https://openai.com/index/meet-skydive/">openai.com<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+    </ul>
+  </article>
+  <article class="axe" id="axe-04" data-section="01 politique, économie" aria-labelledby="t-axe-04">
+    <header class="axe-tete">
+      <p class="axe-num" data-piece="texte" aria-hidden="true">axe 04 · 2 sujets</p>
+      <h3 id="t-axe-04" data-piece="titre">Politique et économie de l&#x27;IA</h3>
+      <p class="axe-critere" data-piece="texte"><span class="axe-etiquette">critère</span> <strong>Rester informé.</strong> Que m'imposent les lois sur l'IA, pour ne pas prendre d'amende ? Où va le marché ?</p>
+    </header>
+    <ul class="sujets">
+      <li class="sujet s-suivre" id="sujet-aiact" data-piece="rang">
+        <h4 class="sujet-nom">AI Act<span class="sujet-qui"><span class="sr">, </span>règlement européen sur l&#x27;IA</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">L'Europe veut contrôler l'usage de l'IA : je reste informé pour ne pas prendre d'amende. Dates utiles : interdictions et maîtrise de l'IA depuis le 02/02/25 ; modèles d'IA à usage général depuis le 02/08/25 ; règlement applicable, règles de transparence comprises, depuis le 02/08/26 ; systèmes à haut risque des domaines sensibles au 02/12/27 (date reportée). Pour mes projets, ça ne change pas grand-chose : la transparence demande surtout d'informer les gens qu'ils parlent à une IA, et ma communication dit clairement que Weecloz est un coach IA. Le contenu que je publie, je l'écris moi-même.</p>
+        <p class="sujet-meta"><a href="https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai">Commission européenne<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-suivre" id="sujet-architectures" data-piece="rang">
+        <h4 class="sujet-nom">Au-delà des Transformers</h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">Où va le marché : les technologies de rupture et les nouvelles architectures de modèles, au-delà des Transformers.</p>
+      </li>
+    </ul>
+  </article>
+  <article class="axe" id="axe-05" data-section="01 passion" aria-labelledby="t-axe-05">
+    <header class="axe-tete">
+      <p class="axe-num" data-piece="texte" aria-hidden="true">axe 05 · 2 sujets</p>
+      <h3 id="t-axe-05" data-piece="titre">Passion</h3>
+      <p class="axe-critere" data-piece="texte"><span class="axe-etiquette">critère</span> <strong>Le futur technologique.</strong> Interstellar, Iron Man, Cyberpunk, les augmentations : je regarde de loin, sans pratiquer. Pas le temps, et pas encore les compétences.</p>
+      <p class="axe-intro" data-piece="texte">Je le vois surtout en reels, sur TikTok et Instagram.</p>
+    </header>
+    <ul class="sujets">
+      <li class="sujet s-suivre" id="sujet-neurones" data-piece="rang">
+        <h4 class="sujet-nom">Neurones humains sur puce<span class="sujet-qui"><span class="sr">, </span>Cortical Labs</span></h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">Biotechnologies et bio-informatique : une startup australienne fait tourner des neurones humains sur des puces. Son ordinateur biologique, le CL1, est sorti en mars 2025.</p>
+        <p class="sujet-meta"><span class="sujet-date">mars 2025</span><a href="https://corticallabs.com">corticallabs.com<span class="sujet-ext" aria-hidden="true"> ↗</span></a><a href="https://spectrum.ieee.org/biological-computer-for-sale">IEEE Spectrum (03/06/25)<span class="sujet-ext" aria-hidden="true"> ↗</span></a></p>
+      </li>
+      <li class="sujet s-suivre" id="sujet-robots" data-piece="rang">
+        <h4 class="sujet-nom">Robotique et impression 3D</h4>
+        <p class="sujet-statut"><span aria-hidden="true">○</span> à suivre</p>
+        <p class="sujet-texte">Les petits robots et l'impression 3D : beaucoup de possibilités.</p>
+      </li>
+    </ul>
+  </article>
+</div>
   </div>
 </section>
 <section class="section bloc-page" id="sources" data-section="02 sources et outils" aria-labelledby="t-sources">
   <div class="conteneur">
-    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>02</b>/04 · sources et outils</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>02</b>/03 · sources et outils</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
     <h2 id="t-sources" data-piece="titre">Sources et outils</h2>
-    <div class="lecture">
-      <ul><li data-piece="texte"><strong>X</strong> : source principale, les annonces techniques y sortent en premier.</li><li data-piece="texte"><strong>Reddit</strong> et <strong>LinkedIn</strong> : retours d'expérience et tendances.</li><li data-piece="texte"><strong>Agent de veille autonome</strong> : explore ces réseaux tous les 2 ou 3 jours et prépare un récapitulatif (premiers récapitulatifs en cours).</li><li data-piece="texte"><span class="a-completer">à compléter : 1 ou 2 sources officielles : CERT-FR / ANSSI, OWASP</span></li></ul>
-      <p data-piece="texte">Méthode : collecter, vérifier dans une seconde source, résumer avec mes mots, puis décider ce que ça change pour mes projets.</p>
+    <div class="colonnes">
+      <section class="colonne" aria-labelledby="t-src-lire">
+        <h3 class="colonne-titre" id="t-src-lire" data-piece="texte">où je lis</h3>
+        <ul class="colonne-liste">
+          <li data-piece="texte"><strong>X</strong> et <strong>Reddit</strong> : mes sources principales. J'y regarde ce que les gens disent et font avant de décider si un outil vaut la peine d'être testé.</li>
+          <li data-piece="texte"><strong>Reels TikTok et Instagram</strong>, pour la passion : « comme tout le monde, je scrolle, mais c'est ça que je regarde ».</li>
+          <li data-piece="texte"><strong>Un agent autonome</strong>, mais pour ma veille marketing (idées de contenu), pas pour la veille technique.</li>
+        </ul>
+      </section>
+      <section class="colonne" aria-labelledby="t-src-verifier">
+        <h3 class="colonne-titre" id="t-src-verifier" data-piece="texte">pour vérifier : sources officielles</h3>
+        <ul class="colonne-liste">
+          <li data-piece="texte"><strong>ANSSI</strong> : <a href="https://messervices.cyber.gouv.fr/documents-guides/transition_post_quantique_ssh_v2.pdf">fiche « Transition post-quantique de SSHv2 »</a> (02/02/26).</li>
+          <li data-piece="texte"><strong>OWASP</strong> : <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">LLM01:2025, l'injection de prompt</a>.</li>
+          <li data-piece="texte"><strong>Commission européenne</strong> : <a href="https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai">le cadre réglementaire de l'IA</a>, pour l'AI Act.</li>
+          <li data-piece="texte"><strong>Les annonces des éditeurs</strong> (Anthropic, OpenAI, TypeSafe AI), liées dans chaque fiche.</li>
+        </ul>
+      </section>
+      <section class="colonne" aria-labelledby="t-src-methode">
+        <h3 class="colonne-titre" id="t-src-methode" data-piece="texte">ma méthode</h3>
+        <ol class="methode">
+          <li data-piece="texte">collecter</li>
+          <li data-piece="texte">vérifier dans une seconde source</li>
+          <li data-piece="texte">résumer avec mes mots</li>
+          <li data-piece="texte">décider ce que ça change pour mes projets</li>
+        </ol>
+      </section>
     </div>
   </div>
 </section>
-<section class="section bloc-page" id="notes" data-section="03 notes datées" aria-labelledby="t-notes">
+<section class="section bloc-page" id="synthese" data-section="03 synthèse" aria-labelledby="t-synthese">
   <div class="conteneur">
-    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>03</b>/04 · notes datées</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
-    <h2 id="t-notes" data-piece="titre">Notes datées (la plus récente en haut)</h2>
-    <div class="duo haut">
-      <div class="duo-texte">
-        <article class="note-veille"><h3 class="note-date" data-piece="titre">09/12/26</h3><dl>
-          <div data-piece="rang"><dt>source</dt><dd>TypeSafe AI, présentation de JEV</dd></div>
-          <div data-piece="rang"><dt>sujet</dt><dd>Un modèle de décision comme juge anti-injection</dd></div>
-          <div data-piece="rang"><dt>résumé</dt><dd>JEV est un modèle de <em>décision</em>, pas un LLM génératif : il répond à une question fermée avec un score que l'on peut seuiller.</dd></div>
-          <div data-piece="rang"><dt>pour moi</dt><dd class="pourmoi">Je l'ai testé comme juge dans l'AP 2 : 15 attaques bloquées sur 32 avec mes règles seules, 32 sur 32 avec JEV, sans faux positif.</dd></div>
-          <div data-piece="rang"><dt>trace</dt><dd><a href="preuves/ap2-rapport-attaques.txt">rapport d'attaques du 09/12/26</a> · commit AP 2 du 09/12/26</dd></div></dl></article>
-        <article class="note-veille"><h3 class="note-date" data-piece="titre"><span class="a-completer">à compléter : date</span></h3><dl>
-          <div data-piece="rang"><dt>source</dt><dd>X, fil sur le « quantum break » <span class="a-completer">à compléter : lien du post + 2e source</span></dd></div>
-          <div data-piece="rang"><dt>sujet</dt><dd>Cryptographie post-quantique pour mes serveurs</dd></div>
-          <div data-piece="rang"><dt>résumé</dt><dd>Un ordinateur quantique suffisant casserait RSA et les courbes elliptiques (échanges de clés, signatures). SHA-256 et AES-256 restent solides. Risque actuel : du trafic enregistré aujourd'hui et déchiffré plus tard.</dd></div>
-          <div data-piece="rang"><dt>pour moi</dt><dd class="pourmoi">Vérifier que mes deux VPS proposent l'échange de clés SSH hybride <code>mlkem768x25519-sha256</code> (<code>ssh -Q kex</code>) et l'imposer ; à terme, chiffrer les données des utilisateurs de Weecloz pour que même moi je ne puisse pas les lire.</dd></div>
-          <div data-piece="rang"><dt>trace</dt><dd><span class="a-completer">à compléter : capture de la commande sur le VPS</span></dd></div></dl></article>
-      </div>
-      <figure class="figure duo-figure" data-figure data-piece="figure" data-grille="non" data-cases="separees" data-reflet>
-<pre role="img" aria-label="Garde de l'AP 2 : avec les règles seules, 15 attaques bloquées sur 32 ; avec les règles et le juge JEV, 32 sur 32. Un caractère représente une attaque.">┌─ garde de l'AP 2 ────────────┐
-
-règles seules              <i>15/32</i>
-<i>███████████████</i>░░░░░░░░░░░░░░░░░
-
-règles + juge JEV          <b>32/32</b>
-<b>████████████████████████████████</b>
-
-└─ 1 caractère = 1 attaque ────┘</pre>
-<figcaption><span>fig. 02</span> garde de l'AP 2 · avant et après le juge JEV</figcaption>
-</figure>
-    </div>
-  </div>
-</section>
-<section class="section bloc-page" id="synthese" data-section="04 synthèse" aria-labelledby="t-synthese">
-  <div class="conteneur">
-    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>04</b>/04 · synthèse</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
+    <p class="regle" data-piece="balayage" aria-hidden="true"><span class="regle-g">+──</span><span class="regle-nom"><b>03</b>/03 · synthèse</span><span class="regle-trait">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span><span class="regle-d">+</span></p>
     <h2 id="t-synthese" data-piece="titre">Synthèse</h2>
-    <div class="lecture">
-      <p class="meta" data-piece="texte">Synthèse au 09/12/26</p><p data-piece="texte">La sécurité des applis d'IA se joue à deux niveaux. Côté modèle, filtrer ce qui entre (garde, juge) est indispensable, et un juge spécialisé fait mieux que des règles écrites à la main. Côté serveur, la menace post-quantique concerne l'échange de clés : c'est une configuration à changer dès maintenant, pas un problème lointain.</p>
-      <p data-piece="texte">Réalisations modifiées par cette veille : <a href="realisations/ap2-assistant-garde-anti-injection.html">AP 2</a> (juge JEV) et <a href="realisations/weecloz-mise-en-production.html">mise en production de Weecloz</a> (SSH du VPS).</p>
+    <p class="meta synthese-date" data-piece="texte">Synthèse au 16/12/26</p>
+    <div class="colonnes">
+      <section class="colonne" aria-labelledby="t-syn-chiffres">
+        <h3 class="colonne-titre" id="t-syn-chiffres" data-piece="texte">en chiffres</h3>
+        <figure class="figure statuts" data-figure data-piece="figure" data-grille="non" data-cases="separees" data-ecrivains="1">
+<pre role="img" aria-label="Statuts des 16 sujets : 5 adoptés, 2 à tester, 8 à suivre, 1 écarté pour l&#x27;instant. Un caractère représente un sujet.">adopté    <b>█████</b>     5
+à tester  <i>██</i>        2
+à suivre  ████████  8
+écarté    █         1</pre>
+<figcaption><span>fig. 01</span> les 16 sujets par statut · 1 case = 1 sujet</figcaption>
+</figure>
+        <p data-piece="texte">Ma veille est large, mais j'applique peu : sur 16 sujets, 5 sont adoptés dans mes projets, 2 sont à tester, 8 sont suivis de loin et 1 est écarté pour l'instant. Je ne garde que ce qui est efficient.</p>
+      </section>
+      <section class="colonne" aria-labelledby="t-syn-retiens">
+        <h3 class="colonne-titre" id="t-syn-retiens" data-piece="texte">ce que j'en retiens</h3>
+        <p data-piece="texte">La sécurité des applis d'IA se joue à deux niveaux. Côté modèle, filtrer ce qui entre (garde, juge) est indispensable, et un juge spécialisé fait mieux que des règles écrites à la main. Côté serveur, la menace post-quantique concerne l'échange de clés : c'est une configuration à changer dès maintenant, pas un problème lointain.</p>
+      </section>
+      <section class="colonne" aria-labelledby="t-syn-ensuite">
+        <h3 class="colonne-titre" id="t-syn-ensuite" data-piece="texte">ce que ça a changé, ce qui reste à faire</h3>
+        <p data-piece="texte">Ce que cette veille a changé : le juge Jev, adopté dans l'<a href="realisations/ap2-assistant-garde-anti-injection.html">AP 2</a>. Ce qu'elle va changer : l'échange de clés SSH du VPS de la <a href="realisations/weecloz-mise-en-production.html">mise en production de Weecloz</a>, à tester.</p>
+        <p data-piece="texte">À améliorer : garder une trace datée de mes tests (date, outil, résultat).</p>
+      </section>
     </div>
   </div>
 </section>
